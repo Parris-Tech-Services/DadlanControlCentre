@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "https://parris-tech-services.github.io/DadlanControlCentre/inkbird/" },
+    { "source": "/:path*", "destination": "https://parris-tech-services.github.io/DadlanControlCentre/inkbird/:path*" }
+  ]
+}

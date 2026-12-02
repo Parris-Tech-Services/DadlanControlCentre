@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Install DadLAN Inkbird for Mac</title><style>body{max-width:42rem;margin:4rem auto;padding:0 1.25rem;font:17px/1.6 system-ui;color:#17212c}a.download{display:inline-block;padding:1rem 1.5rem;background:#163d69;color:white;border-radius:10px;text-decoration:none}small{color:#526173}</style><h1>Inkbird for Mac</h1><p>For your IBS-TH2 Plus and Intel Mac running macOS Ventura or later. Collects every five minutes; optionally publishes hourly aggregates to GitHub.</p><p><a class="download" href="Inkbird-Mac.zip" download>Download Mac installer</a></p><ol><li>Open the ZIP in Downloads, then open <strong>Install Inkbird.command</strong> inside the extracted folder. If macOS blocks it, review the source and use the normal Finder Open / Privacy &amp; Security approval for this file only.</li><li>Allow Bluetooth and select the sensor reading matching your phone.</li><li>For a public AI feed, type YES and create a GitHub token with only the gist scope. Paste it into the hidden Terminal prompt. The public link opens when the first upload succeeds.</li></ol><p>Keep the Mac awake and signed in. Public data can be copied and linked to your GitHub account. No location, device identifiers or credentials are published. The download is not signed or notarised.</p><p><small><a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">Source and setup documentation</a></small></p></html>
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Inkbird on this Mac</title>
+<style>
+  body{max-width:42rem;margin:3rem auto;padding:0 1.25rem;font:18px/1.6 system-ui,-apple-system,sans-serif;color:#17212c;background:#fbfcfd}
+  h1{font-size:1.9rem;margin-bottom:.25rem}
+  ol{padding-left:1.4rem}
+  li{margin:.9rem 0}
+  .cmd{display:flex;gap:.5rem;align-items:stretch;margin:.5rem 0}
+  code{flex:1;display:block;padding:.85rem 1rem;background:#0f1b2a;color:#e8f0f8;border-radius:10px;font:15px/1.4 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:nowrap}
+  button{padding:0 1.2rem;border:0;border-radius:10px;background:#163d69;color:#fff;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+  button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+  .note{background:#eef3f8;border-radius:10px;padding:.8rem 1rem}
+  small,.muted{color:#526173}
+  kbd{font:inherit;border:1px solid #b8c4d0;border-bottom-width:2px;border-radius:5px;padding:0 .35rem;background:#fff}
+</style>
+<h1>Install Inkbird on this Mac</h1>
+<p class="muted">For the IBS-TH2 Plus on an Intel or Apple-silicon Mac (macOS Ventura or later).</p>
+
+<ol>
+  <li>Open <strong>Terminal</strong>: press <kbd>⌘</kbd> <kbd>Space</kbd>, type <strong>Terminal</strong>, press <kbd>Return</kbd>.</li>
+  <li>Copy this line, paste it into Terminal and press <kbd>Return</kbd>:
+    <div class="cmd">
+      <code id="cmd">curl -fsSL https://dadlan-inkbird.vercel.app/install.sh | bash</code>
+      <button type="button" id="copy" aria-describedby="copied">Copy</button>
+    </div>
+    <span id="copied" role="status" class="muted"></span>
+  </li>
+  <li>Answer the questions in Terminal:
+    <ul>
+      <li>Click <strong>Allow</strong> if macOS asks about Bluetooth.</li>
+      <li>Pick the reading that matches your Inkbird app (usually just press <kbd>Return</kbd>).</li>
+      <li>Press <kbd>Return</kbd> to publish the public feed. GitHub opens with a token page already filled in: click <strong>Generate token</strong>, copy it and paste it into Terminal.</li>
+    </ul>
+  </li>
+</ol>
+
+<p>The installer takes the first reading and schedules one every 5 minutes. It checks that the background job can use Bluetooth, then opens your public feed link. Any AI agent can read that link.</p>
+
+<p class="note">The installer needs Terminal because macOS doesn't let a web page install background software. That's by design. The public feed holds your latest indoor temperature and humidity plus 30 days of hourly averages, on a Gist linked to your GitHub account. It contains no location, device IDs or passwords. Keep the Mac awake and logged in.</p>
+
+<p><small>Prefer a download? <a href="Inkbird-Mac.zip">Inkbird-Mac.zip</a>. Open the folder, then Control-click <strong>Install Inkbird.command</strong> → Open. Source and docs: <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">GitHub</a>. Not signed or notarised.</small></p>
+
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const text = document.getElementById("cmd").textContent;
+    const status = document.getElementById("copied");
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Copied. Now paste it into Terminal.";
+    } catch (error) {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById("cmd"));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Press ⌘C to copy the selected line.";
+    }
+  });
+</script>
+</html>

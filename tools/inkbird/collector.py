@@ -105,6 +105,10 @@ def _set_state(connection, key, value):
         connection.execute("INSERT OR REPLACE INTO state VALUES (?,?)", (key, json.dumps(value)))
 
 
+def read_last_scan(connection):
+    return _get_state(connection, "last_scan")
+
+
 def _write_atomically(path, text):
     temporary = path.with_name(path.name + ".tmp")
     temporary.write_text(text)

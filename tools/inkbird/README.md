@@ -22,15 +22,28 @@ The target sensor is an **IBS-TH2 Plus**. It advertises as `sps`, so inkbird-ble
 
 Synthetic tests are not hardware verification. Treat the collector as unproven until the checklist at the bottom passes on the Mac.
 
-## Easiest setup: browser installer
+## Easiest setup: one line
 
-On the Mac:
+On the Mac, go to **https://dadlan-inkbird.vercel.app**. Or open Terminal and paste:
 
-1. Open https://parris-tech-services.github.io/DadlanControlCentre/inkbird/.
-2. Download and extract the ZIP.
-3. Open `Install Inkbird.command`.
+```sh
+curl -fsSL https://dadlan-inkbird.vercel.app/install.sh | bash
+```
 
-The installer puts a private Python runtime (via uv) and the pinned packages into the data folder. It then runs the full self-test on the Mac, scans for the sensor and asks you to pick the reading that matches the Inkbird app. It offers the public feed (below), takes a first reading and installs the five-minute LaunchAgent. It doesn't set up AI or email; add those to `config.json` afterwards. The installer isn't notarised and hasn't been run on a real Mac yet.
+The installer:
+
+1. Puts a private Python runtime (via uv) and the pinned packages in the data folder.
+2. Runs the full self-test on the Mac.
+3. Scans for the sensor and asks you to pick the reading that matches the Inkbird app.
+4. Offers the public feed. Pressing Return means yes.
+5. Takes a first reading and installs the five-minute LaunchAgent.
+6. **Checks that the background job itself can read Bluetooth**, and tells you if macOS blocked it.
+
+It doesn't set up AI or email; add those to `config.json` afterwards.
+
+A browser can't install background software on macOS, so Terminal is unavoidable. A `.command` file downloaded in a browser hits Gatekeeper's "unidentified developer" block, and `curl` doesn't. The ZIP is still on the page as a fallback. Nothing is signed or notarised, and nothing has been run on a real Mac yet.
+
+`dadlan-inkbird.vercel.app` only proxies the GitHub Pages build of this repo (see `short-link/`), so it always serves the current version.
 
 ## Manual setup on the Mac
 
@@ -135,9 +148,18 @@ If `status.json` or Home Assistant fails, the error is logged and reports still 
 
 ## Public feed (opt-in)
 
-Set `"public_gist": {"enabled": true, "token": "..."}`, using a classic token with only the `gist` scope. Each hour, the collector then publishes 30 days of **hourly** temperature and humidity statistics to a public Gist linked to your GitHub account. It publishes no raw timestamps, battery level, location, device IDs or credentials.
+Set `"public_gist": {"enabled": true, "token": "..."}`, using a classic token with only the `gist` scope. The installer sets this up when you press Return at the feed prompt.
 
-Anyone can read and copy that data, and Gist revision history can persist. To stop, revoke the token and delete the Gist. Copies others have made may remain.
+The collector then keeps a public Gist (`inkbird.json`) linked to your GitHub account, which any AI agent can read at its raw URL. The file holds:
+
+- `about`: what the data is, its units, and when to treat it as stale.
+- `summary`: one line.
+- `latest`: the newest temperature and humidity, with its 5-minute time slot in UTC.
+- `hours`: 30 days of hourly min, max and mean.
+
+The Gist updates when there's a new reading, at most every 15 minutes. It publishes no battery level, location, device IDs or credentials.
+
+Anyone can read and copy that data. Gist revision history keeps about a 15-minute timeline. To stop, revoke the token and delete the Gist. Copies others have made may remain.
 
 ## Data and recovery
 
