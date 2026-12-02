@@ -32,3 +32,21 @@ node tools/suite.mjs import windows-doctor /private/windows.json > "$DADLAN_REPO
 For Action1 use the existing JoshDashboard4 security/autopatch-ai/integrations.py normalizer with the authorised organisation, not a new OAuth implementation. Save its normalized result as action1.json. Partial coverage remains partial; no endpoint names or credentials are shown. Source: https://github.com/joshualparris/JoshDashboard4/blob/main/security/autopatch-ai/INTEGRATIONS.md. Report freshness is based on the older of generated and received timestamps, not necessarily the underlying device scan time. Local files are untrusted receipts, not signed attestations. No per-device mapping inferred from aggregate counts. Missing or malformed files fail closed.
 
 Start the DadLAN Next server locally with `npm run dev -- --hostname 127.0.0.1` and open /systems. Do not expose it to a public tunnel. This change does not start ForgeGrid or change its manual-only policy. Physical fleet, Action1 authentication, report transfer and deployed local runtime remain to be tested on the Fedora workstation. No static Pages changes.
+
+### Explicit receipt collector (preferred to manual redirection)
+
+From DadLAN's checkout on the authorised workstation:
+
+```sh
+export ANTISLOP_CHECKOUT=/absolute/path/to/AntiSlop
+export DADLAN_REPORT_DIR="$HOME/.local/share/dadlan/reports"
+mkdir -p "$DADLAN_REPORT_DIR" && chmod 700 "$DADLAN_REPORT_DIR"
+npm run reports -- antislop /path/to/trusted-draft.md
+npm run reports -- autopatch
+npm run reports -- forgegrid https://COORDINATOR:8080 /private/public-cert.pem INDEPENDENT_SHA256
+npm run reports -- fedora-doctor /private/scan.json
+npm run reports -- windows-doctor /private/windows.json
+# Mac only: npm run reports -- mac-doctor
+```
+
+The collector delegates to the installed AntiSlop compatibility CLI, uses a bounded child process without inherited API credentials, writes a private 0600 file atomically only on successful schema-matching output, and retains older receipts on errors (they become stale). It never starts services or patches. The Action1 provider still uses the separate existing JoshDashboard4 collector. macOS ACLs and Windows directory ACLs must be managed by the owner. The Next server needs the same DADLAN_REPORT_DIR and a local restart to load config.

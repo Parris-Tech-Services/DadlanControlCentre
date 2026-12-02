@@ -30,6 +30,7 @@ function action1(data: Obj): Record<string, number> | undefined {
   if (data.tool !== "action1" || data.status !== "PATCH_POSTURE_NOT_VULNERABILITY_VERIFIED") return;
   const metrics = counts(data, ["host_count","total_reported","measured_hosts","hosts_needing_updates_observed"]);
   if (Object.keys(metrics).length !== 4) return;
+  if (metrics.measured_hosts > metrics.host_count || metrics.host_count > metrics.total_reported || metrics.hosts_needing_updates_observed > metrics.measured_hosts) return;
   if (data.stats_complete === true && metrics.host_count === metrics.total_reported && metrics.measured_hosts === metrics.host_count && metrics.host_count > 0) Object.assign(metrics, counts(data.counts,["missing_critical_updates","missing_other_updates"]));
   return metrics;
 }
@@ -59,12 +60,14 @@ function metricsFor(p: Provider, data: Obj): Record<string, number> | undefined 
   if (p.kind === "action1") return action1(data);
   if (data.schema_version !== 1 || data.kind !== p.kind) return;
   if (p.kind === "provider-import") return imported(p,data);
+  if (p.id === "mac-doctor" && object(object(data.results)?.system)?.platform !== "darwin") return;
   return engineCounts(data);
 }
 export function summariseReport(p: Provider, value: unknown, receivedMs: number, now = Date.now()): ProviderReport {
   const result = base(p);
   const data = object(value);
-  const metrics = data && metricsFor(p,data);
+  if (!data) return result;
+  const metrics = metricsFor(p,data);
   if (!metrics || !Number.isFinite(receivedMs) || receivedMs > now + 60000) return result;
   const generated = p.kind === "action1" ? receivedMs : Date.parse(String(data.generated ?? ""));
   if (!Number.isFinite(generated) || generated > now + 60000) return result;
