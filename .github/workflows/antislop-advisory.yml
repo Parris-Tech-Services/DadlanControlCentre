@@ -1,0 +1,18 @@
+name: AntiSlop advisory
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - README.md
+      - docs/ARCHITECTURE.md
+      - .github/workflows/antislop-advisory.yml
+
+permissions:
+  contents: read
+
+jobs:
+  writing-quality:
+    uses: Parris-Tech-Services/AntiSlop/.github/workflows/advisory.yml@626f6afbc9d0dbf426ff7fc7509b400959a4c05b
+    with:
+      targets: '["README.md","docs/ARCHITECTURE.md"]'

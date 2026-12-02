@@ -68,3 +68,7 @@ AutoPatch initially returned `ECONNREFUSED`. After reviewing canonical AutoPatch
 The production `/systems` page returned HTTP 200 and rendered both receipts without raw diagnostic fields in headless Chromium and Firefox at 390x844 and 1280x900. DadLAN's local WebKit runtime was not verified; AntiSlop's current-main WebKit browser workflow passed separately.
 
 No remote computer was patched, rebooted or reconfigured. The only remote action was starting the already-installed worker service and the bounded challenge execution authorized for this integration.
+
+### AntiSlop portfolio pilot
+
+`.github/workflows/antislop-advisory.yml` calls the reusable AntiSlop workflow pinned to `626f6afbc9d0dbf426ff7fc7509b400959a4c05b`, selecting only `README.md` and this architecture document. It runs manually or when those selected docs or the caller workflow change. The reusable workflow pins its scoring engine to `7604a73fef2b3db93d45db4c57e88cff25610183`, grants contents-read only, and publishes aggregate counts/scores without raw text or findings. It is advisory-only; existing DadLAN checks and release decisions remain authoritative. A local dry run with the pinned engine produced valid aggregate output for both selected documents, without raw text or findings; the first GitHub-hosted run is the live integration gate.
