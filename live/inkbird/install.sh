@@ -1,6 +1,6 @@
 #!/bin/bash
 # DadLAN Inkbird one-line installer for macOS:
-#   curl -fsSL https://dadlan-inkbird.vercel.app/install.sh | bash
+#   curl -fsSL https://parris-tech-services.github.io/DadlanControlCentre/inkbird/install.sh | bash
 # Downloads the installer that GitHub Actions builds from Parris-Tech-Services/DadlanControlCentre
 # (tools/inkbird) and runs it. Downloading with curl avoids the "unidentified developer" block that
 # a browser-downloaded .command file triggers.
