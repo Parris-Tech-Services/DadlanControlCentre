@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "Google Health API (Fitbit), synced hourly by a Mac",
  "timezone": "Australia/Sydney",
- "published_at_utc": "2026-12-02T21:49:49+00:00",
+ "published_at_utc": "2026-12-02T22:50:21+00:00",
  "about": "Daily Fitbit summaries for the last 30 days. Today is partial. A missing value means no measurement, not zero. Sleep counts on the day you woke up.",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
@@ -521,6 +521,11 @@
    "sleep_light_minutes": 286.0,
    "sleep_deep_minutes": 68.0,
    "sleep_rem_minutes": 107.0
+  },
+  {
+   "date": "2026-12-03",
+   "steps": 657.0,
+   "distance_m": 443.48
   }
  ],
  "errors": {}

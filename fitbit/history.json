@@ -1,7 +1,7 @@
 {
  "about": "Fitbit daily summaries via the Google Health API, from the Mac. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json",
- "updated_from_feed_at_utc": "2026-12-02T21:49:49+00:00",
+ "updated_from_feed_at_utc": "2026-12-02T22:50:21+00:00",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
   "steps": "steps that day",
@@ -519,6 +519,11 @@
    "sleep_light_minutes": 286.0,
    "sleep_deep_minutes": 68.0,
    "sleep_rem_minutes": 107.0
+  },
+  {
+   "date": "2026-12-03",
+   "steps": 657.0,
+   "distance_m": 443.48
   }
  ]
 }
