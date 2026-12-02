@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sets up the hourly Fitbit sync on this Mac. Run by: curl -fsSL https://claude-inkbird.vercel.app/fitbit | bash
+# Sets up (or updates) the Fitbit sync on this Mac. Run by: curl -fsSL https://claude-inkbird.vercel.app/fitbit | bash
 set -euo pipefail
 umask 077
 trap 'echo; read -r -p "Press Return to close..." _ || true' EXIT

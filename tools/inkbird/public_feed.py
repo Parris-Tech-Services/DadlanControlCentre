@@ -3,25 +3,44 @@ Credentials, device identifiers and location stay local."""
 import datetime as dt
 import json
 import urllib.request
-from extensions import atomic_json
+from extensions import atomic_json, dew_point
 
-# Published at most every 15 minutes, and only when there is a new reading: fresh enough for
-# "what's the temperature now?" without writing a Gist revision on every 5-minute sample.
-PUBLISH_EVERY_SECONDS = 900
+# Published at most every 5 minutes, and only when there is a new reading.
+PUBLISH_EVERY_SECONDS = 300
+RECENT_SECONDS = 86400
 ABOUT = ("Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every "
-         "5 minutes on a Mac and published about every 15 minutes. Times are UTC. Measured values only. If "
-         "latest.observed_at_utc is more than 30 minutes old, the collector is offline and the reading is stale.")
+         "2 minutes on a Mac and published about every 5 minutes. Times are UTC. 'recent' holds every individual "
+         "reading from the last 24 hours; 'hours' holds 30 days of hourly aggregates. Dew point (°C) is calculated "
+         "from temperature and humidity. If latest.observed_at_utc is more than 15 minutes old, the collector is "
+         "offline and the reading is stale.")
 
 
 def _utc(timestamp):
     return dt.datetime.fromtimestamp(timestamp, dt.timezone.utc).isoformat()
 
 
+def _reading(row):
+    ts, temp, humidity, battery = row
+    return {"observed_at_utc": _utc(ts), "temperature_c": round(temp, 2), "humidity_percent": round(humidity, 2),
+            "dew_point_c": dew_point(temp, humidity), "battery_percent": battery}
+
+
 def _latest(c):
-    row = c.execute("SELECT ts,temp,humidity FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
-    if not row:
-        return None
-    return {"observed_at_utc": _utc(row[0]), "temperature_c": round(row[1], 2), "humidity_percent": round(row[2], 2)}
+    row = c.execute("SELECT ts,temp,humidity,battery FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
+    return _reading(row) if row else None
+
+
+def _recent(c, now):
+    rows = c.execute("SELECT ts,temp,humidity,battery FROM readings WHERE ts>=? ORDER BY ts",
+                     (int(now.timestamp()) - RECENT_SECONDS,)).fetchall()
+    return [_reading(row) for row in rows]
+
+
+def _hour(row):
+    bucket, n, lo, hi, avg, hl, hh, ha = row
+    return {"hour_utc": _utc(bucket), "samples": n, "temp_c": {"min": round(lo, 2), "max": round(hi, 2), "mean": round(avg, 2)},
+            "humidity_pct": {"min": round(hl, 2), "max": round(hh, 2), "mean": round(ha, 2)},
+            "dew_point_c_mean": dew_point(avg, ha)}
 
 
 def payload(c, now, zone):
@@ -31,9 +50,7 @@ def payload(c, now, zone):
     summary = f"Latest: {latest['temperature_c']} °C, {latest['humidity_percent']} % RH at {latest['observed_at_utc']}." if latest else "No readings yet."
     return {"schema": 2, "about": ABOUT, "model": "IBS-TH2 Plus", "summary": summary, "latest": latest,
             "published_at_utc": _utc(int(now.timestamp())), "interval": "hourly aggregates",
-            "updated_hour_utc": _utc(end),
-            "hours": [{"hour_utc": _utc(b), "samples": n, "temp_c": {"min": round(lo, 2), "max": round(hi, 2), "mean": round(avg, 2)},
-                       "humidity_pct": {"min": round(hl, 2), "max": round(hh, 2), "mean": round(ha, 2)}} for b, n, lo, hi, avg, hl, hh, ha in rows]}
+            "updated_hour_utc": _utc(end), "recent": _recent(c, now), "hours": [_hour(row) for row in rows]}
 
 
 def _is_due(prev, data, now):

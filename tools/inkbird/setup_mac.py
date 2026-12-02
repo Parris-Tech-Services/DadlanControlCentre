@@ -16,7 +16,7 @@ from extensions import atomic_json
 
 TOKEN_URL = "https://github.com/settings/tokens/new?description=Inkbird%20public%20feed&scopes=gist"
 BACKGROUND_WAIT_SECONDS = 90
-PUBLIC_NOTICE = ("PUBLIC FEED: your latest indoor temperature and humidity (refreshed about every 15 minutes) plus 30 days of "
+PUBLIC_NOTICE = ("PUBLIC FEED: your latest indoor temperature and humidity (refreshed about every 5 minutes) plus 30 days of "
                  "hourly averages will be public on a GitHub Gist linked to your account, so any AI agent can read them. "
                  "No location, device IDs or credentials are published. Anyone may copy it, and Gist history persists.")
 
@@ -102,7 +102,7 @@ def report_public_feed(root, config):
         return
     receipt = root / "public-feed.json"
     if not receipt.exists():
-        print("Public feed NOT published yet. Check collector-error.log; the collector retries every 5 minutes.")
+        print("Public feed NOT published yet. Check collector-error.log; the collector retries every 2 minutes.")
         return
     link = json.loads(receipt.read_text())["url"]
     print("Public AI-readable feed (give this link to any AI agent):", link)
@@ -128,7 +128,7 @@ def main():
     print(f"Checking that the background job can use Bluetooth (up to {BACKGROUND_WAIT_SECONDS} seconds)…")
     report_background(root, wait_for_background_scan(root, started))
     report_public_feed(root, config)
-    print("Done. Readings are taken every 5 minutes while this Mac is awake and you're logged in. Data:", root)
+    print("Done. Readings are taken every 2 minutes while this Mac is awake and you're logged in. Data:", root)
 
 
 if __name__ == "__main__":

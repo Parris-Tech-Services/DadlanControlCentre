@@ -180,6 +180,26 @@ class ApiTests(unittest.TestCase):
             fs.build_feed({"2026-12-01": {"date": "2026-12-01"}}, {}, ["Google Health API isn't switched on"], NOW)
 
 
+class ExtraDataTests(unittest.TestCase):
+    def test_numbers_flattens_nested_values(self):
+        self.assertEqual(fs.numbers({"countSum": 12, "zones": {"fatBurn": 3, "label": "x"}, "ok": True}, "floors"),
+                         {"floors_count_sum": 12, "floors_zones_fat_burn": 3})
+
+    def test_extra_types_are_collected_generically(self):
+        answers = full_answers()
+        answers["floors"] = {"rollupDataPoints": [{"civilStartTime": {"date": civil_date("2026-12-01")},
+                                                   "floors": {"countSum": 7}}]}
+        answers["daily-vo2-max"] = {"dataPoints": [{"dailyVo2Max": {"date": civil_date("2026-12-01"), "vo2Max": 41.5}}]}
+        answers["exercise"] = {"dataPoints": [{"exercise": {"interval": {"civilEndTime": {"date": civil_date("2026-12-01")}},
+                                                            "metricsSummary": {"caloriesKcal": 300}}}] * 2}
+        answers["weight"] = 404
+        rows, errors, _ = fs.collect(fs.HealthApi(FakeSession(answers)), NOW)
+        day = rows["2026-12-01"]
+        self.assertEqual((day["floors_count_sum"], day["vo2_max_vo2_max"]), (7, 41.5))
+        self.assertEqual((day["exercise_sessions"], day["exercise_calories_kcal"]), (2, 600))
+        self.assertIn("weight", errors)
+
+
 class ClientAndTokenTests(TempHome):
     def write(self, path, data):
         Path(path).write_text(json.dumps(data))

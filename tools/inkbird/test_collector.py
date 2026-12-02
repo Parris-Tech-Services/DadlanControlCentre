@@ -60,9 +60,10 @@ class StorageTests(TempRoot):
         self.assertEqual(rows, [(300, 29.95, 39.71, 100), (600, 31, 61, None)])
 
     def test_summary_reports_measured_values_and_coverage(self):
-        collector.store_reading(self.connection, 300, 29.95, 39.71, 100)
-        collector.store_reading(self.connection, 600, 31, 61)
-        summary = collector.summarise(self.connection, 0, 900)
+        step = collector.SAMPLE_SECONDS
+        collector.store_reading(self.connection, step, 29.95, 39.71, 100)
+        collector.store_reading(self.connection, 2 * step, 31, 61)
+        summary = collector.summarise(self.connection, 0, 3 * step)
         self.assertEqual((summary["samples"], summary["expected_samples"], summary["coverage_percent"]), (2, 3, 66.7))
         self.assertEqual(summary["temperature_c"], {"min": 29.95, "max": 31.0, "mean": 30.48})
         self.assertEqual((summary["samples_at_or_above_30c"], summary["samples_at_or_above_60_percent_rh"]), (1, 1))
@@ -299,12 +300,12 @@ class CollectAndStatusTests(TempRoot):
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             return collector.collect_sample(self.connection, {"sensor_id": MAC_UUID}, now_epoch, scanner)
 
-    def test_stores_a_reading_in_its_five_minute_bucket(self):
+    def test_stores_a_reading_in_its_sample_bucket(self):
         async def scanner(target):
             return FakeObserver({target: {"model": "IBS-TH", "rssi": -61, "temperature": 23.4, "humidity": 51.0, "battery": 77}})
 
         self.assertEqual(self.collect(scanner), {"result": "stored", "model": "IBS-TH", "rssi": -61})
-        self.assertEqual(self.connection.execute("SELECT * FROM readings").fetchall(), [(1_764_640_123 // 300 * 300, 23.4, 51.0, 77)])
+        self.assertEqual(self.connection.execute("SELECT * FROM readings").fetchall(), [(1_764_640_123 // collector.SAMPLE_SECONDS * collector.SAMPLE_SECONDS, 23.4, 51.0, 77)])
 
     def test_explains_why_nothing_was_stored(self):
         async def silent(target):
@@ -356,10 +357,10 @@ class LaunchAgentTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 collector.install_launch_agent(Path(tmp) / "data")
 
-    def test_launch_agent_runs_every_five_minutes_with_private_logs(self):
+    def test_launch_agent_runs_every_two_minutes_with_private_logs(self):
         spec = collector.launch_agent_spec(Path("/data"), "/venv/bin/python", "/repo/collector.py")
         self.assertEqual(spec["ProgramArguments"], ["/venv/bin/python", "/repo/collector.py", "run", "--root", "/data"])
-        self.assertEqual((spec["StartInterval"], spec["RunAtLoad"]), (300, True))
+        self.assertEqual((spec["StartInterval"], spec["RunAtLoad"]), (120, True))
         self.assertEqual(spec["StandardErrorPath"], "/data/collector-error.log")
 
 

@@ -43,7 +43,7 @@ ZONE = ZoneInfo("Australia/Sydney")
 WINDOW_DAYS = 30
 GIST_FILE = "google-health.json"
 LABEL = "au.dadlan.fitbit"
-SYNC_SECONDS = 3600
+SYNC_SECONDS = 1200
 RECONNECT_GAP_SECONDS = 12 * 3600
 CONSENT_TIMEOUT_SECONDS = 600
 ENABLE_API_URL = "https://console.cloud.google.com/apis/library/health.googleapis.com"
@@ -67,6 +67,11 @@ DAILY = (
     ("daily-oxygen-saturation", "dailyOxygenSaturation", "averagePercentage", "spo2_percent"),
     ("daily-respiratory-rate", "dailyRespiratoryRate", "breathsPerMinute", "respiratory_rate"),
 )
+# Extra data types read generically: every number Google returns is kept, named <type>_<field>.
+# Types Google doesn't support for this account just show up in "errors" and are skipped.
+EXTRA_ROLLUPS = ("floors", "total-calories", "active-zone-minutes", "active-minutes", "time-in-heart-rate-zone",
+                 "sedentary-period", "altitude", "weight", "body-fat")
+EXTRA_DAILY = ("daily-sleep-temperature-derivations", "daily-vo2-max", "daily-heart-rate-zones", "activity-level")
 SLEEP_TOTALS = (("minutesAsleep", "sleep_minutes"), ("minutesInSleepPeriod", "sleep_session_minutes"),
                 ("minutesAwake", "sleep_awake_minutes"))
 SLEEP_STAGES = {"LIGHT", "DEEP", "REM", "AWAKE", "ASLEEP", "RESTLESS"}
@@ -85,6 +90,10 @@ FIELDS = {
     "sleep_session_minutes": "minutes in bed for sleep ending that day",
     "sleep_awake_minutes": "minutes awake during sleep ending that day",
     "sleep_<stage>_minutes": "minutes in each sleep stage (light, deep, rem, awake, asleep, restless)",
+    "exercise_sessions": "workouts ending that day",
+    "exercise_<field>": "workout totals for the day, as Google names them",
+    "<type>_<field>": "other Google Health values (floors, calories, zone minutes, weight, VO2 max, sleep "
+                      "temperature, ...), named after the Google Health data type and field",
 }
 
 
@@ -294,10 +303,62 @@ def collect_sleep(api, rows, start, end, spec=None) -> None:
         add_sleep(rows, point)
 
 
+def camel(kebab: str) -> str:
+    first, *rest = kebab.split("-")
+    return first + "".join(part.title() for part in rest)
+
+
+def numbers(obj, prefix: str, depth: int = 2) -> dict:
+    """Every numeric leaf of a Google Health value, flattened to snake_case keys."""
+    if number(obj) is not None:
+        return {prefix: obj}
+    if not isinstance(obj, dict) or depth == 0:
+        return {}
+    return functools.reduce(lambda found, item: {**found, **numbers(item[1], f"{prefix}_{snake(item[0])}", depth - 1)},
+                            obj.items(), {})
+
+
+def put_all(rows: dict, day, values: dict, add: bool = False) -> None:
+    for key, value in values.items():
+        put(rows, day, key, value, add=add)
+
+
+def collect_extra_rollup(api, rows, start, end, spec) -> None:
+    field, prefix = camel(spec), snake(camel(spec))
+    for item in rollup_points(api, spec, start, end):
+        put_all(rows, date_text(item.get("civilStartTime", {})), numbers(item.get(field), prefix))
+
+
+def collect_extra_daily(api, rows, start, end, spec) -> None:
+    field, prefix = camel(spec), snake(camel(spec)).removeprefix("daily_")
+    column = snake(field) + ".date"
+    for point in reconcile(api, spec, f'{column} >= "{start}" AND {column} < "{end}"'):
+        reading = as_dict(point.get(field))
+        put_all(rows, date_text(reading.get("date", {})), numbers({k: v for k, v in reading.items() if k != "date"}, prefix))
+
+
+def add_exercise(rows: dict, point: dict) -> None:
+    exercise = as_dict(point.get("exercise"))
+    day = sleep_day(exercise)
+    put(rows, day, "exercise_sessions", 1, add=True)
+    put_all(rows, day, numbers(exercise.get("metricsSummary", exercise.get("summary")), "exercise"), add=True)
+
+
+def collect_exercise(api, rows, start, end, spec=None) -> None:
+    column = "exercise.interval.civil_end_time"
+    for point in reconcile(api, "exercise", f'{column} >= "{start}T00:00:00" AND {column} < "{end}T00:00:00"'):
+        add_exercise(rows, point)
+
+
+def jobs_for(job, specs, name=lambda spec: spec[0]):
+    return [(name(spec), functools.partial(job, spec=spec)) for spec in specs]
+
+
 def collectors():
-    jobs = [(spec[0], functools.partial(collect_rollup, spec=spec)) for spec in ROLLUPS]
-    jobs += [(spec[0], functools.partial(collect_daily, spec=spec)) for spec in DAILY]
-    return jobs + [("sleep", collect_sleep)]
+    plain = lambda spec: spec  # noqa: E731 - extra types are named by their plain string
+    return (jobs_for(collect_rollup, ROLLUPS) + jobs_for(collect_daily, DAILY)
+            + jobs_for(collect_extra_rollup, EXTRA_ROLLUPS, plain) + jobs_for(collect_extra_daily, EXTRA_DAILY, plain)
+            + [("sleep", collect_sleep), ("exercise", collect_exercise)])
 
 
 def collect(api, now: dt.datetime):
@@ -322,7 +383,7 @@ def build_feed(rows: dict, errors: dict, problems: list, now: dt.datetime) -> di
     days = [row for row in rows.values() if len(row) > 1]
     if not days:
         raise no_data_error(problems)
-    return {"schema": 1, "source": "Google Health API (Fitbit), synced hourly by a Mac",
+    return {"schema": 1, "source": "Google Health API (Fitbit), synced every 20 minutes by a Mac",
             "timezone": str(ZONE), "published_at_utc": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
             "about": f"Daily Fitbit summaries for the last {WINDOW_DAYS} days. Today is partial. A missing value "
                      "means no measurement, not zero. Sleep counts on the day you woke up.",
@@ -451,7 +512,7 @@ def gist_error(code: int) -> SyncError:
 
 
 def gist_save(token: str, gist_id, feed: dict) -> dict:
-    body = {"description": "Fitbit daily summaries (Google Health API), updated hourly",
+    body = {"description": "Fitbit daily summaries (Google Health API), updated every 20 minutes",
             "files": {GIST_FILE: {"content": json.dumps(feed, indent=1)}}}
     url, method = (f"https://api.github.com/gists/{gist_id}", "PATCH") if gist_id else ("https://api.github.com/gists", "POST")
     if not gist_id:
@@ -523,7 +584,7 @@ def cmd_install(args=None) -> int:
                        "StandardOutPath": str(logs / "sync.log"), "StandardErrorPath": str(logs / "sync.log")}, out)
     cmd_uninstall(quiet=True)
     subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(plist_path())], check=True)
-    log("✓ Fitbit will sync every hour while the Mac is on.")
+    log("✓ Fitbit will sync every 20 minutes while the Mac is on.")
     return 0
 
 
@@ -563,7 +624,20 @@ def ask_publishing(settings: dict) -> dict:
     return {**settings, "public": True, "github_token": token}
 
 
+def already_set_up() -> bool:
+    return (ROOT / "credentials.json").exists() and (ROOT / "config.json").exists()
+
+
+def cmd_update() -> int:
+    log("Already set up: updating the app and keeping your sign-in and publishing choices.")
+    cmd_sync()
+    cmd_install()
+    return cmd_status()
+
+
 def cmd_setup(args=None) -> int:
+    if already_set_up():
+        return cmd_update()
     client = save_client(ask_client())
     atomic_json(ROOT / "config.json", ask_publishing(config()))
     log("Opening Google sign-in. Choose your Fitbit Google account, click Continue past the 'not verified' "

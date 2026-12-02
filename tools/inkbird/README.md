@@ -104,7 +104,7 @@ Then:
 ```sh
 python collector.py run            # one scan + any due reports
 python collector.py status         # latest reading, last scan result, undelivered reports
-python collector.py install        # LaunchAgent: every 5 minutes while you're logged in
+python collector.py install        # LaunchAgent: every 2 minutes while you're logged in
 launchctl print "gui/$(id -u)/au.dadlan.inkbird"
 ```
 

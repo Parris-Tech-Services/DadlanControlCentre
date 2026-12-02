@@ -30,7 +30,7 @@ from public_feed import publish as publish_public_feed
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
 ZONE = ZoneInfo("Australia/Sydney")
 LABEL = "au.dadlan.inkbird"
-SAMPLE_SECONDS = 300
+SAMPLE_SECONDS = 120
 SCAN_SECONDS = 20
 DISCOVER_SECONDS = 30
 # After a failed delivery, wait an hour before trying again. Each period is only
@@ -188,7 +188,7 @@ def due_periods(now):
 # --- Report text -------------------------------------------------------------
 
 def _coverage_line(data):
-    line = f"Coverage: {data['coverage_percent']}% of expected 5-minute samples ({data['samples']}/{data['expected_samples']})."
+    line = f"Coverage: {data['coverage_percent']}% of expected {SAMPLE_SECONDS // 60}-minute samples ({data['samples']}/{data['expected_samples']})."
     if data["coverage_percent"] < LOW_COVERAGE_PERCENT:
         line += " LOW COVERAGE: extremes and averages may miss part of the period."
     return line

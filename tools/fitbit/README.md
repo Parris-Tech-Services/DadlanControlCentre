@@ -1,7 +1,7 @@
 # Fitbit sync for macOS (Google Health API)
 
 Pulls daily Fitbit summaries (steps, distance, heart rate, resting heart rate, HRV, SpO₂, breathing rate and
-sleep) from Google's cloud every hour and publishes them as public JSON for dashboards and AI agents.
+sleep) from Google's cloud every 20 minutes and publishes them as public JSON for dashboards and AI agents.
 
 Google switched off the old Fitbit Web API on 2 November 2026. Its replacement, the Google Health API, needs
 an OAuth client from your own Google Cloud project, which you set up once.
@@ -19,13 +19,17 @@ an OAuth client from your own Google Cloud project, which you set up once.
    ```
 
    It installs a private Python, finds the client file, asks whether to publish (and reuses the Inkbird GitHub
-   token if there is one), opens Google sign-in, syncs once and adds an hourly LaunchAgent.
+   token if there is one), opens Google sign-in, syncs once and adds a LaunchAgent that syncs every 20 minutes.
 
 At the "Google hasn't verified this app" screen choose Continue: it's your own app. Allow every box.
 
+Besides the core metrics it also tries floors, calories, active zone minutes, active minutes, time in heart-rate zones, sedentary periods, altitude, weight, body fat, workouts, VO2 max, sleep temperature and heart-rate zones. Every number Google returns is kept as `<type>_<field>`; types your account doesn't have are listed in `errors`.
+
+Running the installer again on a Mac that's already set up just updates the app: no questions, no new sign-in.
+
 ## The weekly sign-in
 
-Google expires sign-ins for apps in Testing after 7 days. When that happens, the hourly job opens a Google
+Google expires sign-ins for apps in Testing after 7 days. When that happens, the sync job opens a Google
 sign-in tab and shows a notification (at most once every 12 hours). You can also open **Reconnect Fitbit**
 from Spotlight at any time.
 
@@ -38,7 +42,7 @@ from Spotlight at any time.
 | Public repo, all history | https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/history.json |
 | Short link | https://claude-inkbird.vercel.app/fitbit.json |
 
-The repo copies are made hourly by `.github/workflows/public-data.yml` (`tools/public-data/mirror.py`), which
+The repo copies are refreshed about every 10 minutes by `.github/workflows/public-data.yml` (`tools/public-data/mirror.py`), which
 needs no token. Public repo history keeps every past value.
 
 Feed shape (`schema: 1`): `days[]` with `date` plus whichever metrics were measured; `fields` explains each
