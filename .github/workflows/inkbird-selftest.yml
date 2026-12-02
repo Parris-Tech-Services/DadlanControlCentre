@@ -13,11 +13,19 @@ permissions:
   contents: read
 jobs:
   self-test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install bleak inkbird-ble habluetooth
       - run: python -m py_compile tools/inkbird/collector.py
       - run: python tools/inkbird/collector.py self-test
+      - run: python -c "from bleak import BleakScanner; from habluetooth import BluetoothServiceInfoBleak; from inkbird_ble import INKBIRDBluetoothDeviceData; INKBIRDBluetoothDeviceData()"
+      - run: python -m unittest discover -s tools/inkbird -p 'test_*.py' -v
