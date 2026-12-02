@@ -408,11 +408,27 @@ class DecoderTests(unittest.TestCase):
         observer = self.observe((*IBS_TH, other), IBS_TH, target=MAC_UUID.lower())
         self.assertEqual(list(observer.readings), [MAC_UUID])
 
+    @unittest.skipUnless(__import__("sys").platform == "darwin", "CoreBluetooth NSString regression")
+    def test_macos_bridged_strings_are_normalised(self):
+        from Foundation import NSString
+        from types import SimpleNamespace
+        device, advert = advertisement(*IBS_TH)
+        native_address = NSString.stringWithString_(MAC_UUID)
+        native_name = NSString.stringWithString_("sps")
+        device = SimpleNamespace(address=native_address, name=native_name)
+        advert = advert._replace(local_name=None)
+        observer = collector.AdvertisementObserver()
+        observer.observe(device, advert)
+        self.assertEqual(observer.decoder_errors, {})
+        self.assertAlmostEqual(observer.readings[MAC_UUID]["temperature"], 20.44)
+        self.assertIs(type(next(iter(observer.readings))), str)
+
     def test_decoder_exceptions_are_counted_for_discover_output(self):
         observer = collector.AdvertisementObserver()
         with mock.patch.object(observer, "_new_parser", side_effect=RuntimeError("boom")):
             observer.observe(*advertisement(*IBS_TH))
         self.assertEqual(collector.discovery_report(observer)["decoder_errors"], {"RuntimeError": 1})
+        self.assertIn("boom", collector.discovery_report(observer)["decoder_error_examples"]["RuntimeError"])
 
     def test_scanner_wiring_with_a_simulated_bleak_scanner(self):
         class Scanner:
