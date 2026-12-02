@@ -19,6 +19,10 @@
     {
       "source": "/fitbit-feed.html",
       "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/JoshHealth/main/public/fitbit-feed.html"
+    },
+    {
+      "source": "/fitbit-connect.html",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/JoshHealth/main/public/fitbit-connect.html"
     }
   ],
   "headers": [
@@ -80,6 +84,19 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://gist.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fitbit-connect.html",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     }
