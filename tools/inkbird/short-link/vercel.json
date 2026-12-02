@@ -15,6 +15,10 @@
     {
       "source": "/feed.json",
       "destination": "https://gist.githubusercontent.com/joshualparris/e760b682317bb81cde09091f065a358f/raw/inkbird.json"
+    },
+    {
+      "source": "/fitbit-feed.html",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/JoshHealth/main/public/fitbit-feed.html"
     }
   ],
   "headers": [
@@ -63,6 +67,19 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/fitbit-feed.html",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://gist.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     }
