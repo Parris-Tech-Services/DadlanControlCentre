@@ -336,9 +336,10 @@ def _describe_scan_error(exc):
 def _service_info(device, advertisement):
     from habluetooth import BluetoothServiceInfoBleak
     return BluetoothServiceInfoBleak(
-        name=advertisement.local_name or device.name or "", address=device.address, rssi=advertisement.rssi,
-        manufacturer_data=advertisement.manufacturer_data, service_data=advertisement.service_data,
-        service_uuids=advertisement.service_uuids, source="local", device=device, advertisement=advertisement,
+        name=str(advertisement.local_name or device.name or ""), address=str(device.address), rssi=int(advertisement.rssi),
+        manufacturer_data={int(k): bytes(v) for k,v in advertisement.manufacturer_data.items()},
+        service_data={str(k): bytes(v) for k,v in advertisement.service_data.items()},
+        service_uuids=[str(v) for v in advertisement.service_uuids], source="local", device=device, advertisement=advertisement,
         connectable=True, time=time.monotonic(), tx_power=advertisement.tx_power or 0, raw=None)
 
 
@@ -360,6 +361,7 @@ class AdvertisementObserver:
         self.readings = {}
         self.unusable = {}
         self.decoder_errors = {}
+        self.decoder_error_examples = {}
 
     def observe(self, device, advertisement):
         if self.target and device.address.lower() != self.target:
@@ -369,16 +371,18 @@ class AdvertisementObserver:
         except Exception as exc:
             name = type(exc).__name__
             self.decoder_errors[name] = self.decoder_errors.get(name, 0) + 1
+            self.decoder_error_examples.setdefault(name, _describe_scan_error(exc))
 
     def _decode(self, device, advertisement):
-        parser = self.parsers.setdefault(device.address, self._new_parser())
+        address = str(device.address)
+        parser = self.parsers.setdefault(address, self._new_parser())
         # update() alone: the library's changed-data tracking must run once per advertisement.
         update = parser.update(_service_info(device, advertisement))
         if parser.device_type is None:
             return
         values = {key.key: value.native_value for key, value in update.entity_values.items()}
         values["rssi"] = advertisement.rssi
-        self._record(device.address, str(parser.device_type), values)
+        self._record(address, str(parser.device_type), values)
 
     def _record(self, address, model, values):
         temperature, humidity = values.get("temperature"), values.get("humidity")
@@ -403,6 +407,7 @@ def discovery_report(observer):
         "readings": observer.readings,
         "recognised_without_usable_reading": observer.unusable,
         "decoder_errors": observer.decoder_errors,
+        "decoder_error_examples": getattr(observer, "decoder_error_examples", {}),
         "next_step": "Match temperature/humidity against the Inkbird app, then copy that address (a macOS UUID) into config.json as sensor_id.",
     }
 
