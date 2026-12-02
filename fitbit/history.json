@@ -1,7 +1,7 @@
 {
  "about": "Fitbit daily summaries via the Google Health API, from the Mac. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json",
- "updated_from_feed_at_utc": "2026-12-02T20:49:15+00:00",
+ "updated_from_feed_at_utc": "2026-12-02T21:49:49+00:00",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
   "steps": "steps that day",
@@ -150,7 +150,7 @@
    "heart_rate_mean_bpm": 69.26,
    "heart_rate_min_bpm": 48.0,
    "heart_rate_max_bpm": 104.0,
-   "resting_hr_bpm": 62.0,
+   "resting_hr_bpm": 61.0,
    "hrv_rmssd_ms": 39.4,
    "spo2_percent": 96.5,
    "respiratory_rate": 12.4,
@@ -168,7 +168,7 @@
    "heart_rate_mean_bpm": 72.87,
    "heart_rate_min_bpm": 46.0,
    "heart_rate_max_bpm": 127.0,
-   "resting_hr_bpm": 62.0,
+   "resting_hr_bpm": 61.0,
    "hrv_rmssd_ms": 45.25,
    "sleep_minutes": 466.0,
    "sleep_session_minutes": 505.0,
