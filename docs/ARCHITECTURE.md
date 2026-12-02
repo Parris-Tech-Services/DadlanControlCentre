@@ -72,3 +72,13 @@ No remote computer was patched, rebooted or reconfigured. The only remote action
 ### AntiSlop portfolio pilot
 
 `.github/workflows/antislop-advisory.yml` calls the reusable AntiSlop workflow pinned to `626f6afbc9d0dbf426ff7fc7509b400959a4c05b`, selecting only `README.md` and this architecture document. It runs manually or when those selected docs or the caller workflow change. The reusable workflow pins its scoring engine to `7604a73fef2b3db93d45db4c57e88cff25610183`, grants contents-read only, and publishes aggregate counts/scores without raw text or findings. It is advisory-only; existing DadLAN checks and release decisions remain authoritative. A local dry run with the pinned engine produced valid aggregate output for both selected documents, without raw text or findings; the first GitHub-hosted run is the live integration gate.
+
+### Windows Doctor receipt verification — 2 December 2026
+
+The documented read-only Windows Doctor collector ran on the recovered local VirtualBox guest and produced a real diagnostic snapshot. Windows Doctor analyzed it into schema 2.0; AntiSlop accepted the report through its typed importer, and DadLAN's existing receipt collector wrote a compact summary to the existing private report directory. The 651-byte receipt has mode 0600 in a mode-0700 directory. The raw snapshot and report remain private and are not in Git.
+
+DadLAN main `3aa71cb8725c05c64c0c76e8f0754adeb6eb0a2b` built and served `/systems` with HTTP 200. Its Windows Doctor card rendered as an unverified report receipt; response inspection found no raw collector filenames, event-log text or dump details. This proves the VM-to-Doctor-to-AntiSlop-to-DadLAN summary path, not physical Windows fleet health or the cause of the earlier VM crash. No account, guest setting or remote endpoint was changed.
+
+On this checkout, `npm test` passed 18/18, and typecheck, lint and production build passed. Headless Chromium opened the actual page at 390x844 and 1280x900; both returned HTTP 200, rendered the card, had no horizontal overflow and exposed none of the checked raw-artifact markers. Local Firefox/WebKit could not run because the available Playwright package expected browser builds absent from the cache; explicit use of cached older builds failed to launch. AntiSlop's separate main browser CI passed Chromium, Firefox and WebKit.
+
+Physical Windows and Mac reports remain outstanding; this VM report is not evidence about Action1-managed physical endpoints.
