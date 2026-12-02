@@ -20,7 +20,7 @@ fi
 UV="$ROOT/bin/uv"
 "$UV" python install 3.12
 "$UV" venv --allow-existing --python 3.12 "$ROOT/venv"
-"$UV" pip install --python "$ROOT/venv/bin/python" bleak inkbird-ble habluetooth
-cp "$SRC/collector.py" "$SRC/extensions.py" "$SRC/public_feed.py" "$SRC/setup_mac.py" "$APP/"
+"$UV" pip install --python "$ROOT/venv/bin/python" -r "$SRC/requirements.txt"
+cp "$SRC/collector.py" "$SRC/extensions.py" "$SRC/public_feed.py" "$SRC/setup_mac.py" "$SRC"/test_*.py "$APP/"
 "$ROOT/venv/bin/python" "$APP/collector.py" self-test
 "$ROOT/venv/bin/python" "$APP/setup_mac.py"

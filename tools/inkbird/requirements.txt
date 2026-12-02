@@ -1,0 +1,5 @@
+# Versions the test suite was run against (Linux, Python 3.13, 2 Dec 2026).
+# Not yet installed or run on macOS; pip adds the pyobjc CoreBluetooth packages there automatically.
+bleak==3.1.0
+habluetooth==7.2.2
+inkbird-ble==1.7.1

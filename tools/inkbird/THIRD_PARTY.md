@@ -11,7 +11,7 @@ From the existing collector directory with the Python venv activated:
     python collector.py status
     python collector.py export
 
-The private status.json shows freshness, RSSI, battery, dew point and vapour pressure deficit. Export writes history.csv. The native Intel menu can be compiled on macOS with Command Line Tools:
+`status` prints collector health computed at that moment (see README). The private status.json, rewritten each run for the menu viewer, shows freshness, RSSI, battery, dew point and vapour pressure deficit. Export writes history.csv. The native Intel menu can be compiled on macOS with Command Line Tools:
 
     swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o dadlan-inkbird-menu
     ./dadlan-inkbird-menu

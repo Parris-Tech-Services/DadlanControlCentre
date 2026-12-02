@@ -15,9 +15,9 @@ class ExtensionTests(unittest.TestCase):
     def test_snapshot_export_and_stale(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            c=app.db(root)
+            c=app.open_db(root)
             now=dt.datetime(2026,12,2,20,tzinfo=app.ZONE)
-            app.store(c,int(now.timestamp())-300,29.95,39.71,100)
+            app.store_reading(c,int(now.timestamp())-300,29.95,39.71,100)
             s=ext.snapshot(c,root,now,{"rssi":-65},app.ZONE)
             self.assertEqual(s["latest"]["rssi_dbm"],-65)
             self.assertFalse(s["latest"]["stale"])

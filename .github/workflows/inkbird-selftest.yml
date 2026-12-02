@@ -19,16 +19,25 @@ jobs:
         os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/inkbird
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install bleak inkbird-ble habluetooth
-      - run: python -m py_compile tools/inkbird/collector.py
-      - run: python tools/inkbird/collector.py self-test
-      - run: python -c "from bleak import BleakScanner; from habluetooth import BluetoothServiceInfoBleak; from inkbird_ble import INKBIRDBluetoothDeviceData; INKBIRDBluetoothDeviceData()"
-      - run: python -m unittest discover -s tools/inkbird -p 'test_*.py' -v
+      - name: Standard-library tests (BLE decoder tests skip)
+        run: python collector.py self-test
+      - name: Install pinned BLE dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Full tests including real-advertisement decoding
+        run: python collector.py self-test
+      - name: CRAP gate for the collector (every function below 30, i.e. cyclomatic complexity 4 or less)
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install 'lizard>=1.24.0,<2'
+          python -m lizard collector.py test_collector.py --CCN 4 --warnings_only
       - name: Compile native Intel macOS menu companion
         if: runner.os == 'macOS'
-        run: swiftc -swift-version 5 -target x86_64-apple-macos13.0 tools/inkbird/Menu.swift -o /tmp/dadlan-inkbird-menu
+        run: swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o /tmp/dadlan-inkbird-menu

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Private Inkbird collector for a logged-in macOS host. See README beside this file."""
+"""Private Inkbird collector for a logged-in macOS host. See README beside this file.
+
+Commands: discover, run, status, export, backup, install, uninstall, self-test.
+"""
 import argparse
 import asyncio
+import contextlib
 import datetime as dt
+import importlib.util
 import json
 import math
 import os
@@ -13,226 +18,656 @@ import ssl
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from extensions import snapshot, export_csv, publish_ha
-from public_feed import publish
+
+from extensions import export_csv, publish_ha, snapshot
+from public_feed import publish as publish_public_feed
 
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
 ZONE = ZoneInfo("Australia/Sydney")
 LABEL = "au.dadlan.inkbird"
+SAMPLE_SECONDS = 300
+SCAN_SECONDS = 20
+DISCOVER_SECONDS = 30
+# After a failed delivery, wait an hour before trying again. Each period is only
+# retried until the next period of its kind is due, so attempts stay bounded
+# (≤24 per daily report, ≤168 per weekly) and Gmail is not hammered with logins.
+RETRY_AFTER_SECONDS = 3600
+LOW_COVERAGE_PERCENT = 80
+AI_REPLY_BYTES_LIMIT = 1_000_000
+AI_TEXT_LIMIT = 4000
+DEFAULT_AI_URL = "https://api.deepseek.com/chat/completions"
+DEFAULT_AI_MODEL = "deepseek-flash"
+LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+SCANNER_MODULES = ("bleak", "habluetooth", "inkbird_ble")
 
-def db(root):
+# v1: readings, sent. v2 adds delivery_attempts and state. Upgrades are additive
+# only (CREATE IF NOT EXISTS), so v1 data is never rewritten.
+SCHEMA_VERSION = 2
+SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS readings (ts INTEGER PRIMARY KEY, temp REAL NOT NULL, humidity REAL NOT NULL, battery REAL)",
+    "CREATE TABLE IF NOT EXISTS sent (period TEXT PRIMARY KEY)",
+    "CREATE TABLE IF NOT EXISTS delivery_attempts (period TEXT PRIMARY KEY, attempts INTEGER NOT NULL, last_attempt INTEGER NOT NULL, last_error TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+)
+
+
+class ConfigError(Exception):
+    """config.json is missing, unsafe or malformed."""
+
+
+# --- Storage -----------------------------------------------------------------
+
+def open_db(root):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    c = sqlite3.connect(root / "readings.sqlite3")
-    c.execute("CREATE TABLE IF NOT EXISTS readings (ts INTEGER PRIMARY KEY, temp REAL NOT NULL, humidity REAL NOT NULL, battery REAL)")
-    c.execute("CREATE TABLE IF NOT EXISTS sent (period TEXT PRIMARY KEY)")
-    return c
+    connection = sqlite3.connect(root / "readings.sqlite3")
+    version = connection.execute("PRAGMA user_version").fetchone()[0]
+    if version > SCHEMA_VERSION:
+        connection.close()
+        raise SystemExit(f"Database schema v{version} is newer than this collector (v{SCHEMA_VERSION}); update the checkout.")
+    with connection:
+        for statement in SCHEMA:
+            connection.execute(statement)
+        connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+    return connection
 
-def valid(t, h):
-    return isinstance(t, (int, float)) and isinstance(h, (int, float)) and math.isfinite(t) and math.isfinite(h) and -50 <= t <= 100 and 0 <= h <= 100
 
-def store(c, ts, t, h, b=None):
-    if not valid(t, h):
+def _in_range(value, low, high):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return math.isfinite(value) and low <= value <= high
+
+
+def is_valid_reading(temperature, humidity):
+    return _in_range(temperature, -50, 100) and _in_range(humidity, 0, 100)
+
+
+def store_reading(connection, timestamp, temperature, humidity, battery=None):
+    if not is_valid_reading(temperature, humidity):
         raise ValueError("Invalid sensor reading")
-    if not isinstance(b, (int, float)) or not 0 <= b <= 100:
-        b = None
-    with c:
-        c.execute("INSERT OR IGNORE INTO readings VALUES (?,?,?,?)", (ts, t, h, b))
+    if not _in_range(battery, 0, 100):
+        battery = None
+    with connection:
+        connection.execute("INSERT OR IGNORE INTO readings VALUES (?,?,?,?)", (timestamp, temperature, humidity, battery))
 
-def summary(c, start, end):
-    rows = c.execute("SELECT ts,temp,humidity,battery FROM readings WHERE ts>=? AND ts<? ORDER BY ts", (start,end)).fetchall()
-    expected = max(1, round((end-start)/300))
-    out = {"start":dt.datetime.fromtimestamp(start,ZONE).isoformat(), "end":dt.datetime.fromtimestamp(end,ZONE).isoformat(), "samples":len(rows), "expected_samples":expected, "coverage_percent":round(min(100,100*len(rows)/expected),1)}
+
+def _get_state(connection, key):
+    row = connection.execute("SELECT value FROM state WHERE key=?", (key,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def _set_state(connection, key, value):
+    with connection:
+        connection.execute("INSERT OR REPLACE INTO state VALUES (?,?)", (key, json.dumps(value)))
+
+
+def _write_atomically(path, text):
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text)
+    os.replace(temporary, path)
+
+
+def _describe(exc):
+    """Short, secret-free error description for logs, status and emails."""
+    code = getattr(exc, "code", None)
+    return f"{type(exc).__name__} {code}" if isinstance(code, int) else type(exc).__name__
+
+
+# --- Aggregation -------------------------------------------------------------
+
+def _local_iso(timestamp):
+    return dt.datetime.fromtimestamp(timestamp, ZONE).isoformat()
+
+
+def _min_max_mean(values):
+    return {"min": round(min(values), 2), "max": round(max(values), 2), "mean": round(sum(values) / len(values), 2)}
+
+
+def _latest_battery(rows):
+    batteries = [row[3] for row in rows if row[3] is not None]
+    return batteries[-1] if batteries else None
+
+
+def _count_at_or_above(values, threshold):
+    return sum(value >= threshold for value in values)
+
+
+def _measured_statistics(rows):
+    _, temperatures, humidities, _ = zip(*rows)
+    return {
+        "temperature_c": _min_max_mean(temperatures),
+        "humidity_percent": _min_max_mean(humidities),
+        "latest_sample": _local_iso(rows[-1][0]),
+        "battery_percent": _latest_battery(rows),
+        "samples_at_or_above_30c": _count_at_or_above(temperatures, 30),
+        "samples_at_or_above_60_percent_rh": _count_at_or_above(humidities, 60),
+    }
+
+
+def summarise(connection, start, end):
+    rows = connection.execute("SELECT ts,temp,humidity,battery FROM readings WHERE ts>=? AND ts<? ORDER BY ts", (start, end)).fetchall()
+    expected = max(1, round((end - start) / SAMPLE_SECONDS))
+    summary = {"start": _local_iso(start), "end": _local_iso(end), "samples": len(rows), "expected_samples": expected,
+               "coverage_percent": round(min(100, 100 * len(rows) / expected), 1)}
     if rows:
-        for index, key in [(1,"temperature_c"),(2,"humidity_percent")]:
-            vals = [row[index] for row in rows]
-            out[key] = {"min":round(min(vals),2),"max":round(max(vals),2),"mean":round(sum(vals)/len(vals),2)}
-        out["latest_sample"] = dt.datetime.fromtimestamp(rows[-1][0],ZONE).isoformat()
-        out["battery_percent"] = next((r[3] for r in reversed(rows) if r[3] is not None),None)
-        out["samples_at_or_above_30c"] = sum(r[1]>=30 for r in rows)
-        out["samples_at_or_above_60_percent_rh"] = sum(r[2]>=60 for r in rows)
-    return out
+        summary.update(_measured_statistics(rows))
+    return summary
 
-async def scan(target=None, seconds=20):
-    from bleak import BleakScanner
-    from habluetooth import BluetoothServiceInfoBleak
-    from inkbird_ble import INKBIRDBluetoothDeviceData
-    found = {}
-    parsers = {}
-    def detect(device, adv):
-        if target and device.address.lower() != target.lower():
-            return
-        name = adv.local_name or device.name or ""
-        try:
-            parser = parsers.setdefault(device.address, INKBIRDBluetoothDeviceData())
-            info = BluetoothServiceInfoBleak(name=name,address=device.address,rssi=adv.rssi,
-                manufacturer_data=adv.manufacturer_data,service_data=adv.service_data,
-                service_uuids=adv.service_uuids,source="local",device=device,advertisement=adv,
-                connectable=True,time=time.monotonic(),tx_power=adv.tx_power or 0,raw=None)
-            if not parser.supported(info):
-                return
-            update = parser.update(info)
-            vals = {k.key:v.native_value for k,v in update.entity_values.items()}
-            t,h = vals.get("temperature"),vals.get("humidity")
-            if valid(t,h):
-                found[device.address] = {"name":name,"temperature":t,"humidity":h,"battery":vals.get("battery"),"rssi":adv.rssi,"model":str(getattr(parser,"device_type","unknown"))}
-        except Exception as exc:
-            if target:
-                print("Decoder error:",type(exc).__name__,file=sys.stderr)
-    async with BleakScanner(detection_callback=detect):
-        await asyncio.sleep(seconds)
-    return found
 
-def ai_report(config, data):
-    # No sensor IDs, credentials, raw history or household location in the request.
-    fallback = "No observations in this period." if not data["samples"] else "Measured values only; low coverage means the reported extremes may be incomplete."
+# --- Report periods (local wall-clock time, DST aware) -----------------------
+
+def _daily_period(now):
+    end = dt.datetime.combine(now.date(), dt.time(20), ZONE)
+    if now < end:
+        end -= dt.timedelta(days=1)
+    return end - dt.timedelta(days=1), end
+
+
+def _weekly_period(now):
+    sunday = now.date() - dt.timedelta(days=(now.date().weekday() + 1) % 7)
+    end = dt.datetime.combine(sunday, dt.time(18), ZONE)
+    if now < end:
+        end -= dt.timedelta(days=7)
+    return end - dt.timedelta(days=7), end
+
+
+def due_periods(now):
+    """Most recent completed daily (8 pm) and weekly (Sunday 6 pm) periods."""
+    now = now.astimezone(ZONE)
+    return [("daily", *_daily_period(now)), ("weekly", *_weekly_period(now))]
+
+
+# --- Report text -------------------------------------------------------------
+
+def _coverage_line(data):
+    line = f"Coverage: {data['coverage_percent']}% of expected 5-minute samples ({data['samples']}/{data['expected_samples']})."
+    if data["coverage_percent"] < LOW_COVERAGE_PERCENT:
+        line += " LOW COVERAGE: extremes and averages may miss part of the period."
+    return line
+
+
+def _deterministic_summary(data):
+    if not data["samples"]:
+        return "No observations in this period."
+    temperature, humidity = data["temperature_c"], data["humidity_percent"]
+    return (f"Temperature {temperature['min']}–{temperature['max']} °C (mean {temperature['mean']}); "
+            f"humidity {humidity['min']}–{humidity['max']} % RH (mean {humidity['mean']}). Measured values only.")
+
+
+def _ai_settings(ai):
+    settings = {"url": ai.get("url", DEFAULT_AI_URL), "model": ai.get("model", DEFAULT_AI_MODEL), "api_key": ai.get("api_key")}
+    settings["host"] = (urllib.parse.urlsplit(str(settings["url"])).hostname or "").lower()
+    return settings
+
+
+def _ai_payload(settings, data):
+    payload = {"model": settings["model"], "stream": False, "max_tokens": 500, "messages": [
+        {"role": "system", "content": "Summarise measured indoor temperature and humidity in concise Australian English. State missing coverage; do not invent readings, forecasts, safety guarantees or durations from counts. Threshold counts are observations only, not food safety limits."},
+        {"role": "user", "content": json.dumps(data)}]}
+    if settings["host"] == "api.deepseek.com":
+        # deepseek-flash thinks by default; a short summary needs no reasoning tokens.
+        payload["thinking"] = {"type": "disabled"}
+    return payload
+
+
+def _request_ai_text(settings, data):
+    headers = {"Content-Type": "application/json"}
+    if settings["api_key"]:
+        headers["Authorization"] = "Bearer " + settings["api_key"]
+    request = urllib.request.Request(settings["url"], data=json.dumps(_ai_payload(settings, data)).encode(), headers=headers)
+    with urllib.request.urlopen(request, timeout=45) as response:
+        reply = json.loads(response.read(AI_REPLY_BYTES_LIMIT))
+    text = reply["choices"][0]["message"]["content"]
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("empty AI reply")
+    return text.strip()[:AI_TEXT_LIMIT]
+
+
+def ai_summary(config, data):
+    """AI prose is untrusted commentary: labelled as such and never stored as a measurement."""
+    fallback = _deterministic_summary(data)
     if not data["samples"] or not config.get("ai"):
         return fallback
-    ai = config["ai"]
-    request = urllib.request.Request(ai.get("url","https://api.deepseek.com/chat/completions"),
-        data=json.dumps({"model":ai.get("model","deepseek-flash"),"messages":[{"role":"system","content":"Summarise measured indoor temperature and humidity in concise Australian English. State missing coverage; do not invent readings, forecasts, safety guarantees or durations from counts. Threshold counts are observations only, not food safety limits."},{"role":"user","content":json.dumps(data)}],"stream":False,"max_tokens":500}).encode(),
-        headers={"Content-Type":"application/json",**({"Authorization":"Bearer "+ai["api_key"]} if ai.get("api_key") else {})})
+    settings = _ai_settings(config["ai"])
     try:
-        with urllib.request.urlopen(request,timeout=45) as response:
-            text=json.load(response)["choices"][0]["message"]["content"]
-        return text.strip() or fallback
+        text = _request_ai_text(settings, data)
     except Exception as exc:
-        return fallback+" AI unavailable ("+type(exc).__name__+")."
+        return f"{fallback} AI summary unavailable ({_describe(exc)})."
+    return f"{fallback}\n\nAI summary ({settings['model']}, written from the statistics below; check figures against them):\n{text}"
 
-def deliver(config, subject, body):
-    s=config.get("smtp")
-    if not s:
+
+def compose_report(config, data):
+    return _coverage_line(data) + "\n" + ai_summary(config, data) + "\n\nMeasured statistics:\n" + json.dumps(data, indent=2)
+
+
+def report_subject(period, data):
+    flag = " — LOW COVERAGE" if data["coverage_percent"] < LOW_COVERAGE_PERCENT else ""
+    return f"DadLAN Inkbird {period}{flag}"
+
+
+# --- Delivery ----------------------------------------------------------------
+
+def deliver_email(config, subject, body):
+    """Return False in local-only mode; raise if configured delivery fails."""
+    smtp = config.get("smtp")
+    if not smtp:
         return False
-    msg=EmailMessage()
-    msg["Subject"],msg["From"],msg["To"]=subject,s["from"],s["to"]
-    msg.set_content(body)
-    context=ssl.create_default_context()
-    with smtplib.SMTP_SSL(s["host"],int(s.get("port",465)),context=context,timeout=30) as client:
-        if s.get("username"):
-            client.login(s["username"],s["password"])
-        client.send_message(msg)
+    message = EmailMessage()
+    message["Subject"], message["From"], message["To"] = subject, smtp["from"], smtp["to"]
+    message.set_content(body)
+    with smtplib.SMTP_SSL(smtp["host"], smtp.get("port", 465), context=ssl.create_default_context(), timeout=30) as client:
+        if smtp.get("username"):
+            client.login(smtp["username"], smtp["password"])
+        client.send_message(message)
     return True
 
-def periods(now):
-    day=now.date()
-    # Rolling periods end at agreed local reporting times, respecting DST.
-    daily=dt.datetime.combine(day,dt.time(20),ZONE)
-    if now<daily:
-        daily-=dt.timedelta(days=1)
-    sunday=day-dt.timedelta(days=(day.weekday()+1)%7)
-    weekly=dt.datetime.combine(sunday,dt.time(18),ZONE)
-    if now<weekly:
-        weekly-=dt.timedelta(days=7)
-    return [("daily",daily-dt.timedelta(days=1),daily),("weekly",weekly-dt.timedelta(days=7),weekly)]
 
-def report(c, root, config, now):
-    for kind,start,end in periods(now):
-        key=kind+"-"+end.date().isoformat()
-        if c.execute("SELECT 1 FROM sent WHERE period=?",(key,)).fetchone():
-            continue
-        data=summary(c,int(start.timestamp()),int(end.timestamp()))
-        # Don't send historical empty periods on initial install.
-        if not data["samples"] and not c.execute("SELECT 1 FROM readings WHERE ts<? LIMIT 1",(int(end.timestamp()),)).fetchone():
-            continue
-        body=ai_report(config,data)+"\n\nMeasured statistics:\n"+json.dumps(data,indent=2)
-        (root/(key+".txt")).write_text(body+"\n")
-        if deliver(config,"DadLAN Inkbird "+key,body):
-            with c:
-                c.execute("INSERT OR IGNORE INTO sent VALUES (?)",(key,))
-        else:
-            # Local report mode: preserve a receipt so it is not regenerated every 5 min.
-            with c:
-                c.execute("INSERT OR IGNORE INTO sent VALUES (?)",(key,))
+def _in_retry_backoff(connection, period, now):
+    row = connection.execute("SELECT last_attempt FROM delivery_attempts WHERE period=?", (period,)).fetchone()
+    return bool(row) and now.timestamp() - row[0] < RETRY_AFTER_SECONDS
 
-def install(root):
-    agents=Path.home()/"Library/LaunchAgents"
-    agents.mkdir(exist_ok=True)
-    plist=agents/(LABEL+".plist")
+
+def _report_is_due(connection, period, end, now):
+    if connection.execute("SELECT 1 FROM sent WHERE period=?", (period,)).fetchone():
+        return False
+    if _in_retry_backoff(connection, period, now):
+        return False
+    # No readings before the period ended means a fresh install: nothing to report yet.
+    return bool(connection.execute("SELECT 1 FROM readings WHERE ts<? LIMIT 1", (int(end.timestamp()),)).fetchone())
+
+
+def _report_body(root, config, period, data):
+    path = root / f"{period}.txt"
+    if path.exists():
+        # Retrying a failed delivery: resend the saved text instead of paying for a new AI call.
+        return path.read_text().rstrip("\n")
+    body = compose_report(config, data)
+    _write_atomically(path, body + "\n")
+    return body
+
+
+def _record_delivery_failure(connection, period, now, exc):
+    with connection:
+        connection.execute(
+            "INSERT INTO delivery_attempts VALUES (?,1,?,?) ON CONFLICT(period) DO UPDATE SET "
+            "attempts=attempts+1, last_attempt=excluded.last_attempt, last_error=excluded.last_error",
+            (period, int(now.timestamp()), _describe(exc)))
+
+
+def _send_period(connection, root, config, period, start, end):
+    data = summarise(connection, int(start.timestamp()), int(end.timestamp()))
+    body = _report_body(root, config, period, data)
+    deliver_email(config, report_subject(period, data), body)
+    # Local-only mode also gets a receipt so the report is not regenerated every run.
+    # A crash after SMTP acceptance but before this commit can cause one duplicate email.
+    with connection:
+        connection.execute("INSERT OR IGNORE INTO sent VALUES (?)", (period,))
+        connection.execute("DELETE FROM delivery_attempts WHERE period=?", (period,))
+
+
+def send_due_reports(connection, root, config, now):
+    for kind, start, end in due_periods(now):
+        period = f"{kind}-{end.date().isoformat()}"
+        if not _report_is_due(connection, period, end, now):
+            continue
+        try:
+            _send_period(connection, root, config, period, start, end)
+        except Exception as exc:  # one failed period must not block the other or crash the run
+            _record_delivery_failure(connection, period, now, exc)
+            print(f"Report {period} not delivered ({_describe(exc)}); will retry after {RETRY_AFTER_SECONDS // 60} min.", file=sys.stderr)
+
+
+# --- Bluetooth ---------------------------------------------------------------
+
+def _describe_scan_error(exc):
+    """Bluetooth errors carry no secrets, and their text (e.g. permission or adapter state) is the useful part."""
+    message = " ".join(str(exc).split())[:160]
+    return f"{_describe(exc)}: {message}" if message else _describe(exc)
+
+
+def _service_info(device, advertisement):
+    from habluetooth import BluetoothServiceInfoBleak
+    return BluetoothServiceInfoBleak(
+        name=advertisement.local_name or device.name or "", address=device.address, rssi=advertisement.rssi,
+        manufacturer_data=advertisement.manufacturer_data, service_data=advertisement.service_data,
+        service_uuids=advertisement.service_uuids, source="local", device=device, advertisement=advertisement,
+        connectable=True, time=time.monotonic(), tx_power=advertisement.tx_power or 0, raw=None)
+
+
+def _unusable_reason(temperature):
+    if temperature is not None:
+        return "Temperature-only advertisement (no humidity); this collector needs both."
+    return ("Recognised, but no reading was broadcast during the scan. Some Inkbird models only report over a "
+            "Bluetooth connection, which this collector does not support.")
+
+
+class AdvertisementObserver:
+    """Decodes passive Inkbird advertisements with inkbird-ble. Never invents values."""
+
+    def __init__(self, target=None):
+        from inkbird_ble import INKBIRDBluetoothDeviceData
+        self._new_parser = INKBIRDBluetoothDeviceData
+        self.target = target.lower() if target else None
+        self.parsers = {}
+        self.readings = {}
+        self.unusable = {}
+        self.decoder_errors = {}
+
+    def observe(self, device, advertisement):
+        if self.target and device.address.lower() != self.target:
+            return
+        try:
+            self._decode(device, advertisement)
+        except Exception as exc:
+            name = type(exc).__name__
+            self.decoder_errors[name] = self.decoder_errors.get(name, 0) + 1
+
+    def _decode(self, device, advertisement):
+        parser = self.parsers.setdefault(device.address, self._new_parser())
+        # update() alone: the library's changed-data tracking must run once per advertisement.
+        update = parser.update(_service_info(device, advertisement))
+        if parser.device_type is None:
+            return
+        values = {key.key: value.native_value for key, value in update.entity_values.items()}
+        values["rssi"] = advertisement.rssi
+        self._record(device.address, str(parser.device_type), values)
+
+    def _record(self, address, model, values):
+        temperature, humidity = values.get("temperature"), values.get("humidity")
+        if is_valid_reading(temperature, humidity):
+            self.readings[address] = {"model": model, "temperature": temperature, "humidity": humidity,
+                                      "battery": values.get("battery"), "rssi": values.get("rssi")}
+            self.unusable.pop(address, None)
+        elif address not in self.readings:
+            self.unusable[address] = {"model": model, "reason": _unusable_reason(temperature)}
+
+
+async def scan_inkbird(target=None, seconds=SCAN_SECONDS):
+    from bleak import BleakScanner
+    observer = AdvertisementObserver(target)
+    async with BleakScanner(detection_callback=observer.observe):
+        await asyncio.sleep(seconds)
+    return observer
+
+
+def discovery_report(observer):
+    return {
+        "readings": observer.readings,
+        "recognised_without_usable_reading": observer.unusable,
+        "decoder_errors": observer.decoder_errors,
+        "next_step": "Match temperature/humidity against the Inkbird app, then copy that address (a macOS UUID) into config.json as sensor_id.",
+    }
+
+
+def _no_reading_detail(observer):
+    if observer.decoder_errors:
+        return "decoder errors: " + ", ".join(f"{name}×{count}" for name, count in observer.decoder_errors.items())
+    unusable = next(iter(observer.unusable.values()), None)
+    return unusable["reason"] if unusable else "sensor not heard (out of range, asleep, or Bluetooth permission denied)"
+
+
+def collect_sample(connection, config, now_epoch, scanner=scan_inkbird):
+    try:
+        observer = asyncio.run(scanner(config["sensor_id"]))
+    except Exception as exc:
+        outcome = {"result": "scan_failed", "detail": _describe_scan_error(exc)}
+    else:
+        outcome = _store_observed(connection, observer, now_epoch)
+    _set_state(connection, "last_scan", {"at": _local_iso(now_epoch), **outcome})
+    stream = sys.stdout if outcome["result"] == "stored" else sys.stderr
+    print(f"{_local_iso(now_epoch)} scan {outcome['result']} {outcome.get('detail', '')}".rstrip(), file=stream, flush=True)
+    return outcome
+
+
+def _store_observed(connection, observer, now_epoch):
+    reading = next(iter(observer.readings.values()), None)
+    if reading is None:
+        return {"result": "no_reading", "detail": _no_reading_detail(observer)}
+    store_reading(connection, now_epoch // SAMPLE_SECONDS * SAMPLE_SECONDS, reading["temperature"], reading["humidity"], reading["battery"])
+    return {"result": "stored", "model": reading.get("model"), "rssi": reading.get("rssi")}
+
+
+# --- Config (trust boundary) -------------------------------------------------
+
+def _non_empty_string(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _is_secure_ai_url(settings):
+    return urllib.parse.urlsplit(str(settings["url"])).scheme == "https" or settings["host"] in LOOPBACK_HOSTS
+
+
+def _ai_config_ok(ai):
+    settings = _ai_settings(ai)
+    return _is_secure_ai_url(settings) and _non_empty_string(settings["model"])
+
+
+def _validate_ai(ai):
+    if ai is None:
+        return
+    if not isinstance(ai, dict) or not _ai_config_ok(ai):
+        # Refuse plain http to other hosts: the request carries the API key.
+        raise ConfigError("ai needs an https url (or http to localhost) and a model.")
+
+
+def _has_strings(section, keys):
+    return all(_non_empty_string(section.get(key)) for key in keys)
+
+
+def _is_port(value):
+    return isinstance(value, int) and _in_range(value, 1, 65535)
+
+
+def _has_password_if_needed(smtp):
+    return not smtp.get("username") or _non_empty_string(smtp.get("password"))
+
+
+def _smtp_problem(smtp):
+    if not _has_strings(smtp, ("host", "from", "to")):
+        return "smtp needs host, from and to."
+    if not _is_port(smtp.get("port", 465)):
+        return "smtp.port must be a whole number such as 465."
+    if not _has_password_if_needed(smtp):
+        return "smtp.password is required when smtp.username is set."
+    return None
+
+
+def _validate_smtp(smtp):
+    if smtp is None:
+        return
+    problem = _smtp_problem(smtp) if isinstance(smtp, dict) else "smtp must be an object."
+    if problem:
+        raise ConfigError(problem)
+
+
+def validate_config(config):
+    if not isinstance(config, dict):
+        raise ConfigError("config.json must contain a JSON object.")
+    if not _non_empty_string(config.get("sensor_id")):
+        raise ConfigError("Set sensor_id to the macOS UUID shown by `discover`.")
+    _validate_ai(config.get("ai"))
+    _validate_smtp(config.get("smtp"))
+    return config
+
+
+def load_config(root):
+    path = root / "config.json"
+    if not path.exists():
+        raise ConfigError(f"Missing {path}; create it as shown in the README.")
+    if path.stat().st_mode & 0o077:
+        raise ConfigError(f"{path} holds credentials and must be private: chmod 600 \"{path}\"")
+    try:
+        config = json.loads(path.read_text())
+    except json.JSONDecodeError as exc:
+        raise ConfigError(f"config.json is not valid JSON (line {exc.lineno}).") from None
+    return validate_config(config)
+
+
+# --- Status and backup -------------------------------------------------------
+
+def _latest_reading(connection, now_epoch):
+    row = connection.execute("SELECT ts,temp,humidity,battery FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
+    if not row:
+        return None
+    return {"at": _local_iso(row[0]), "age_minutes": (now_epoch - row[0]) // 60, "temperature_c": row[1], "humidity_percent": row[2], "battery_percent": row[3]}
+
+
+def collector_status(connection, root, now_epoch):
+    undelivered = connection.execute("SELECT period,attempts,last_error FROM delivery_attempts ORDER BY period").fetchall()
+    return {
+        "data_directory": str(root),
+        "latest_reading": _latest_reading(connection, now_epoch),
+        "last_24h_coverage_percent": summarise(connection, now_epoch - 86400, now_epoch)["coverage_percent"],
+        "last_scan": _get_state(connection, "last_scan"),
+        "recent_reports": [row[0] for row in connection.execute("SELECT period FROM sent ORDER BY rowid DESC LIMIT 4")],
+        "undelivered_reports": [{"period": p, "attempts": a, "last_error": e} for p, a, e in undelivered],
+        "launch_agent_file_present": _plist_path().exists(),
+    }
+
+
+def backup_database(connection, root, now):
+    backups = root / "backups"
+    backups.mkdir(mode=0o700, exist_ok=True)
+    target = backups / f"readings-{now:%Y%m%d-%H%M%S}.sqlite3"
+    with contextlib.closing(sqlite3.connect(target)) as copy:
+        connection.backup(copy)
+        if copy.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            raise RuntimeError(f"Backup {target} failed its integrity check")
+    return target
+
+
+# --- launchd -----------------------------------------------------------------
+
+def _plist_path():
+    return Path.home() / "Library/LaunchAgents" / f"{LABEL}.plist"
+
+
+def launch_agent_spec(root, python, script):
+    return {"Label": LABEL, "ProgramArguments": [python, script, "run", "--root", str(root)], "RunAtLoad": True,
+            "StartInterval": SAMPLE_SECONDS, "StandardOutPath": str(root / "collector.log"),
+            "StandardErrorPath": str(root / "collector-error.log")}
+
+
+def _require_scanner_dependencies():
+    missing = [name for name in SCANNER_MODULES if importlib.util.find_spec(name) is None]
+    if missing:
+        raise SystemExit(f"{sys.executable} is missing {', '.join(missing)}. Activate the venv and run: pip install -r requirements.txt")
+
+
+def install_launch_agent(root):
+    _require_scanner_dependencies()
+    plist = _plist_path()
     if plist.exists():
-        raise SystemExit("LaunchAgent already exists; inspect/remove it before reinstalling.")
-    spec={"Label":LABEL,"ProgramArguments":[sys.executable,str(Path(__file__).resolve()),"run","--root",str(root)],"RunAtLoad":True,"StartInterval":300,"StandardOutPath":str(root/"collector.log"),"StandardErrorPath":str(root/"collector-error.log")}
+        raise SystemExit(f"{plist} already exists; run `uninstall` first.")
+    plist.parent.mkdir(parents=True, exist_ok=True)
     with plist.open("wb") as stream:
-        plistlib.dump(spec,stream)
-    subprocess.run(["launchctl","bootstrap","gui/"+str(os.getuid()),str(plist)],check=True)
+        plistlib.dump(launch_agent_spec(root, sys.executable, str(Path(__file__).resolve())), stream)
+    subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(plist)], check=True)
+    print(f"Installed {LABEL}; it runs every {SAMPLE_SECONDS // 60} minutes. Check with: python collector.py status")
 
-def selftest():
-    import tempfile
-    with tempfile.TemporaryDirectory() as d:
-        with db(Path(d)) as c:
-            store(c,300,29.95,39.71,100)
-            store(c,300,5,50,1)
-            store(c,600,31,61)
-            s=summary(c,0,900)
-            assert s["samples"]==2 and s["coverage_percent"]==66.7
-            assert s["temperature_c"]=={"min":29.95,"max":31.0,"mean":30.48}
-            assert s["samples_at_or_above_30c"]==1 and s["battery_percent"]==100
-            assert summary(c,900,1200)["samples"]==0
-            assert not valid(float("nan"),20) and not valid(20,101)
-            try:
-                store(c,900,20,-1)
-                raise AssertionError("invalid reading accepted")
-            except ValueError:
-                pass
-            now=dt.datetime(2026,12,2,19,30,tzinfo=ZONE)
-            assert periods(now)[0][2].day==1
-            assert periods(now)[1][2].day==29
-            assert "No observations" in ai_report({},{"samples":0})
-    print("Self-test passed: validation, deduplication, aggregation, coverage and local scheduling.")
 
-def main():
+def uninstall_launch_agent():
+    plist = _plist_path()
+    if not plist.exists():
+        print("No LaunchAgent installed.")
+        return
+    result = subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{LABEL}"], check=False)
+    plist.unlink()
+    note = "" if result.returncode == 0 else f" (launchctl bootout exited {result.returncode}; it may already have been unloaded)"
+    print(f"Scheduler removed{note}. Readings, reports and config were kept.")
+
+
+# --- Commands ----------------------------------------------------------------
+
+def _root(args):
+    return args.root.expanduser().resolve()
+
+
+def command_discover(args):
+    print(json.dumps(discovery_report(asyncio.run(scan_inkbird(seconds=DISCOVER_SECONDS))), indent=2))
+
+
+def _publish_snapshot(connection, root, config, outcome, now):
+    """status.json feeds Menu.swift and the optional Home Assistant bridge; it is derived, never authoritative."""
+    try:
+        status = snapshot(connection, root, now, outcome if outcome["result"] == "stored" else None, ZONE)
+        publish_ha(root, config, status)
+    except Exception as exc:  # must not stop the public feed or reports that follow
+        print(f"status.json / Home Assistant update failed ({_describe(exc)})", file=sys.stderr)
+
+
+def _publish_public_feed(connection, root, config, now):
+    """Opt-in hourly aggregates (public_gist.enabled); see README before enabling."""
+    try:
+        publish_public_feed(connection, root, config, now, ZONE)
+    except Exception as exc:  # must not stop the reports that follow
+        print(f"Public feed failed ({_describe(exc)})", file=sys.stderr)
+
+
+def command_run(args):
+    root = _root(args)
+    config = load_config(root)
+    with contextlib.closing(open_db(root)) as connection:
+        outcome = collect_sample(connection, config, int(time.time()))
+        now = dt.datetime.now(ZONE)
+        _publish_snapshot(connection, root, config, outcome, now)
+        _publish_public_feed(connection, root, config, now)
+        send_due_reports(connection, root, config, now)
+
+
+def command_status(args):
+    with contextlib.closing(open_db(_root(args))) as connection:
+        print(json.dumps(collector_status(connection, _root(args), int(time.time())), indent=2))
+
+
+def command_export(args):
+    target = _root(args) / "history.csv"
+    with contextlib.closing(open_db(_root(args))) as connection:
+        export_csv(connection, target, ZONE)
+    print(target)
+
+
+def command_backup(args):
+    with contextlib.closing(open_db(_root(args))) as connection:
+        print(f"Backup written and integrity-checked: {backup_database(connection, _root(args), dt.datetime.now(ZONE))}")
+
+
+def command_install(args):
+    load_config(_root(args))
+    install_launch_agent(_root(args))
+
+
+def command_uninstall(args):
+    uninstall_launch_agent()
+
+
+def command_self_test(args):
+    import unittest
+    here = Path(__file__).resolve().parent
+    result = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.discover(str(here), pattern="test_*.py"))
+    if result.testsRun == 0 or not result.wasSuccessful():
+        raise SystemExit(f"Self-test failed ({result.testsRun} tests found beside {here}).")
+
+
+COMMANDS = {"discover": command_discover, "run": command_run, "status": command_status, "export": command_export, "backup": command_backup,
+            "install": command_install, "uninstall": command_uninstall, "self-test": command_self_test}
+
+
+def main(argv=None):
     os.umask(0o077)
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["discover","run","install","self-test","export","status"])
-    parser.add_argument("--root",type=Path,default=ROOT)
-    args=parser.parse_args()
-    if args.command=="self-test":
-        selftest()
-        return
-    if args.command=="discover":
-        print(json.dumps(asyncio.run(scan(seconds=30)),indent=2))
-        return
-    root=args.root.expanduser().resolve()
-    root.mkdir(parents=True,exist_ok=True,mode=0o700)
-    if args.command=="export":
-        with db(root) as c:
-            export_csv(c,root/"history.csv",ZONE)
-        print(root/"history.csv")
-        return
-    if args.command=="status":
-        print((root/"status.json").read_text())
-        return
-    config=json.loads((root/"config.json").read_text())
-    if not config.get("sensor_id"):
-        raise SystemExit("Set the macOS discovery UUID as sensor_id first.")
-    if args.command=="install":
-        install(root)
-        return
-    with db(root) as c:
-        r=None
-        try:
-            found=asyncio.run(scan(config["sensor_id"]))
-            if found:
-                r=next(iter(found.values()))
-                store(c,int(time.time())//300*300,r["temperature"],r["humidity"],r["battery"])
-                print("Reading stored",flush=True)
-            else:
-                print("No matching sensor reading",file=sys.stderr)
-        except Exception as exc:
-            print("Bluetooth scan failed:",type(exc).__name__,file=sys.stderr)
-        now=dt.datetime.now(ZONE)
-        status=snapshot(c,root,now,r,ZONE)
-        try:
-            publish_ha(root,config,status)
-        except Exception as exc:
-            print("Home Assistant delivery failed:",type(exc).__name__,file=sys.stderr)
-        try:
-            publish(c,root,config,now,ZONE)
-        except Exception as exc:
-            print("Public feed failed:",type(exc).__name__,file=sys.stderr)
-        report(c,root,config,now)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=list(COMMANDS))
+    parser.add_argument("--root", type=Path, default=ROOT, help="private data directory (default: %(default)s)")
+    args = parser.parse_args(argv)
+    try:
+        COMMANDS[args.command](args)
+    except ConfigError as exc:
+        raise SystemExit(f"Config error: {exc}") from None
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()

@@ -19,12 +19,14 @@ def main():
     path=root/"config.json"
     config=json.loads(path.read_text()) if path.exists() else {}
     print("Scanning for your Inkbird (30 seconds). Approve Bluetooth access if asked.")
-    found=asyncio.run(collector.scan(seconds=30))
-    if not found:
+    observer=asyncio.run(collector.scan_inkbird(seconds=collector.DISCOVER_SECONDS))
+    for address,problem in observer.unusable.items():
+        print(f"Skipped {problem['model']}: {problem['reason']}")
+    if not observer.readings:
         raise SystemExit("No sensor found. Enable Bluetooth, move the Inkbird nearby and close the phone app, then reopen installer.")
-    items=list(found.items())
+    items=list(observer.readings.items())
     for i,(_,r) in enumerate(items,1):
-        print(f"{i}: {r['name']} — {r['temperature']}°C, {r['humidity']}% RH")
+        print(f"{i}: {r['model']} — {r['temperature']}°C, {r['humidity']}% RH, signal {r['rssi']} dBm")
     selection=input("Which reading matches your Inkbird app? [1]: ").strip() or "1"
     if not selection.isdigit() or not 1<=int(selection)<=len(items):
         raise SystemExit("Invalid selection. Reopen installer.")

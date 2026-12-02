@@ -1,32 +1,66 @@
 # DadLAN Inkbird collector
 
-Local-first environmental monitoring on a Mac, with optional public hourly aggregate publishing. No new hub. Status: implementation committed; physical Bluetooth discovery, macOS launchd, AI and SMTP delivery still require live verification.
+```text
+Engineering principles: v5.1
+Assurance tier: 2 (keeps a household readings history someone would care about losing)
+Canonical repository: https://github.com/Parris-Tech-Services/DadlanControlCentre (tools/inkbird)
+```
 
-## Setup on the Mac
+Local-first temperature and humidity logging on a Mac from a passive-advertising Inkbird sensor, with daily and weekly reports. There's no hub and there are no open network ports. Publishing public hourly aggregates is opt-in and off by default.
 
-Use Python 3.12 or newer (for current parser dependencies), with a virtual environment. From a clone of this repository:
+The target sensor is an **IBS-TH2 Plus**. It advertises as `sps`, so inkbird-ble labels it `IBS-TH`, and that label is expected. See [THIRD_PARTY.md](THIRD_PARTY.md) for the model evidence and reused open-source work.
+
+## What has and hasn't been verified
+
+| Area | Evidence |
+| --- | --- |
+| Storage, aggregation, DST-aware periods, report retry/backoff, config checks, schema upgrade, backup restore | `python collector.py self-test`, which runs in CI on every change |
+| Decoding | Real `sps`-family (IBS-TH / TH2 Plus), ITH-13-B and temperature-only `tps` advertisement captures from the inkbird-ble project go through the same code path the Mac uses |
+| Platforms | CI runs on Ubuntu and **Intel macOS** (Python 3.12), and compiles `Menu.swift` on macOS. This is still not a Bluetooth test |
+| Code complexity | CI CRAP gate on `collector.py` and its tests: cyclomatic complexity ≤ 4. `extensions.py` doesn't pass yet (`should_publish` 9, `publish_ha` 12) |
+| **Not yet verified** | macOS install, a live reading from your sensor, launchd Bluetooth permission, a real DeepSeek reply, real Gmail delivery |
+
+Synthetic tests are not hardware verification. Treat the collector as unproven until the checklist at the bottom passes on the Mac.
+
+## Easiest setup: browser installer
+
+On the Mac:
+
+1. Open https://parris-tech-services.github.io/DadlanControlCentre/inkbird/.
+2. Download and extract the ZIP.
+3. Open `Install Inkbird.command`.
+
+The installer puts a private Python runtime (via uv) and the pinned packages into the data folder. It then runs the full self-test on the Mac, scans for the sensor and asks you to pick the reading that matches the Inkbird app. It offers the public feed (below), takes a first reading and installs the five-minute LaunchAgent. It doesn't set up AI or email; add those to `config.json` afterwards. The installer isn't notarised and hasn't been run on a real Mac yet.
+
+## Manual setup on the Mac
+
+Use Python 3.12 or newer in a virtual environment, from a clone kept in a stable location:
 
 ```sh
 cd tools/inkbird
-python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install bleak inkbird-ble habluetooth
-python collector.py self-test
-python collector.py discover
+python -m pip install -r requirements.txt
+python collector.py self-test      # all tests should pass, none skipped
+python collector.py discover       # 30-second scan
 ```
 
-Grant Bluetooth permission if macOS asks. Compare the discovered sensor's temperature and humidity with the Inkbird app, then copy its **macOS UUID**, not the Bluetooth MAC shown on Android. If no matching readings appear, move the sensor nearby and verify its exact model; this collector handles passive advertisement devices only. Close the phone app temporarily if needed. Do not guess a decoder or fabricate readings.
+Grant Bluetooth permission if macOS asks. `discover` prints three things:
 
-Create private configuration:
+- `readings`: Inkbird sensors that broadcast a usable temperature and humidity. Compare the values with the Inkbird app, then copy that entry's address (a **macOS UUID**, not the MAC address Android shows).
+- `recognised_without_usable_reading`: Inkbird devices this collector can't log, such as temperature-only models, or models that only report over a Bluetooth connection.
+- `decoder_errors`: decoder failures. These should be empty.
+
+If your sensor isn't listed, move it closer and close the phone app temporarily. Readings are never guessed.
+
+Create the private configuration. It must be readable only by you, or the collector refuses to start:
+
 ```sh
 umask 077
 mkdir -p "$HOME/Library/Application Support/DadLAN/Inkbird"
-chmod 700 "$HOME/Library/Application Support/DadLAN/Inkbird"
 nano "$HOME/Library/Application Support/DadLAN/Inkbird/config.json"
 ```
 
-Example (replace placeholders locally; never commit real values):
 ```json
 {
   "sensor_id": "MACOS-DISCOVERY-UUID",
@@ -46,36 +80,94 @@ Example (replace placeholders locally; never commit real values):
 }
 ```
 
-Omit the AI object for deterministic local summaries, or point it at a trusted local OpenAI-compatible Ollama endpoint with an installed DeepSeek model (omit api_key). Do not send credentials to an untrusted endpoint. Gmail requires an account that supports app passwords and two-step verification. Omit SMTP for local-only reports. Start with local-only mode, then configure delivery before the first reporting period; previous locally generated reports are not automatically emailed.
+Replace the placeholders locally and never commit real values. `ai` and `smtp` are optional:
+
+- Without `ai`, reports carry a deterministic summary only.
+- For a local Ollama model, set `url` to `http://localhost:11434/v1/chat/completions` and leave out `api_key`.
+- Plain `http` is refused for any other host, because the request carries your API key.
+- Without `smtp`, reports are only written to the data folder.
+- Gmail needs two-step verification and an app password. Only SSL on port 465 is supported.
+
+Then:
 
 ```sh
-python collector.py run
-python collector.py install
+python collector.py run            # one scan + any due reports
+python collector.py status         # latest reading, last scan result, undelivered reports
+python collector.py install        # LaunchAgent: every 5 minutes while you're logged in
 launchctl print "gui/$(id -u)/au.dadlan.inkbird"
 ```
 
-Keep the Mac awake, logged into the user session and within BLE range. Display sleep is fine. macOS background Bluetooth permissions may differ from Terminal permissions; verify an actual scheduled sample. This does not modify power settings or expose network ports. Keep the checkout and venv in a stable location.
+Keep the Mac awake, logged in and within Bluetooth range. Display sleep is fine. A LaunchAgent may get different Bluetooth permission from Terminal. After installing, wait ten minutes and confirm `status` shows `"result": "stored"` from a scheduled run.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `discover` | 30 s scan; lists decodable sensors and explains any that can't be logged |
+| `run` | One 20 s scan, stores the reading in its 5-minute slot, sends due reports |
+| `status` | JSON computed when you run it: latest reading and its age, 24 h coverage, last scan outcome (with model and signal strength), recent and undelivered reports |
+| `export` | Writes the full history to `history.csv`, with dew point and vapour pressure deficit |
+| `backup` | Consistent, integrity-checked copy of the database into `backups/` |
+| `install` / `uninstall` | Add or remove the LaunchAgent. Uninstall keeps all data |
+| `self-test` | Runs `test_collector.py`. Decoder tests skip if the BLE packages are missing |
+
+All commands accept `--root DIR`. The default is `~/Library/Application Support/DadLAN/Inkbird`.
 
 ## Reporting
 
-Five-minute collection; SQLite stores measurements in the private Application Support directory. Daily reports cover the previous 24 hours ending at 8 pm; weekly reports cover seven days ending Sunday 6 pm (Australia/Sydney, DST aware). After sleep/outage only the most recent due periods are considered; missing samples reduce reported coverage. No fabricated values. Local report text includes min/max/mean, sample coverage, recent battery and threshold counts. The threshold counts are not food safety limits. AI receives aggregate statistics and period boundaries, not sensor identifiers. Email uses SSL SMTP when configured. Delivery errors leave the period eligible for retry; a crash after SMTP acceptance may cause a duplicate. Local-only mode creates report receipts too.
+- **Daily** reports cover 8 pm to 8 pm. **Weekly** reports cover Sunday 6 pm to Sunday 6 pm, Australia/Sydney time. On daylight-saving changeover days a period runs 23 or 25 hours, and coverage accounts for that.
+- Each report starts with a coverage line. Below 80% coverage, the report and its email subject are flagged **LOW COVERAGE**.
+- Each report gives min/max/mean, latest battery, and counts of samples ≥ 30 °C and ≥ 60 % RH. These counts are observations, not food-safety limits.
+- **AI text is commentary.** It's labelled as AI-written and sits beside the measured statistics, which stay authoritative. The model gets aggregate numbers and period boundaries only, with no sensor ID or location. Replies are capped at 4,000 characters. DeepSeek's default thinking mode is switched off, because it adds cost and latency for no benefit here.
+- **Failed delivery:** the failure is recorded and the run carries on, so the other report is still attempted. Each failed report is retried at most hourly, and the retry reuses the saved text with no second AI call. A report stops retrying once the next report of the same kind is due. `status` lists anything undelivered. A crash just after Gmail accepts a message can cause one duplicate.
+- After sleep or an outage, only the latest daily and weekly periods are considered. Reports for periods before the first reading are skipped.
+- Local-only reports also get a receipt. Turning on SMTP later doesn't email old reports.
 
-## Verification and integration
+## Menu bar and Home Assistant (optional)
 
-- Confirm readings in readings.sqlite3 match the app.
-- Confirm two or more five-minute scheduled readings and inspect collector-error.log.
-- Verify a real daily report, then a weekly report; do not treat synthetic tests as hardware verification.
-- JoshHub remains the canonical UI. A future authenticated, read-only bridge can expose allowlisted aggregates and freshness; public Gist publishing is opt-in; no household data via GitHub Pages. Outdoor weather comparison and dashboard integration are not yet implemented.
-- No remote access or device installation has occurred from the repository commit alone.
+Each `run` rewrites `status.json` in the data folder. It's derived from the database and never authoritative. It holds the latest reading with freshness, battery, signal strength, dew point and vapour pressure deficit.
 
-References: https://inkbird-ble.readthedocs.io/en/latest/usage.html and https://api-docs.deepseek.com/guides/build_a_chatbot/
+`Menu.swift` is a read-only menu bar viewer for that file. It needs no Bluetooth or network access. Build it with `swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o dadlan-inkbird-menu`.
 
-Uninstall the scheduler without deleting data:
+Adding a `home_assistant` object to the config (`url` over HTTPS, `token`, optional `entity_prefix`) publishes fresh readings to Home Assistant. Updates are rate-limited.
+
+If `status.json` or Home Assistant fails, the error is logged and reports still run.
+
+## Public feed (opt-in)
+
+Set `"public_gist": {"enabled": true, "token": "..."}`, using a classic token with only the `gist` scope. Each hour, the collector then publishes 30 days of **hourly** temperature and humidity statistics to a public Gist linked to your GitHub account. It publishes no raw timestamps, battery level, location, device IDs or credentials.
+
+Anyone can read and copy that data, and Gist revision history can persist. To stop, revoke the token and delete the Gist. Copies others have made may remain.
+
+## Data and recovery
+
+Everything lives in the private data folder (mode 700). That includes `readings.sqlite3` (schema v2, upgraded from v1 automatically without rewriting data), the report `.txt` files, `collector.log` and `collector-error.log`. Logs contain no credentials.
+
+The data folder is covered by Time Machine if you use it. For a consistent snapshot, for example before upgrading the checkout, run `python collector.py backup`. To restore:
+
+1. Run `python collector.py uninstall`.
+2. Copy the chosen `backups/readings-*.sqlite3` over `readings.sqlite3`.
+3. Run `python collector.py install`.
+
+The test suite checks that a backup restores the same rows.
+
+## Live verification checklist
+
+1. `self-test` on the Mac: all tests pass, **0 skipped**.
+2. `discover` shows your sensor, and its values match the Inkbird app.
+3. Two scheduled runs in a row show `stored` in `status`, and `collector-error.log` is quiet.
+4. A real daily report arrives (8 pm), then a weekly one (Sunday 6 pm), and their figures match `readings.sqlite3`.
+
+## Not implemented
+
+- Outdoor weather comparison.
+- JoshHub integration. JoshHub stays the canonical UI. A future authenticated, read-only bridge could expose allowlisted aggregates and freshness, with `status.json` as the starting point. The opt-in Gist is the only public output. GitHub Pages carries the installer, never household data.
+- Models that need an active Bluetooth connection.
+
+Uninstalling the scheduler keeps all data:
+
 ```sh
-launchctl bootout "gui/$(id -u)/au.dadlan.inkbird"
-rm "$HOME/Library/LaunchAgents/au.dadlan.inkbird.plist"
+python collector.py uninstall
 ```
 
-## Browser installer and public feed
-
-Open https://parris-tech-services.github.io/DadlanControlCentre/inkbird/ on the Mac. Download and extract the ZIP; open the command file. It installs a private Python runtime, discovers the sensor, configures the five-minute LaunchAgent, and offers a public Gist using a gist-only token entered locally. Public data contains hourly aggregates for 30 days (including partial current hour), updated on the first successful publishing attempt in each hour. Gist history can persist; revoke token and delete Gist to stop/remove public access, but third parties may retain copies. No automatic AI email setup from this installer; agents can read the raw JSON URL displayed after upload. Keep Mac awake and signed in. No notarisation or physical test yet.
+References: https://inkbird-ble.readthedocs.io/en/latest/usage.html · https://api-docs.deepseek.com/guides/thinking_mode/

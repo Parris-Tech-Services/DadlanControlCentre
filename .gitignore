@@ -8,3 +8,5 @@ coverage/
 *.log
 *.tsbuildinfo
 .DS_Store
+.venv/
+__pycache__/
