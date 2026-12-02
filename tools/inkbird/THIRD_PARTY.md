@@ -17,3 +17,9 @@ The private status.json shows freshness, RSSI, battery, dew point and vapour pre
     ./dadlan-inkbird-menu
 
 This viewer is a separate read-only process, not a signed app bundle or login item. The collector remains scheduled by launchd. No public data is published. Optional home_assistant config keys: url (HTTPS), token, entity_prefix (default sensor.dadlan_inkbird). Omit to disable. The private JSON can later be consumed by authenticated JoshHub/DadLAN adapters. Physical sensor history, actual Home Assistant delivery and a signed app bundle remain unverified.
+
+## Target model: INKBIRD IBS-TH2 Plus
+
+Confirmed by the product purchase description; no personal order identifiers are retained. Manufacturer: https://au.inkbird.com/collections/12/products/ibs-th2-plus
+
+The model-specific Homebridge implementation at https://github.com/steidld/homebridge-inkbird-bt-thsensor/blob/HEAD/InkbirdBtTHSensorAccessory.js lists IBS-TH2-Plus as a nine-byte manufacturer advertisement with local name sps, service FFF0, and internal/external probe support. The upstream inkbird-ble parser represents this sps family as IBS-TH, so a generic parser label is not evidence of a different physical model. Do not force the tps-only IBS_TH2 enum solely from the retail model name. A real-decoder test uses the public upstream sps-family example (not a capture from the owner's device). The model has historical export via the official app, but a verified model-specific GATT history retrieval procedure is not established; BirdMenu's ITH-11-B commands must not be applied. Confirm the active internal/external probe and live reading against the phone before relying on automated reports.
