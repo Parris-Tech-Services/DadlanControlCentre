@@ -1,0 +1,6 @@
+# Pinned for the private Python 3.12 the installer sets up on Intel macOS.
+# cryptography stays at 48.0.1: later releases ship no Intel macOS wheels (same pin as tools/inkbird).
+google-auth-oauthlib==1.5.0
+google-auth==2.63.1
+requests==2.34.2
+cryptography==48.0.1

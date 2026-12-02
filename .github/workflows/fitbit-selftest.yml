@@ -1,0 +1,46 @@
+name: Fitbit sync and public data self-test
+
+on:
+  push:
+    paths:
+      - "tools/fitbit/**"
+      - "tools/public-data/**"
+      - "live/fitbit/**"
+      - ".github/workflows/fitbit-selftest.yml"
+      - ".github/workflows/public-data.yml"
+  pull_request:
+    paths:
+      - "tools/fitbit/**"
+      - "tools/public-data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests (standard library only)
+        run: |
+          (cd tools/fitbit && python fitbit_sync.py self-test)
+          (cd tools/public-data && python -m unittest -v test_mirror)
+      - name: Installer scripts parse
+        run: bash -n "tools/fitbit/Install Fitbit.command" && bash -n live/fitbit/install.sh
+      - name: Pinned requirements install and import (Intel macOS is Josh's Mac)
+        run: |
+          python -m pip install --only-binary=:all: -r tools/fitbit/requirements.txt
+          python -c "from google_auth_oauthlib.flow import InstalledAppFlow, WSGITimeoutError; from google.auth.transport.requests import AuthorizedSession; import cryptography; print('imports ok', cryptography.__version__)"
+      - name: Complexity gate (CCN <= 4)
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install 'lizard>=1.24.0,<2'
+          python -m lizard tools/fitbit tools/public-data --CCN 4 --warnings_only

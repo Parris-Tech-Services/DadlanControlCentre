@@ -23,6 +23,14 @@
     {
       "source": "/fitbit-connect.html",
       "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/JoshHealth/main/public/fitbit-connect.html"
+    },
+    {
+      "source": "/fitbit",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/fitbit/install.sh"
+    },
+    {
+      "source": "/fitbit.json",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json"
     }
   ],
   "headers": [
@@ -97,6 +105,32 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/fitbit",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/fitbit.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
         }
       ]
     }

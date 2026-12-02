@@ -1,0 +1,48 @@
+name: Public data mirror
+
+# Copies Josh's public gists (Inkbird, Fitbit) into the `data` branch every hour, keeping full history.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-data
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: tools/public-data
+      - name: Check out the data branch (created on first run)
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          if git ls-remote --exit-code --heads "$url" data >/dev/null; then
+            git clone --quiet --depth 1 --branch data "$url" data
+          else
+            git init --quiet -b data data && git -C data remote add origin "$url"
+          fi
+      - name: Mirror the feeds
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 src/tools/public-data/mirror.py --out data
+      - name: Commit any changes
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No new data."; exit 0; fi
+          git commit --quiet -m "Public data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet origin data
