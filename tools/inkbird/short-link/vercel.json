@@ -1,16 +1,70 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/index.html" },
-    { "source": "/install.sh", "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/install.sh" }
+    {
+      "source": "/",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/dashboard.html"
+    },
+    {
+      "source": "/setup",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/index.html"
+    },
+    {
+      "source": "/install.sh",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/install.sh"
+    },
+    {
+      "source": "/feed.json",
+      "destination": "https://gist.githubusercontent.com/joshualparris/e760b682317bb81cde09091f065a358f/raw/inkbird.json"
+    }
   ],
   "headers": [
     {
       "source": "/",
       "headers": [
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
-        { "key": "Content-Security-Policy", "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" }
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'"
+        }
       ]
     },
-    { "source": "/install.sh", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+    {
+      "source": "/setup",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/feed.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/install.sh",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
