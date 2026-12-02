@@ -34,8 +34,7 @@ jobs:
             git init --quiet -b data data && git -C data remote add origin "$url"
           fi
       - name: Mirror the feeds
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+        # Unauthenticated on purpose: the Actions token is refused for listing a user's gists (403).
         run: python3 src/tools/public-data/mirror.py --out data
       - name: Commit any changes
         run: |
