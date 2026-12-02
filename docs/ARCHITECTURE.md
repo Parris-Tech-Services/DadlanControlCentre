@@ -12,3 +12,23 @@ The machine registry is a static domain boundary containing DadLAN number, hostn
 Each adapter is server-only and returns an observation with a state, label, detail, and observation time. SMB distinguishes a real CIFS mount from an empty directory and never recursively scans a Windows drive. Storage comes from Linux `statfs`. ForgeGrid reads its existing state model without altering scheduling. MeshCentral uses the verified local HTTPS console and NDJSON database; no custom remote desktop is implemented.
 
 `getFleetSnapshot()` runs independent observations concurrently and applies fallbacks so one timeout cannot block the dashboard. React pages consume the aggregate snapshot rather than polling integrations from individual cards.
+
+## Consolidated report handoff
+
+DadLAN is the operations front door; AntiSlop is the quality engine and retains backwards-compatible report producers. ForgeGrid owns execution, AutoPatch owns patch policy, Action1 owns endpoint operations, and Doctor tools own diagnosis. JoshMemory's existing portfolio register and execution queue remain the canonical records; JoshHub owns personal navigation. This is a receipt bridge, not a new registry, authentication system or privileged executor.
+
+On the authorised local workstation, create a private report directory outside all repositories (mode 700). Set DADLAN_REPORT_DIR in the DadLAN local environment. Generate reports from the AntiSlop checkout with Node 22.15+; use a temporary file then rename only after the CLI exits successfully. Example paths are placeholders; never commit reports or credentials.
+
+```sh
+# From the AntiSlop checkout; choose an existing private directory.
+node tools/suite.mjs scan /path/to/trusted-draft.md > "$DADLAN_REPORT_DIR/antislop.tmp" && mv "$DADLAN_REPORT_DIR/antislop.tmp" "$DADLAN_REPORT_DIR/antislop.json"
+node tools/suite.mjs autopatch > "$DADLAN_REPORT_DIR/autopatch.tmp" && mv "$DADLAN_REPORT_DIR/autopatch.tmp" "$DADLAN_REPORT_DIR/autopatch.json"
+node tools/suite.mjs forgegrid https://COORDINATOR:8080 /private/public-cert.pem INDEPENDENT_SHA256 > "$DADLAN_REPORT_DIR/forgegrid.tmp" && mv "$DADLAN_REPORT_DIR/forgegrid.tmp" "$DADLAN_REPORT_DIR/forgegrid.json"
+node tools/suite.mjs import fedora-doctor /private/scan.json > "$DADLAN_REPORT_DIR/fedora-doctor.tmp" && mv "$DADLAN_REPORT_DIR/fedora-doctor.tmp" "$DADLAN_REPORT_DIR/fedora-doctor.json"
+node tools/suite.mjs import windows-doctor /private/windows.json > "$DADLAN_REPORT_DIR/windows-doctor.tmp" && mv "$DADLAN_REPORT_DIR/windows-doctor.tmp" "$DADLAN_REPORT_DIR/windows-doctor.json"
+# On an authorised Mac, collect local-doctor JSON and transfer securely as mac-doctor.json.
+```
+
+For Action1 use the existing JoshDashboard4 security/autopatch-ai/integrations.py normalizer with the authorised organisation, not a new OAuth implementation. Save its normalized result as action1.json. Partial coverage remains partial; no endpoint names or credentials are shown. Source: https://github.com/joshualparris/JoshDashboard4/blob/main/security/autopatch-ai/INTEGRATIONS.md. Report freshness is based on the older of generated and received timestamps, not necessarily the underlying device scan time. Local files are untrusted receipts, not signed attestations. No per-device mapping inferred from aggregate counts. Missing or malformed files fail closed.
+
+Start the DadLAN Next server locally with `npm run dev -- --hostname 127.0.0.1` and open /systems. Do not expose it to a public tunnel. This change does not start ForgeGrid or change its manual-only policy. Physical fleet, Action1 authentication, report transfer and deployed local runtime remain to be tested on the Fedora workstation. No static Pages changes.

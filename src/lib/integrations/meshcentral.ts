@@ -38,9 +38,9 @@ function unavailableObservation(known: boolean, observedAt: string): MeshObserva
 
 function knownObservation(record: MeshRecord, observedAt: string): MeshObservation {
   if (record.host) {
-    return { state: "online", label: "Known", observedAt, detail: `Known device at ${record.host}; live state requires console confirmation`, consoleUrl: meshUrl };
+    return { state: "unknown", label: "Known (live unverified)", observedAt, detail: `Known device at ${record.host}; live state requires console confirmation`, consoleUrl: meshUrl };
   }
-  return { state: "online", label: "Known", observedAt, detail: "Known device; live state requires console confirmation", consoleUrl: meshUrl };
+  return { state: "unknown", label: "Known (live unverified)", observedAt, detail: "Known device; live state requires console confirmation", consoleUrl: meshUrl };
 }
 
 export function classifyMeshObservation(reachable: boolean, records: MeshRecord[], machine: Machine, observedAt = new Date().toISOString()): MeshObservation {

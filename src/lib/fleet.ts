@@ -12,7 +12,7 @@ function noLiveSignalIsUnknown(smb: MachineSnapshot["observations"]["smb"], mesh
 function derived(smb: MachineSnapshot["observations"]["smb"], mesh: IntegrationObservation) {
   if (mesh.state === "online") return { state: "reachable" as const, label: "Reachable" };
   if (smb.readable) return { state: "partially-reachable" as const, label: "Filesystem reachable" };
-  if (noLiveSignalIsUnknown(smb, mesh)) return { state: "unknown" as const, label: "Unknown" };
+  if (mesh.state === "unknown" || noLiveSignalIsUnknown(smb, mesh)) return { state: "unknown" as const, label: "Unknown" };
   return { state: "unreachable" as const, label: "No live signal" };
 }
 
@@ -39,7 +39,7 @@ export async function getFleetSnapshot(): Promise<FleetSnapshot> {
     { key: "meshcentral", name: "MeshCentral", state: meshHealth.state, detail: meshHealth.detail },
     { key: "action1", name: "Action1", state: "not-configured", detail: "API adapter ready; credentials not configured in this app" },
     { key: "jenkins", name: "Jenkins", state: "not-configured", detail: "Not integrated in V1" },
-    { key: "lancommander", name: "LANCommander", state: "healthy", detail: "v2.1.15 rollout documented; JParrisDesktop server health verified 2026-09-14" },
+    { key: "lancommander", name: "LANCommander", state: "not-configured", detail: "Historical v2.1.15 rollout; live health adapter not configured" },
   ];
   return { generatedAt: new Date().toISOString(), machines: machineResults, integrations };
 }

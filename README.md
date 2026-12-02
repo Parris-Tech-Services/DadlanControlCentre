@@ -66,3 +66,7 @@ Action1 remains an interface-only adapter inside this web app even though extern
 4. Add event/activity and performance-baseline history.
 5. Add safe file navigation and delegated actions.
 6. Add Jenkins read-only health integration.
+
+## Consolidated operations reports
+
+Open `/systems` in the local server for quality, ForgeGrid, AutoPatch, Action1 and Doctor reports. The panel reads fixed filenames from an explicitly configured private `DADLAN_REPORT_DIR`, showing allowlisted counts and receipt age only. It does not run jobs or patches. [Local collection and handoff](docs/ARCHITECTURE.md#consolidated-report-handoff). Bind the private dashboard to loopback; do not deploy live reports to Pages.

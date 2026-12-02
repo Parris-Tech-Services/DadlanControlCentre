@@ -15,8 +15,8 @@ const observedAt = "2026-09-17T00:00:00.000Z";
 describe("classifyMeshObservation", () => {
   it("reports a known device when the console is reachable", () => {
     expect(classifyMeshObservation(true, [{ type: "node", name: machine.hostname, host: "10.245.173.201" }], machine, observedAt)).toMatchObject({
-      state: "online",
-      label: "Known",
+      state: "unknown",
+      label: "Known (live unverified)",
       observedAt,
       detail: "Known device at 10.245.173.201; live state requires console confirmation",
     });
@@ -24,7 +24,7 @@ describe("classifyMeshObservation", () => {
 
   it("matches MeshCentral's remote-name field", () => {
     expect(classifyMeshObservation(true, [{ type: "node", rname: machine.hostname }], machine, observedAt)).toMatchObject({
-      state: "online",
+      state: "unknown",
       detail: "Known device; live state requires console confirmation",
     });
   });
