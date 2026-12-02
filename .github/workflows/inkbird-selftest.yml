@@ -1,0 +1,23 @@
+name: Inkbird collector self-test
+on:
+  push:
+    paths:
+      - 'tools/inkbird/**'
+      - '.github/workflows/inkbird-selftest.yml'
+  pull_request:
+    paths:
+      - 'tools/inkbird/**'
+      - '.github/workflows/inkbird-selftest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tools/inkbird/collector.py
+      - run: python tools/inkbird/collector.py self-test
