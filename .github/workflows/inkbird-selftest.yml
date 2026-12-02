@@ -29,3 +29,6 @@ jobs:
       - run: python tools/inkbird/collector.py self-test
       - run: python -c "from bleak import BleakScanner; from habluetooth import BluetoothServiceInfoBleak; from inkbird_ble import INKBIRDBluetoothDeviceData; INKBIRDBluetoothDeviceData()"
       - run: python -m unittest discover -s tools/inkbird -p 'test_*.py' -v
+      - name: Compile native Intel macOS menu companion
+        if: runner.os == 'macOS'
+        run: swiftc -swift-version 5 -target x86_64-apple-macos13.0 tools/inkbird/Menu.swift -o /tmp/dadlan-inkbird-menu

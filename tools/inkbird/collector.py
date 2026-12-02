@@ -17,6 +17,7 @@ import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from extensions import snapshot, export_csv, publish_ha
 
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
 ZONE = ZoneInfo("Australia/Sydney")
@@ -76,7 +77,7 @@ async def scan(target=None, seconds=20):
             vals = {k.key:v.native_value for k,v in update.entity_values.items()}
             t,h = vals.get("temperature"),vals.get("humidity")
             if valid(t,h):
-                found[device.address] = {"name":name,"temperature":t,"humidity":h,"battery":vals.get("battery")}
+                found[device.address] = {"name":name,"temperature":t,"humidity":h,"battery":vals.get("battery"),"rssi":adv.rssi,"model":str(getattr(parser,"device_type","unknown"))}
         except Exception as exc:
             if target:
                 print("Decoder error:",type(exc).__name__,file=sys.stderr)
@@ -183,7 +184,7 @@ def selftest():
 def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["discover","run","install","self-test"])
+    parser.add_argument("command",choices=["discover","run","install","self-test","export","status"])
     parser.add_argument("--root",type=Path,default=ROOT)
     args=parser.parse_args()
     if args.command=="self-test":
@@ -194,6 +195,14 @@ def main():
         return
     root=args.root.expanduser().resolve()
     root.mkdir(parents=True,exist_ok=True,mode=0o700)
+    if args.command=="export":
+        with db(root) as c:
+            export_csv(c,root/"history.csv",ZONE)
+        print(root/"history.csv")
+        return
+    if args.command=="status":
+        print((root/"status.json").read_text())
+        return
     config=json.loads((root/"config.json").read_text())
     if not config.get("sensor_id"):
         raise SystemExit("Set the macOS discovery UUID as sensor_id first.")
@@ -201,6 +210,7 @@ def main():
         install(root)
         return
     with db(root) as c:
+        r=None
         try:
             found=asyncio.run(scan(config["sensor_id"]))
             if found:
@@ -211,7 +221,13 @@ def main():
                 print("No matching sensor reading",file=sys.stderr)
         except Exception as exc:
             print("Bluetooth scan failed:",type(exc).__name__,file=sys.stderr)
-        report(c,root,config,dt.datetime.now(ZONE))
+        now=dt.datetime.now(ZONE)
+        status=snapshot(c,root,now,r,ZONE)
+        try:
+            publish_ha(root,config,status)
+        except Exception as exc:
+            print("Home Assistant delivery failed:",type(exc).__name__,file=sys.stderr)
+        report(c,root,config,now)
 
 if __name__=="__main__":
     main()
