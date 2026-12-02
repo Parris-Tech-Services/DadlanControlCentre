@@ -24,13 +24,13 @@ Synthetic tests are not hardware verification. Treat the collector as unproven u
 
 ## Easiest setup: one line
 
-On the Mac, go to **https://dadlan-inkbird.vercel.app**. Or open Terminal and paste:
+On the Mac, go to **https://claude-inkbird.vercel.app**. Or open Terminal and paste:
 
 ```sh
-curl -fsSL https://parris-tech-services.github.io/DadlanControlCentre/inkbird/install.sh | bash
+curl -fsSL https://claude-inkbird.vercel.app/install.sh | bash
 ```
 
-The installer:
+That downloads `tools/inkbird` from the `main` branch (GitHub's own tarball, about 300 KB) and runs `Install Inkbird.command`, which:
 
 1. Puts a private Python runtime (via uv) and the pinned packages in the data folder.
 2. Runs the full self-test on the Mac.
@@ -41,9 +41,7 @@ The installer:
 
 It doesn't set up AI or email; add those to `config.json` afterwards.
 
-A browser can't install background software on macOS, so Terminal is unavoidable. A `.command` file downloaded in a browser hits Gatekeeper's "unidentified developer" block, and `curl` doesn't. The ZIP is still on the page as a fallback. Nothing is signed or notarised, and nothing has been run on a real Mac yet.
-
-`dadlan-inkbird.vercel.app` is the short address for the page. Once it's deployed from `short-link/vercel.json`, it proxies the GitHub Pages build of this repo, so it always serves the current version. Until then it serves an older, hand-uploaded copy. The command above always fetches the current build from GitHub Pages.
+A browser can't install background software on macOS, so Terminal is unavoidable. A `.command` file downloaded in a browser hits Gatekeeper's "unidentified developer" block, and `curl` doesn't. Nothing is signed or notarised. See `short-link/` for how the short address works.
 
 ## Manual setup on the Mac
 

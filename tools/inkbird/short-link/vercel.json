@@ -1,6 +1,16 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "https://parris-tech-services.github.io/DadlanControlCentre/inkbird/" },
-    { "source": "/:path*", "destination": "https://parris-tech-services.github.io/DadlanControlCentre/inkbird/:path*" }
+    { "source": "/", "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/index.html" },
+    { "source": "/install.sh", "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/install.sh" }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" }
+      ]
+    },
+    { "source": "/install.sh", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
   ]
 }

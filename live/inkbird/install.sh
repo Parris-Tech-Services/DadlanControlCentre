@@ -1,9 +1,9 @@
 #!/bin/bash
 # DadLAN Inkbird one-line installer for macOS:
-#   curl -fsSL https://parris-tech-services.github.io/DadlanControlCentre/inkbird/install.sh | bash
-# Downloads the installer that GitHub Actions builds from Parris-Tech-Services/DadlanControlCentre
-# (tools/inkbird) and runs it. Downloading with curl avoids the "unidentified developer" block that
-# a browser-downloaded .command file triggers.
+#   curl -fsSL https://claude-inkbird.vercel.app/install.sh | bash
+# Downloads tools/inkbird from the main branch of Parris-Tech-Services/DadlanControlCentre (GitHub's own
+# tarball, not GitHub Pages) and runs its installer. curl avoids the "unidentified developer" block that a
+# browser-downloaded .command file triggers.
 set -euo pipefail
 
 main() {
@@ -11,13 +11,18 @@ main() {
     echo "This installer is for macOS." >&2
     exit 1
   fi
-  local zip_url="${INKBIRD_ZIP_URL:-https://parris-tech-services.github.io/DadlanControlCentre/inkbird/Inkbird-Mac.zip}"
+  local source_url="${INKBIRD_SOURCE_URL:-https://codeload.github.com/Parris-Tech-Services/DadlanControlCentre/tar.gz/refs/heads/main}"
   local work
   work="$(mktemp -d)"
-  echo "Downloading the Inkbird installer…"
-  curl --fail --silent --show-error --location "$zip_url" -o "$work/Inkbird-Mac.zip"
-  unzip -q "$work/Inkbird-Mac.zip" -d "$work"
-  /bin/bash "$work/Inkbird-Mac/Install Inkbird.command"
+  echo "Downloading the Inkbird installer from GitHub…"
+  curl --fail --silent --show-error --location "$source_url" | tar -xzf - -C "$work"
+  local installer
+  installer="$(echo "$work"/*/tools/inkbird/"Install Inkbird.command")"
+  if [[ ! -f "$installer" ]]; then
+    echo "The download didn't contain the installer. Check your internet connection and try again." >&2
+    exit 1
+  fi
+  /bin/bash "$installer"
   rm -rf "$work"
 }
 

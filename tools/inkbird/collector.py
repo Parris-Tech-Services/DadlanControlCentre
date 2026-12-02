@@ -333,14 +333,21 @@ def _describe_scan_error(exc):
     return f"{_describe(exc)}: {message}" if message else _describe(exc)
 
 
+def _plain_advertisement_data(advertisement):
+    """CoreBluetooth hands over pyobjc-bridged NSString/NSData/NSNumber values; the parser expects plain Python types."""
+    return {
+        "manufacturer_data": {int(key): bytes(value) for key, value in advertisement.manufacturer_data.items()},
+        "service_data": {str(key): bytes(value) for key, value in advertisement.service_data.items()},
+        "service_uuids": [str(uuid) for uuid in advertisement.service_uuids],
+    }
+
+
 def _service_info(device, advertisement):
     from habluetooth import BluetoothServiceInfoBleak
     return BluetoothServiceInfoBleak(
         name=str(advertisement.local_name or device.name or ""), address=str(device.address), rssi=int(advertisement.rssi),
-        manufacturer_data={int(k): bytes(v) for k,v in advertisement.manufacturer_data.items()},
-        service_data={str(k): bytes(v) for k,v in advertisement.service_data.items()},
-        service_uuids=[str(v) for v in advertisement.service_uuids], source="local", device=device, advertisement=advertisement,
-        connectable=True, time=time.monotonic(), tx_power=advertisement.tx_power or 0, raw=None)
+        source="local", device=device, advertisement=advertisement, connectable=True, time=time.monotonic(),
+        tx_power=advertisement.tx_power or 0, raw=None, **_plain_advertisement_data(advertisement))
 
 
 def _unusable_reason(temperature):

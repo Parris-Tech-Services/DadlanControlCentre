@@ -23,7 +23,7 @@
   <li>Open <strong>Terminal</strong>: press <kbd>⌘</kbd> <kbd>Space</kbd>, type <strong>Terminal</strong>, press <kbd>Return</kbd>.</li>
   <li>Copy this line, paste it into Terminal and press <kbd>Return</kbd>:
     <div class="cmd">
-      <code id="cmd">curl -fsSL https://parris-tech-services.github.io/DadlanControlCentre/inkbird/install.sh | bash</code>
+      <code id="cmd">curl -fsSL https://claude-inkbird.vercel.app/install.sh | bash</code>
       <button type="button" id="copy" aria-describedby="copied">Copy</button>
     </div>
     <span id="copied" role="status" class="muted"></span>
@@ -41,7 +41,7 @@
 
 <p class="note">The installer needs Terminal because macOS doesn't let a web page install background software. That's by design. The public feed holds your latest indoor temperature and humidity plus 30 days of hourly averages, on a Gist linked to your GitHub account. It contains no location, device IDs or passwords. Keep the Mac awake and logged in.</p>
 
-<p><small>Prefer a download? <a href="Inkbird-Mac.zip">Inkbird-Mac.zip</a>. Open the folder, then Control-click <strong>Install Inkbird.command</strong> → Open. Source and docs: <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">GitHub</a>. Not signed or notarised.</small></p>
+<p><small>The installer always uses the current version from <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">GitHub</a> (main branch). Not signed or notarised.</small></p>
 
 <script>
   document.getElementById("copy").addEventListener("click", async () => {
