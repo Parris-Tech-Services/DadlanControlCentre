@@ -18,6 +18,7 @@ from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from extensions import snapshot, export_csv, publish_ha
+from public_feed import publish
 
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
 ZONE = ZoneInfo("Australia/Sydney")
@@ -227,6 +228,10 @@ def main():
             publish_ha(root,config,status)
         except Exception as exc:
             print("Home Assistant delivery failed:",type(exc).__name__,file=sys.stderr)
+        try:
+            publish(c,root,config,now,ZONE)
+        except Exception as exc:
+            print("Public feed failed:",type(exc).__name__,file=sys.stderr)
         report(c,root,config,now)
 
 if __name__=="__main__":

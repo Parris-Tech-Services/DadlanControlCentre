@@ -1,6 +1,6 @@
 # DadLAN Inkbird collector
 
-Local-only environmental monitoring on a Mac. No new hub or public telemetry database. Status: implementation committed; physical Bluetooth discovery, macOS launchd, AI and SMTP delivery still require live verification.
+Local-first environmental monitoring on a Mac, with optional public hourly aggregate publishing. No new hub. Status: implementation committed; physical Bluetooth discovery, macOS launchd, AI and SMTP delivery still require live verification.
 
 ## Setup on the Mac
 
@@ -65,7 +65,7 @@ Five-minute collection; SQLite stores measurements in the private Application Su
 - Confirm readings in readings.sqlite3 match the app.
 - Confirm two or more five-minute scheduled readings and inspect collector-error.log.
 - Verify a real daily report, then a weekly report; do not treat synthetic tests as hardware verification.
-- JoshHub remains the canonical UI. A future authenticated, read-only bridge can expose allowlisted aggregates and freshness; do not publish household data via GitHub Pages. Outdoor weather comparison and dashboard integration are not yet implemented.
+- JoshHub remains the canonical UI. A future authenticated, read-only bridge can expose allowlisted aggregates and freshness; public Gist publishing is opt-in; no household data via GitHub Pages. Outdoor weather comparison and dashboard integration are not yet implemented.
 - No remote access or device installation has occurred from the repository commit alone.
 
 References: https://inkbird-ble.readthedocs.io/en/latest/usage.html and https://api-docs.deepseek.com/guides/build_a_chatbot/
@@ -75,3 +75,7 @@ Uninstall the scheduler without deleting data:
 launchctl bootout "gui/$(id -u)/au.dadlan.inkbird"
 rm "$HOME/Library/LaunchAgents/au.dadlan.inkbird.plist"
 ```
+
+## Browser installer and public feed
+
+Open https://parris-tech-services.github.io/DadlanControlCentre/inkbird/ on the Mac. Download and extract the ZIP; open the command file. It installs a private Python runtime, discovers the sensor, configures the five-minute LaunchAgent, and offers a public Gist using a gist-only token entered locally. Public data contains hourly aggregates for 30 days (including partial current hour), updated on the first successful publishing attempt in each hour. Gist history can persist; revoke token and delete Gist to stop/remove public access, but third parties may retain copies. No automatic AI email setup from this installer; agents can read the raw JSON URL displayed after upload. Keep Mac awake and signed in. No notarisation or physical test yet.

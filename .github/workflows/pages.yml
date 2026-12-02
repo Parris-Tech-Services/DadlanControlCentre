@@ -6,6 +6,7 @@ on:
     paths:
       - "live/**"
       - ".github/workflows/pages.yml"
+      - "tools/inkbird/**"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +30,15 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Package Mac installer
+        run: |
+          bash -n 'tools/inkbird/Install Inkbird.command'
+          python -m py_compile tools/inkbird/setup_mac.py tools/inkbird/public_feed.py
+          mkdir -p /tmp/inkbird-package/Inkbird-Mac live/inkbird
+          cp tools/inkbird/{collector.py,extensions.py,public_feed.py,setup_mac.py,'Install Inkbird.command',README.md} /tmp/inkbird-package/Inkbird-Mac/
+          chmod +x '/tmp/inkbird-package/Inkbird-Mac/Install Inkbird.command'
+          (cd /tmp/inkbird-package && zip -qr "$GITHUB_WORKSPACE/live/inkbird/Inkbird-Mac.zip" Inkbird-Mac)
+          unzip -t live/inkbird/Inkbird-Mac.zip
       - name: Upload static snapshot
         uses: actions/upload-pages-artifact@v4
         with:
