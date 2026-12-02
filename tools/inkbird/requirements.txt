@@ -1,5 +1,8 @@
-# Versions the test suite was run against (Linux, Python 3.13, 2 Dec 2026).
-# Not yet installed or run on macOS; pip adds the pyobjc CoreBluetooth packages there automatically.
+# Versions the test suite was run against (Linux, Python 3.13, 2 Dec 2026). CI also installs these on Intel macOS.
+# pip adds the pyobjc CoreBluetooth packages on macOS automatically.
 bleak==3.1.0
 habluetooth==7.2.2
 inkbird-ble==1.7.1
+# Transitive (via bluetooth-data-tools >=47). 49.0+ ships no Intel macOS wheels, so pip would try a Rust
+# source build that fails on a normal Intel Mac such as the 2017 iMac. 48.0.1 has universal2 wheels.
+cryptography==48.0.1
