@@ -71,7 +71,10 @@ export function summariseReport(p: Provider, value: unknown, receivedMs: number,
   if (!metrics || !Number.isFinite(receivedMs) || receivedMs > now + 60000) return result;
   const generated = p.kind === "action1" ? receivedMs : Date.parse(String(data.generated ?? ""));
   if (!Number.isFinite(generated) || generated > now + 60000) return result;
-  const age = now - Math.min(receivedMs,generated);
+  const scanTime = object(data.summary)?.sourceGenerated;
+  const sourceMs = typeof scanTime === "string" ? Date.parse(scanTime) : generated;
+  if (!Number.isFinite(sourceMs) || sourceMs > now + 60000) return result;
+  const age = now - Math.min(receivedMs,generated,sourceMs);
   const stale = age > p.maxAge;
   return {...result,state:stale?"stale":"reported",receivedAt:new Date(receivedMs).toISOString(),metrics,detail:stale?"Report is outside its freshness window; do not treat as current":"Local report receipt; source authenticity, scan age and device health are not independently verified"};
 }

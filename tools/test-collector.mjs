@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,statSync} from 'node:fs';import {join} from 'node:path';import {tmpdir} from 'node:os';import {collect,commandFor} from './collect-report.mjs';
-test('fixed read-only command contract',()=>{assert.deepEqual(commandFor('autopatch',[]),['autopatch']);assert.throws(()=>commandFor('patch',[]));assert.throws(()=>commandFor('forgegrid',['host']));});
+test('fixed read-only command contract',()=>{assert.deepEqual(commandFor('autopatch',[]),['autopatch']);assert.throws(()=>commandFor('patch',[]));assert.throws(()=>commandFor('forgegrid',['host']));assert.deepEqual(commandFor('forgegrid',['https://host','cert.pem','pin','login.txt']),['forgegrid','https://host','cert.pem','pin','login.txt']);});
 test('atomic private receipt preserves last valid report on failure',t=>{
  const dir=mkdtempSync(join(tmpdir(),'dadlan-collector-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
  const src=join(dir,'checkout'),out=join(dir,'reports');mkdirSync(join(src,'tools'),{recursive:true});mkdirSync(out,{mode:0o700});

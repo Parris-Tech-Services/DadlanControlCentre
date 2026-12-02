@@ -50,3 +50,9 @@ npm run reports -- windows-doctor /private/windows.json
 ```
 
 The collector delegates to the installed AntiSlop compatibility CLI, uses a bounded child process without inherited API credentials, writes a private 0600 file atomically only on successful schema-matching output, and retains older receipts on errors (they become stale). It never starts services or patches. The Action1 provider still uses the separate existing JoshDashboard4 collector. macOS ACLs and Windows directory ACLs must be managed by the owner. The Next server needs the same DADLAN_REPORT_DIR and a local restart to load config.
+
+### Follow-up from local verification (2 December)
+
+Codex reported authenticated live reads of 19 Action1 endpoints (2 connected, 17 disconnected), and 12 ForgeGrid workers (0 online, 12 offline). These are dated observations, not a permanent fleet status. No distributed job was executed. AutoPatch's loopback service refused the connection. Fedora Doctor generated 1 critical, 4 warnings and 5 info in a quick scan; raw evidence stays private and requires review on the source machine. Windows and macOS real reports remain outstanding.
+
+The receipt collector accepts the optional fourth ForgeGrid argument (private login-file path), using the authenticated AntiSlop CLI. Pull the latest AntiSlop first. Its Fedora importer now supports up to 64 MiB of local raw input, outputting only the compact summary; the dashboard uses the older source scan timestamp when available to prevent refreshing historical results by reimporting them. Actual report handoff to DadLAN remains to be verified locally.

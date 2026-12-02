@@ -10,7 +10,7 @@ const max=16*1024*1024;
 function inside(path,dir){const r=relative(dir,path);return r===''||(!r.startsWith('..')&&!isAbsolute(r));}
 export function commandFor(id,args){
  if(id==='antislop'&&args.length===1)return ['scan',args[0]];
- if(id==='forgegrid'&&args.length===3)return ['forgegrid',...args];
+ if(id==='forgegrid'&&[3,4].includes(args.length))return ['forgegrid',...args];
  if(id==='autopatch'&&args.length===0)return ['autopatch'];
  if(['fedora-doctor','windows-doctor'].includes(id)&&args.length===1)return ['import',id,args[0]];
  if(id==='mac-doctor'&&args.length===0&&process.platform==='darwin')return ['doctor'];
