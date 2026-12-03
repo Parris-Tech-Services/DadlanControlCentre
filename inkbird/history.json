@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-03T08:16:53+00:00",
+ "updated_from_feed_at_utc": "2026-12-03T08:25:21+00:00",
  "fields": {},
  "hours": [
   {
@@ -16,7 +16,8 @@
     "min": 35.99,
     "max": 37.32,
     "mean": 36.4
-   }
+   },
+   "dew_point_c_mean": 11.33
   },
   {
    "hour_utc": "2026-12-02T10:00:00+00:00",
@@ -30,7 +31,8 @@
     "min": 35.35,
     "max": 37.98,
     "mean": 36.21
-   }
+   },
+   "dew_point_c_mean": 10.64
   },
   {
    "hour_utc": "2026-12-02T11:00:00+00:00",
@@ -44,7 +46,8 @@
     "min": 38.26,
     "max": 42.08,
     "mean": 40.3
-   }
+   },
+   "dew_point_c_mean": 12.28
   },
   {
    "hour_utc": "2026-12-02T12:00:00+00:00",
@@ -58,7 +61,8 @@
     "min": 42.41,
     "max": 45.1,
     "mean": 43.86
-   }
+   },
+   "dew_point_c_mean": 13.61
   },
   {
    "hour_utc": "2026-12-02T13:00:00+00:00",
@@ -72,7 +76,8 @@
     "min": 45.32,
     "max": 46.55,
     "mean": 45.99
-   }
+   },
+   "dew_point_c_mean": 14.31
   },
   {
    "hour_utc": "2026-12-02T14:00:00+00:00",
@@ -86,7 +91,8 @@
     "min": 46.52,
     "max": 47.34,
     "mean": 46.92
-   }
+   },
+   "dew_point_c_mean": 14.57
   },
   {
    "hour_utc": "2026-12-02T15:00:00+00:00",
@@ -100,7 +106,8 @@
     "min": 47.31,
     "max": 47.64,
     "mean": 47.52
-   }
+   },
+   "dew_point_c_mean": 14.62
   },
   {
    "hour_utc": "2026-12-02T16:00:00+00:00",
@@ -114,7 +121,8 @@
     "min": 47.54,
     "max": 47.82,
     "mean": 47.69
-   }
+   },
+   "dew_point_c_mean": 14.57
   },
   {
    "hour_utc": "2026-12-02T17:00:00+00:00",
@@ -128,7 +136,8 @@
     "min": 47.43,
     "max": 47.88,
     "mean": 47.69
-   }
+   },
+   "dew_point_c_mean": 14.41
   },
   {
    "hour_utc": "2026-12-02T18:00:00+00:00",
@@ -142,7 +151,8 @@
     "min": 47.83,
     "max": 48.34,
     "mean": 48.09
-   }
+   },
+   "dew_point_c_mean": 14.33
   },
   {
    "hour_utc": "2026-12-02T19:00:00+00:00",
@@ -156,7 +166,8 @@
     "min": 48.31,
     "max": 48.76,
     "mean": 48.53
-   }
+   },
+   "dew_point_c_mean": 14.34
   },
   {
    "hour_utc": "2026-12-02T20:00:00+00:00",
@@ -170,7 +181,8 @@
     "min": 48.18,
     "max": 48.93,
     "mean": 48.63
-   }
+   },
+   "dew_point_c_mean": 14.4
   },
   {
    "hour_utc": "2026-12-02T21:00:00+00:00",
@@ -184,7 +196,8 @@
     "min": 43.16,
     "max": 49.68,
     "mean": 46.01
-   }
+   },
+   "dew_point_c_mean": 13.65
   },
   {
    "hour_utc": "2026-12-02T22:00:00+00:00",
@@ -198,7 +211,8 @@
     "min": 44.66,
     "max": 44.92,
     "mean": 44.82
-   }
+   },
+   "dew_point_c_mean": 13.62
   },
   {
    "hour_utc": "2026-12-02T23:00:00+00:00",
@@ -212,7 +226,8 @@
     "min": 44.86,
     "max": 45.14,
     "mean": 45.0
-   }
+   },
+   "dew_point_c_mean": 14.29
   },
   {
    "hour_utc": "2026-12-03T00:00:00+00:00",
@@ -226,7 +241,8 @@
     "min": 45.11,
     "max": 45.31,
     "mean": 45.2
-   }
+   },
+   "dew_point_c_mean": 15.0
   },
   {
    "hour_utc": "2026-12-03T01:00:00+00:00",
@@ -240,7 +256,8 @@
     "min": 45.04,
     "max": 45.29,
     "mean": 45.16
-   }
+   },
+   "dew_point_c_mean": 15.5
   },
   {
    "hour_utc": "2026-12-03T02:00:00+00:00",
@@ -254,7 +271,8 @@
     "min": 44.34,
     "max": 45.36,
     "mean": 44.72
-   }
+   },
+   "dew_point_c_mean": 15.92
   },
   {
    "hour_utc": "2026-12-03T03:00:00+00:00",
@@ -268,7 +286,8 @@
     "min": 43.93,
     "max": 44.36,
     "mean": 44.11
-   }
+   },
+   "dew_point_c_mean": 16.28
   },
   {
    "hour_utc": "2026-12-03T04:00:00+00:00",
@@ -282,7 +301,8 @@
     "min": 35.11,
     "max": 43.63,
     "mean": 38.39
-   }
+   },
+   "dew_point_c_mean": 14.02
   },
   {
    "hour_utc": "2026-12-03T05:00:00+00:00",
@@ -296,7 +316,8 @@
     "min": 36.82,
     "max": 37.6,
     "mean": 37.18
-   }
+   },
+   "dew_point_c_mean": 13.81
   },
   {
    "hour_utc": "2026-12-03T06:00:00+00:00",
@@ -310,7 +331,8 @@
     "min": 36.9,
     "max": 37.25,
     "mean": 37.13
-   }
+   },
+   "dew_point_c_mean": 13.87
   },
   {
    "hour_utc": "2026-12-03T07:00:00+00:00",
@@ -324,21 +346,23 @@
     "min": 33.07,
     "max": 35.36,
     "mean": 34.36
-   }
+   },
+   "dew_point_c_mean": 12.02
   },
   {
    "hour_utc": "2026-12-03T08:00:00+00:00",
-   "samples": 4,
+   "samples": 6,
    "temp_c": {
-    "min": 28.62,
+    "min": 28.41,
     "max": 29.19,
-    "mean": 28.98
+    "mean": 28.79
    },
    "humidity_pct": {
     "min": 34.36,
     "max": 35.39,
-    "mean": 34.67
-   }
+    "mean": 34.76
+   },
+   "dew_point_c_mean": 11.7
   }
  ]
 }
