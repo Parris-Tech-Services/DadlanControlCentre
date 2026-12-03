@@ -56,3 +56,8 @@ All files live in `~/Library/Application Support/DadLAN/Fitbit` (owner-only). Ru
 `status`, `sync`, `connect`, `install`, `uninstall`, `self-test`. Logs: `logs/sync.log`.
 
 Your Google client file and sign-in stay on the Mac and are never published.
+
+## Private publishing transition
+The owner may migrate an existing collector using its existing authenticated GitHub CLI session. The destination is the private JoshHub repository on its non-deployed monitor-connector-data branch; the command refuses any unverified visibility, missing branch, stale local feed, failed write or mismatching readback. It changes local publishing settings only after verification, and does not remove previously public copies or alter Inkbird's separately authorised public station.
+
+After updating the installed collector, run its `migrate-private` command using the same local Python environment. No new secret is written to the repo. The CLI needs contents access to the private repository. Do not use a work or client account. Existing private snapshot consumers should switch to the authenticated source before removing old public copies. Historic public caches/Git revisions may persist; coordinate cleanup separately.

@@ -15,6 +15,7 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import functools
 import json
@@ -520,8 +521,68 @@ def gist_save(token: str, gist_id, feed: dict) -> dict:
     return gist_request(token, url, method, body)
 
 
+PRIVATE_REPO = "Parris-Tech-Services/JoshHub"
+PRIVATE_BRANCH = "monitor-connector-data"
+PRIVATE_PATH = "monitor-data/fitbit-latest.json"
+
+
+def gh_private_api(endpoint: str, method=None, payload=None, raw=False):
+    command = ["gh", "api", endpoint]
+    if raw:
+        command.extend(["-H", "Accept: application/vnd.github.raw+json"])
+    if method:
+        command.extend(["--method", method, "--input", "-"])
+    result = subprocess.run(command, input=json.dumps(payload) if payload is not None else None,
+                            text=True, capture_output=True, timeout=60, check=False)
+    if result.returncode:
+        if "HTTP 404" in result.stderr:
+            return None
+        raise SyncError("Private Fitbit publisher: GitHub CLI request failed; check local authentication.")
+    return json.loads(result.stdout)
+
+
+def publish_private(feed: dict) -> None:
+    repo = gh_private_api(f"repos/{PRIVATE_REPO}")
+    if not repo or repo.get("private") is not True or repo.get("visibility") != "private":
+        raise SyncError("Private Fitbit publisher stopped: destination privacy not confirmed.")
+    branch = gh_private_api(f"repos/{PRIVATE_REPO}/branches/{PRIVATE_BRANCH}")
+    if not branch:
+        raise SyncError("Private Fitbit publisher stopped: designated private branch not found.")
+    endpoint = f"repos/{PRIVATE_REPO}/contents/{PRIVATE_PATH}"
+    previous = gh_private_api(endpoint + "?ref=" + PRIVATE_BRANCH)
+    payload = {"message": "Update private Fitbit aggregate", "branch": PRIVATE_BRANCH,
+               "content": base64.b64encode(json.dumps(feed, separators=(",", ":")).encode()).decode()}
+    if previous:
+        if not previous.get("sha"):
+            raise SyncError("Private Fitbit publisher stopped: destination file revision unknown.")
+        payload["sha"] = previous["sha"]
+    if not gh_private_api(endpoint, "PUT", payload):
+        raise SyncError("Private Fitbit publisher: write not confirmed.")
+    if gh_private_api(endpoint + "?ref=" + PRIVATE_BRANCH, raw=True) != feed:
+        raise SyncError("Private Fitbit publisher: read-back did not match.")
+
+
+def cmd_migrate_private(args=None) -> int:
+    feed = as_dict(read_json(ROOT / "fitbit.json", {}))
+    try:
+        observed = dt.datetime.fromisoformat(feed["published_at_utc"].replace("Z", "+00:00"))
+        age = (dt.datetime.now(dt.timezone.utc) - observed).total_seconds()
+    except (KeyError, ValueError, TypeError):
+        raise SyncError("Sync Fitbit successfully before migration.") from None
+    if not isinstance(feed.get("days"), list) or not feed["days"] or not 0 <= age <= 21600:
+        raise SyncError("Sync Fitbit successfully before migration (fresh readings required).")
+    publish_private(feed)
+    # Change local mode only after authenticated write/read-back succeeds. Old public history is not deleted.
+    atomic_json(ROOT / "config.json", {**config(), "private": True, "public": False})
+    log("Private Fitbit feed verified; future syncs no longer publish to the public gist.")
+    return 0
+
+
 def publish(feed: dict) -> None:
     settings = config()
+    if settings.get("private"):
+        publish_private(feed)
+        return
     token = github_token(settings)
     if not settings.get("public") or not token:
         return
@@ -564,6 +625,9 @@ def cmd_status(args=None) -> int:
     last = as_dict(read_json(ROOT / "last-sync.json", {}))
     receipt = as_dict(read_json(ROOT / "public-feed.json", {}))
     log(f"Last sync: {last.get('at', 'never')} · {last.get('message', '')}")
+    if config().get("private"):
+        log("Publishing mode: authenticated private JoshHub branch. Old public copies may still exist.")
+        return 0 if last.get("ok") else 1
     log(f"Public gist: {receipt.get('raw', 'not published yet')}")
     log(f"Public repo copy (updated hourly): {REPO_URL}")
     log(f"Short link: {SHORT_URL}")
@@ -657,7 +721,8 @@ def cmd_self_test(args=None) -> int:
 
 
 COMMANDS = {"setup": cmd_setup, "connect": cmd_connect, "sync": cmd_sync, "status": cmd_status,
-            "install": cmd_install, "uninstall": cmd_uninstall, "self-test": cmd_self_test}
+            "install": cmd_install, "uninstall": cmd_uninstall, "self-test": cmd_self_test,
+            "migrate-private": cmd_migrate_private}
 
 
 def main(argv=None) -> int:
