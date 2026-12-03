@@ -31,6 +31,14 @@
     {
       "source": "/fitbit.json",
       "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json"
+    },
+    {
+      "source": "/history.json",
+      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/history.json"
+    },
+    {
+      "source": "/outdoor.json",
+      "destination": "https://api.open-meteo.com/v1/forecast?latitude=-32.25&longitude=148.60&current=temperature_2m,relative_humidity_2m&timeformat=unixtime&timezone=GMT"
     }
   ],
   "headers": [
