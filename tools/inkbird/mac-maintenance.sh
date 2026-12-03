@@ -35,5 +35,19 @@ PY
   launchctl print "gui/$(id -u)/$MENU" >/dev/null
   echo "Menu companion installed for login; verify menu bar visually."
   ;;
-*) echo "Usage: mac-maintenance.sh status|restart|menu"; exit 2;;
+auto-update)
+  PLIST="$HOME/Library/LaunchAgents/au.dadlan.inkbird.update.plist"
+  mkdir -p "$(dirname "$PLIST")"
+  "$PY" - "$ROOT" "$PLIST" <<'PY'
+import plistlib,sys
+from pathlib import Path
+root,plist=map(Path,sys.argv[1:])
+with plist.open("wb") as stream:
+    plistlib.dump({"Label":"au.dadlan.inkbird.update","ProgramArguments":["/bin/bash",str(root/"app/approved-update.sh")],"StartInterval":86400,"RunAtLoad":True,"StandardOutPath":str(root/"update.log"),"StandardErrorPath":str(root/"update-error.log")},stream)
+PY
+  launchctl bootout "gui/$(id -u)/au.dadlan.inkbird.update" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$PLIST"
+  echo "Daily approved-release updater installed. No unreviewed automatic updates."
+  ;;
+*) echo "Usage: mac-maintenance.sh status|restart|menu|auto-update"; exit 2;;
 esac

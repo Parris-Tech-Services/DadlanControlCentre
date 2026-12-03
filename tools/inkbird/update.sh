@@ -13,7 +13,7 @@ SHA="${1:-}"
 mkdir -p "$ROOT/backups"
 STAGE="$(mktemp -d "$ROOT/.update.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
-files=(collector.py extensions.py public_feed.py setup_mac.py test_collector.py test_extensions.py test_public_feed.py test_setup_mac.py test_th2_plus.py test_upgrade_coverage.py history_import.py test_history_import.py Menu.swift mac-maintenance.sh)
+files=(collector.py extensions.py public_feed.py setup_mac.py test_collector.py test_extensions.py test_public_feed.py test_setup_mac.py test_th2_plus.py test_upgrade_coverage.py history_import.py test_history_import.py Menu.swift mac-maintenance.sh approved-update.sh)
 for name in "${files[@]}"; do
   curl -fsSL --retry 2 --max-time 30 "$SOURCE/$SHA/tools/inkbird/$name" -o "$STAGE/$name"
   test -s "$STAGE/$name"
@@ -35,6 +35,20 @@ trap 'rollback; rm -rf "$STAGE"' ERR
 for name in "${files[@]}"; do cp "$STAGE/$name" "$APP/$name"; done
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 launchctl print "gui/$(id -u)/$LABEL" >/dev/null
+# Verify a new scheduled scan before marking the release installed.
+"$PY" - "$ROOT" <<'PY'
+import sqlite3,sys,time
+from pathlib import Path
+root=Path(sys.argv[1]); started=int(time.time())
+for _ in range(48):
+    with sqlite3.connect(root/"readings.sqlite3") as c:
+        row=c.execute("select max(ts) from readings").fetchone()[0]
+    if row is not None and row >= started:
+        break
+    time.sleep(5)
+else:
+    raise SystemExit("No fresh scheduled sample after update")
+PY
 "$PY" "$APP/collector.py" status
 trap - ERR
 printf '%s\n' "$SHA" > "$ROOT/installed-commit.txt"
