@@ -13,12 +13,16 @@ from getpass import getpass
 from pathlib import Path
 import collector
 from extensions import atomic_json
+import public_feed
 
 TOKEN_URL = "https://github.com/settings/tokens/new?description=Inkbird%20public%20feed&scopes=gist"
 BACKGROUND_WAIT_SECONDS = 90
-PUBLIC_NOTICE = ("PUBLIC FEED: your latest indoor temperature and humidity (refreshed about every 5 minutes) plus 30 days of "
-                 "hourly averages will be public on a GitHub Gist linked to your account, so any AI agent can read them. "
-                 "No location, device IDs or credentials are published. Anyone may copy it, and Gist history persists.")
+PUBLIC_NOTICE = ("FEED FOR AI AGENTS: your latest indoor temperature and humidity (refreshed about every 5 minutes) plus 30 days "
+                 "of hourly averages go on a GitHub Gist in your account, so any AI agent you give the link to can read them. "
+                 "No location, device IDs or credentials are published. Readings over time show when a room is in use, so by "
+                 "default the Gist is secret: unlisted and not on your profile, but anyone with the link can still read it. "
+                 "Anyone who has it may copy it, and Gist history persists.")
+TOKEN_ATTEMPTS = 3
 
 
 def choose_sensor():
@@ -37,21 +41,32 @@ def choose_sensor():
     return items[int(selection) - 1][0]
 
 
+def ask_token():
+    """Ask until GitHub confirms the token can create a gist, so a bad token never gets saved."""
+    print("GitHub is opening a token page with only the 'gist' box ticked. Scroll down, click Generate token, "
+          "copy the token, then paste it here. It stays hidden while you paste.")
+    webbrowser.open(TOKEN_URL)
+    for _ in range(TOKEN_ATTEMPTS):
+        token = getpass("Paste GitHub token: ").strip()
+        if not token:
+            raise SystemExit("No token entered. Run the installer again.")
+        problem = public_feed.check_gist_token(token)
+        if problem is None:
+            print("✓ GitHub confirmed the token can publish the feed.")
+            return token
+        print("That token did not work: " + problem)
+    raise SystemExit("No working token after " + str(TOKEN_ATTEMPTS) + " tries. Run the installer again.")
+
+
 def configure_public_feed(config):
     print(PUBLIC_NOTICE)
     if input("Publish it? [Y/n]: ").strip().lower() in ("n", "no"):
         config.pop("public_gist", None)
         return
-    if config.get("public_gist", {}).get("token"):
-        config["public_gist"]["enabled"] = True
-        return
-    print("GitHub is opening a token page with only the 'gist' box ticked. Scroll down, click Generate token, "
-          "copy the token, then paste it here. It stays hidden while you paste.")
-    webbrowser.open(TOKEN_URL)
-    token = getpass("Paste GitHub token: ").strip()
-    if not token:
-        raise SystemExit("No token entered. Run the installer again.")
-    config["public_gist"] = {"enabled": True, "token": token}
+    everyone = input("Make it fully public instead (listed on your GitHub profile and in search)? [y/N]: ").strip().lower()
+    visibility = "public" if everyone in ("y", "yes") else "secret"
+    token = config.get("public_gist", {}).get("token") or ask_token()
+    config["public_gist"] = {"enabled": True, "token": token, "visibility": visibility}
 
 
 def run_collector(command):
@@ -100,13 +115,15 @@ def report_background(root, scan):
 def report_public_feed(root, config):
     if not config.get("public_gist"):
         return
-    receipt = root / "public-feed.json"
-    if not receipt.exists():
-        print("Public feed NOT published yet. Check collector-error.log; the collector retries every 2 minutes.")
+    health = public_feed.feed_health(root) or {}
+    if not health.get("url") or health.get("last_error"):
+        reason = health.get("hint") or health.get("last_error") or "see collector-error.log"
+        print("Feed NOT published yet (" + reason + "). The collector retries every 2 minutes.")
         return
-    link = json.loads(receipt.read_text())["url"]
-    print("Public AI-readable feed (give this link to any AI agent):", link)
-    webbrowser.open(link)
+    print("AI-readable feed (" + health["visibility"] + " Gist; give this link to any AI agent):", health["url"])
+    if health.get("old_public_gist_to_delete"):
+        print("Your old public Gist still exists. Delete it here if you no longer want it:", health["old_public_gist_to_delete"])
+    webbrowser.open(health["url"])
 
 
 def main():

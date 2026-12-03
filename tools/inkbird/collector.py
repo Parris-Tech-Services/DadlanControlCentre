@@ -25,7 +25,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from extensions import export_csv, publish_ha, snapshot
-from public_feed import publish as publish_public_feed
+from public_feed import publish as publish_public_feed, feed_health, failure_hint
 
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
 ZONE = ZoneInfo("Australia/Sydney")
@@ -570,9 +570,10 @@ def collector_status(connection, root, now_epoch):
     return {
         "data_directory": str(root),
         "latest_reading": latest,
-        "last_24h_coverage_percent": coverage["coverage_percent"],
-        "last_24h_time_coverage_10m_percent": coverage["time_coverage_10m_percent"],
-        "coverage_assumption": coverage["coverage_assumption"],
+        # Share of 10-minute windows with a reading; unlike a sample count it is right across interval changes.
+        "last_24h_coverage_percent": coverage["time_coverage_10m_percent"],
+        "last_24h_samples": coverage["samples"],
+        "public_feed": feed_health(root),
         "alerts": alerts,
         "last_scan": _get_state(connection, "last_scan"),
         "recent_reports": [row[0] for row in connection.execute("SELECT period FROM sent ORDER BY rowid DESC LIMIT 4")],
@@ -657,7 +658,8 @@ def _publish_public_feed(connection, root, config, now):
     try:
         publish_public_feed(connection, root, config, now, ZONE)
     except Exception as exc:  # must not stop the reports that follow
-        print(f"Public feed failed ({_describe(exc)})", file=sys.stderr)
+        hint = failure_hint(exc)
+        print(f"Public feed failed ({_describe(exc)}){' — ' + hint if hint else ''}", file=sys.stderr)
 
 
 def command_run(args):

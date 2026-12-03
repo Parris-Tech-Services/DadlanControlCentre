@@ -61,6 +61,97 @@ def _is_due(prev, data, now):
     return now.timestamp() - prev.get("published", 0) >= PUBLISH_EVERY_SECONDS
 
 
+class FeedError(ValueError):
+    """Raised with a fixed, secret-free message that is safe to print and store."""
+
+
+# Plain-English causes for GitHub API status codes, shown in logs, `status` and setup.
+GITHUB_HINTS = {
+    401: "GitHub rejected the token: it is wrong, expired or revoked. Create a new classic token with only the 'gist' scope.",
+    403: "The token cannot create or edit gists. Use a classic token with the 'gist' scope (fine-grained tokens need Gists: write).",
+    404: "The token cannot see this gist. Use a classic token with the 'gist' scope from the account that owns the feed.",
+}
+
+
+def describe_error(exc):
+    """Short, secret-free description: our own FeedError messages, else the exception type and any HTTP status code."""
+    if isinstance(exc, FeedError):
+        return str(exc)
+    code = getattr(exc, "code", None)
+    return f"{type(exc).__name__} {code}" if isinstance(code, int) else type(exc).__name__
+
+
+def failure_hint(exc_or_code):
+    code = exc_or_code if isinstance(exc_or_code, int) else getattr(exc_or_code, "code", None)
+    return GITHUB_HINTS.get(code, "")
+
+
+def github_request(token, path, body=None, method="GET"):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request("https://api.github.com" + path, data=data, method=method,
+                                 headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                          "Content-Type": "application/json", "User-Agent": "DadLAN-Inkbird",
+                                          "X-GitHub-Api-Version": "2022-11-28"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.load(response) if response.status != 204 else None
+
+
+def check_gist_token(token):
+    """Prove the token can create and delete a gist. Returns None when it can, else a plain-English problem."""
+    try:
+        probe = github_request(token, "/gists", {"description": "DadLAN Inkbird token check (deleted automatically)",
+                                                 "public": False, "files": {"check.txt": {"content": "ok"}}}, "POST")
+        github_request(token, "/gists/" + probe["id"], method="DELETE")
+    except Exception as exc:  # report every failure the same safe way
+        return failure_hint(exc) or f"Could not reach GitHub to check the token ({describe_error(exc)})."
+    return None
+
+
+def _visibility(cfg):
+    # Existing installs without the setting keep the public gist they already have.
+    return "secret" if cfg.get("visibility") == "secret" else "public"
+
+
+def _previous_receipt(receipt, visibility):
+    prev = json.loads(receipt.read_text()) if receipt.exists() else {}
+    if prev.get("id") and prev.get("visibility", "public") != visibility:
+        # GitHub cannot change a gist's visibility, so start a new gist and remember the old one for deletion.
+        return {"replaced_page": prev.get("page")}
+    return prev
+
+
+def _record_failure(receipt, prev, now, exc):
+    atomic_json(receipt, {**prev, "last_error": describe_error(exc), "last_error_code": getattr(exc, "code", None),
+                          "last_error_at": now.timestamp()})
+
+
+def _gist_body(data, gist, visibility):
+    body = {"description": "Inkbird indoor temperature and humidity (latest + hourly), readable by AI agents",
+            "files": {"inkbird.json": {"content": json.dumps(data, separators=(",", ":"))}}}
+    if not gist:
+        body["public"] = visibility == "public"
+    return body
+
+
+def _send_gist(cfg, gist, data, visibility):
+    if gist and (not isinstance(gist, str) or not gist.isalnum()):
+        raise FeedError("Invalid gist identifier in public-feed.json")
+    result = github_request(cfg["token"], "/gists" + ("/" + gist if gist else ""),
+                            _gist_body(data, gist, visibility), "PATCH" if gist else "POST")
+    if not result.get("id") or (not gist and result.get("public") is not (visibility == "public")):
+        raise FeedError("GitHub did not confirm the gist and its visibility")
+    return result
+
+
+def _receipt_entry(result, data, visibility, prev, now):
+    url = "https://gist.githubusercontent.com/" + result["owner"]["login"] + "/" + result["id"] + "/raw/inkbird.json"
+    entry = {"id": result["id"], "url": url, "page": result["html_url"], "visibility": visibility,
+             "hour": data["updated_hour_utc"], "latest_at": data["latest"]["observed_at_utc"], "published": now.timestamp()}
+    if prev.get("replaced_page"):
+        entry["replaced_page"] = prev["replaced_page"]
+    return entry
+
+
 def _publish_gist(c, root, config, now, zone):
     cfg = config.get("public_gist", {})
     if cfg.get("enabled") is not True:
@@ -68,31 +159,35 @@ def _publish_gist(c, root, config, now, zone):
     data = payload(c, now, zone)
     if not data["latest"]:
         return None
+    visibility = _visibility(cfg)
     receipt = root / "public-feed.json"
-    prev = json.loads(receipt.read_text()) if receipt.exists() else {}
+    prev = _previous_receipt(receipt, visibility)
     if not _is_due(prev, data, now):
         return prev.get("url")
-    token = cfg["token"]
-    gist = prev.get("id")
-    if gist and (not isinstance(gist, str) or not gist.isalnum()):
-        raise ValueError("Invalid gist identifier")
-    body = {"description": "Inkbird indoor temperature and humidity (latest + hourly), readable by AI agents",
-            "files": {"inkbird.json": {"content": json.dumps(data, separators=(",", ":"))}}}
-    if not gist:
-        body["public"] = True
-    req = urllib.request.Request("https://api.github.com/gists" + ("/" + gist if gist else ""), data=json.dumps(body).encode(), method="PATCH" if gist else "POST",
-                                 headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "Content-Type": "application/json",
-                                          "User-Agent": "DadLAN-Inkbird", "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(req, timeout=20) as response:
-        result = json.load(response)
-    if not result.get("public") or not result.get("id"):
-        raise ValueError("Public gist not confirmed")
-    result_id = result["id"]
-    owner = result["owner"]["login"]
-    url = "https://gist.githubusercontent.com/" + owner + "/" + result_id + "/raw/inkbird.json"
-    atomic_json(receipt, {"id": result_id, "url": url, "page": result["html_url"], "hour": data["updated_hour_utc"],
-                          "latest_at": data["latest"]["observed_at_utc"], "published": now.timestamp()})
-    return url
+    try:
+        result = _send_gist(cfg, prev.get("id"), data, visibility)
+    except Exception as exc:
+        _record_failure(receipt, prev, now, exc)
+        raise
+    entry = _receipt_entry(result, data, visibility, prev, now)
+    atomic_json(receipt, entry)
+    return entry["url"]
+
+
+def feed_health(root):
+    """What `status` shows about the Gist feed: link, last success and any current failure with its likely cause."""
+    receipt = root / "public-feed.json"
+    if not receipt.exists():
+        return None
+    prev = json.loads(receipt.read_text())
+    health = {"url": prev.get("url"), "visibility": prev.get("visibility", "public"),
+              "last_published_utc": _utc(int(prev["published"])) if prev.get("published") else None}
+    if prev.get("last_error_at", 0) > prev.get("published", 0):
+        health.update(failing_since_utc=_utc(int(prev["last_error_at"])), last_error=prev.get("last_error"),
+                      hint=failure_hint(prev.get("last_error_code")))
+    if prev.get("replaced_page"):
+        health["old_public_gist_to_delete"] = prev["replaced_page"]
+    return health
 
 
 # Additional public networks; each explicitly enabled and isolated from Gist/reports.
@@ -106,14 +201,14 @@ NETWORKS = ("opensensemap", "thingspeak", "sensor_community")
 def _required(cfg, key):
     value = cfg.get(key)
     if not isinstance(value, str) or not value.strip():
-        raise ValueError("Missing required network configuration")
+        raise FeedError("Missing required network configuration")
     return value.strip()
 
 
 def _object_id(cfg, key):
     value = _required(cfg, key)
     if not re.fullmatch(r"[0-9a-fA-F]{24}", value):
-        raise ValueError("Invalid openSenseMap identifier")
+        raise FeedError("Invalid openSenseMap identifier")
     return value
 
 
@@ -124,7 +219,7 @@ def _network_post(url, body, headers=None):
                                  method="POST")
     with urllib.request.urlopen(req, timeout=12) as response:
         if not 200 <= response.status < 300:
-            raise ValueError("Upload not accepted")
+            raise FeedError("Upload not accepted")
         return response.read(65536)
 
 
@@ -133,7 +228,7 @@ def _send_osem(cfg, ts, temp, hum):
     temp_id = _object_id(cfg, "temperature_id")
     hum_id = _object_id(cfg, "humidity_id")
     if temp_id == hum_id:
-        raise ValueError("Sensor IDs must differ")
+        raise FeedError("Sensor IDs must differ")
     token = _required(cfg, "token")
     _network_post("https://api.opensensemap.org/boxes/" + box + "/data",
                   [{"sensor": temp_id, "value": str(temp)}, {"sensor": hum_id, "value": str(hum)}],
@@ -146,21 +241,21 @@ def _send_thingspeak(cfg, ts, temp, hum):
                          "created_at": _utc(ts)})
     result = json.loads(raw)
     if not isinstance(result, dict) or not isinstance(result.get("entry_id"), int) or result["entry_id"] <= 0:
-        raise ValueError("ThingSpeak did not confirm an entry")
+        raise FeedError("ThingSpeak did not confirm an entry")
 
 
 def _send_community(cfg, ts, temp, hum):
     # Never invent a chip ID or register an Inkbird as a different physical model.
     if cfg.get("mapping_approved") is not True:
-        raise ValueError("Sensor.Community registration and mapping not confirmed")
+        raise FeedError("Sensor.Community registration and mapping not confirmed")
     chip = _required(cfg, "registered_chip_id")
     pin = _required(cfg, "pin")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", chip) or not pin.isdecimal():
-        raise ValueError("Invalid registered sensor mapping")
+        raise FeedError("Invalid registered sensor mapping")
     t_type = _required(cfg, "temperature_value_type")
     h_type = _required(cfg, "humidity_value_type")
     if t_type == h_type:
-        raise ValueError("Value types must differ")
+        raise FeedError("Value types must differ")
     _network_post("https://api.sensor.community/v1/push-sensor-data/",
                   {"software_version": "DadLAN-Inkbird-1",
                    "sensordatavalues": [{"value_type": t_type, "value": str(temp)},
@@ -195,10 +290,10 @@ def _network_attempt(name, cfg, sample, root, now):
     try:
         _SENDERS[name](cfg, *sample)
     except Exception as exc:
-        # Never persist credentials, URLs, server response bodies or exception text.
-        state.update(status="failed", error=type(exc).__name__)
+        # Never persist credentials, URLs, server response bodies or third-party exception text.
+        state.update(status="failed", error=describe_error(exc))
         atomic_json(receipt, state)
-        print("Public IoT " + name + " failed (" + type(exc).__name__ + ")", file=sys.stderr)
+        print("Public IoT " + name + " failed (" + describe_error(exc) + ")", file=sys.stderr)
         return
     state.pop("error", None)
     state.update(status="accepted", accepted_sample=ts, accepted_at=now.timestamp())
@@ -219,12 +314,12 @@ def publish_networks(c, root, config, now):
         try:
             _network_attempt(name, cfg, sample, root, now)
         except Exception as exc:
-            print("Public IoT " + name + " failed (" + type(exc).__name__ + ")", file=sys.stderr)
+            print("Public IoT " + name + " failed (" + describe_error(exc) + ")", file=sys.stderr)
 
 
 def publish(c, root, config, now, zone):
     try:
         publish_networks(c, root, config, now)
     except Exception as exc:
-        print("Public IoT failed (" + type(exc).__name__ + ")", file=sys.stderr)
+        print("Public IoT failed (" + describe_error(exc) + ")", file=sys.stderr)
     return _publish_gist(c, root, config, now, zone)
