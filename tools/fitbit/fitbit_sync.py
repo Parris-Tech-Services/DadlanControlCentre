@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Fitbit daily summaries from the Google Health API, synced by a Mac and published as public JSON.
+"""Fitbit daily summaries from the Google Health API, synced by a Mac and, only if the owner opts in, published as JSON.
 
 The Fitbit Web API was switched off on 2 November 2026, so this reads the same data from Google's
 replacement, the Google Health API, with a Desktop OAuth client from the owner's own Google Cloud project.
 
 Commands:
-  setup                 first-time setup: find the client file, sign in, publish, install the hourly job
+  setup                 first-time setup: find the client file, choose publishing, sign in, install the job
   connect [client.json] sign in with Google again (opens the browser), then sync once
-  sync                  fetch the last 30 days and publish (the hourly LaunchAgent runs this)
-  status                show the last sync and the public addresses
+  sync                  fetch the last 30 days and publish if opted in (the LaunchAgent runs this)
+  publishing            choose again: off (default), secret gist, or public gist plus public repo copy
+  status                show the last sync, publishing health and any old gists to delete
   install / uninstall   add or remove the hourly LaunchAgent
   self-test             run the bundled tests
 """
@@ -47,9 +48,33 @@ SYNC_SECONDS = 1200
 RECONNECT_GAP_SECONDS = 12 * 3600
 CONSENT_TIMEOUT_SECONDS = 600
 ENABLE_API_URL = "https://console.cloud.google.com/apis/library/health.googleapis.com"
-TOKEN_URL = "https://github.com/settings/tokens/new?description=Fitbit%20public%20feed&scopes=gist"
+TOKEN_URL = "https://github.com/settings/tokens/new?description=Fitbit%20feed&scopes=gist"
+GISTS_URL = "https://api.github.com/gists"
+TOKEN_ATTEMPTS = 3
 REPO_URL = "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json"
 SHORT_URL = "https://claude-inkbird.vercel.app/fitbit.json"
+# off: nothing leaves the Mac. secret: an unlisted gist, readable by anyone with its link. public: a listed gist,
+# which tools/public-data/mirror.py also copies into this public repo's data branch, keeping every past day.
+VISIBILITIES = ("off", "secret", "public")
+VISIBILITY_TEXT = {
+    "off": "off (your summaries stay on this Mac)",
+    "secret": "secret gist (unlisted and not on your profile, but anyone with the link can read it)",
+    "public": "public gist, plus a public repo copy that keeps every past day and a short link",
+}
+PUBLIC_LINKS = {"public": [f"Public repo copy (updated about every 10 minutes): {REPO_URL}", f"Short link: {SHORT_URL}"]}
+GITHUB_HINTS = {
+    401: "GitHub rejected the token: it is wrong, expired or revoked. Make a new classic token with only the "
+         "'gist' box ticked.",
+    403: "The token isn't allowed to create or edit gists. Use a classic token with the 'gist' box ticked "
+         "(a fine-grained token needs Gists: Read and write).",
+    404: "GitHub can't find that gist for this token: it was deleted, or the token is for a different GitHub account.",
+}
+PUBLISH_NOTICE = ("Your Fitbit summaries include sleep, activity and heart data. By default they stay on this Mac. "
+                  "If you want dashboards or AI agents to read them, they can go to a GitHub Gist in your account.")
+PUBLISH_QUESTION = "Publish your daily Fitbit summaries to a GitHub Gist?"
+PUBLIC_QUESTION = ("The gist will be secret: unlisted, but anyone you give the link to (or who finds it) can read it. "
+                   "Make it PUBLIC instead, listed on your GitHub profile and copied into the public "
+                   "DadlanControlCentre repo, which keeps every past day permanently?")
 
 # (data type, JSON field, {rolled-up value: (output key, scale)}, days per request)
 ROLLUPS = (
@@ -492,47 +517,149 @@ def github_token(settings: dict):
     return settings.get("github_token") or inkbird.get("token")
 
 
-def gist_request(token: str, url: str, method: str, body: dict) -> dict:
-    request = urllib.request.Request(url, data=json.dumps(body).encode(), method=method, headers={
+def visibility(settings: dict) -> str:
+    """off, secret or public. Configs from before this setting keep what they did: public if they opted in, else off."""
+    chosen = settings.get("visibility")
+    if chosen in VISIBILITIES:
+        return chosen
+    return "public" if settings.get("public") else "off"
+
+
+def gist_request(token: str, url: str, method: str, body=None) -> dict:
+    data = json.dumps(body).encode() if body is not None else None
+    request = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
         "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "dadlan-fitbit"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            return json.load(response)
+            raw = response.read()
     except urllib.error.HTTPError as exc:
         raise gist_error(exc.code) from None
+    return json.loads(raw) if raw else {}  # DELETE answers 204 with no body
 
 
 def gist_error(code: int) -> SyncError:
-    messages = {401: "GitHub rejected the token. Run the installer again and paste a new token.",
-                403: "The GitHub token can't write gists. Make a token with the 'gist' box ticked.",
-                404: "The public gist is gone; a new one will be made."}
     error = GistMissing if code == 404 else SyncError
-    return error(messages.get(code, f"GitHub returned HTTP {code} while publishing."))
+    return error(GITHUB_HINTS.get(code, f"GitHub returned HTTP {code}."))
 
 
-def gist_save(token: str, gist_id, feed: dict) -> dict:
+def describe_error(exc: Exception) -> str:
+    """Our own plain-English messages, else just the exception type: never a URL, token or server response."""
+    return str(exc) if isinstance(exc, SyncError) else f"couldn't reach GitHub ({type(exc).__name__})"
+
+
+def check_gist_token(token: str):
+    """Prove the token can create and delete a secret gist. Returns None when it can, else the problem in plain English."""
+    probe = {"description": "DadLAN Fitbit token check (deleted automatically)", "public": False,
+             "files": {"check.txt": {"content": "ok"}}}
+    try:
+        made = gist_request(token, GISTS_URL, "POST", probe)
+        gist_request(token, f"{GISTS_URL}/{made['id']}", "DELETE")
+    except (SyncError, OSError, KeyError, ValueError) as exc:
+        return describe_error(exc)
+    return None
+
+
+def gist_body(feed: dict, gist_id, chosen: str) -> dict:
     body = {"description": "Fitbit daily summaries (Google Health API), updated every 20 minutes",
             "files": {GIST_FILE: {"content": json.dumps(feed, indent=1)}}}
-    url, method = (f"https://api.github.com/gists/{gist_id}", "PATCH") if gist_id else ("https://api.github.com/gists", "POST")
     if not gist_id:
-        body["public"] = True
-    return gist_request(token, url, method, body)
+        body["public"] = chosen == "public"
+    return body
+
+
+def gist_save(token: str, gist_id, feed: dict, chosen: str) -> dict:
+    url, method = (f"{GISTS_URL}/{gist_id}", "PATCH") if gist_id else (GISTS_URL, "POST")
+    return gist_request(token, url, method, gist_body(feed, gist_id, chosen))
+
+
+def save_or_recreate(token: str, gist_id, feed: dict, chosen: str) -> dict:
+    try:
+        return gist_save(token, gist_id, feed, chosen)
+    except GistMissing:
+        return gist_save(token, None, feed, chosen)
+
+
+def receipt_path() -> Path:
+    return ROOT / "public-feed.json"
+
+
+def retired(receipt: dict) -> dict:
+    """An earlier gist that is still online. Receipts from before visibility was recorded were always public."""
+    return {"page": receipt.get("page") or f"https://gist.github.com/{receipt['id']}",
+            "visibility": receipt.get("visibility", "public")}
+
+
+def current_receipt(chosen: str) -> dict:
+    """The saved receipt, or a fresh one when the visibility changed. GitHub can't change a gist's visibility, so a
+    new gist is made and the old one is remembered (never deleted) so status can tell the owner to delete it."""
+    receipt = as_dict(read_json(receipt_path(), {}))
+    if not receipt.get("id") or receipt.get("visibility", "public") == chosen:
+        return receipt
+    return {"replaced": receipt.get("replaced", []) + [retired(receipt)]}
+
+
+def published(receipt: dict, result: dict, chosen: str, feed: dict) -> dict:
+    raw = f"https://gist.githubusercontent.com/{result['owner']['login']}/{result['id']}/raw/{GIST_FILE}"
+    kept = {k: v for k, v in receipt.items() if k not in ("last_error", "last_error_at")}
+    return {**kept, "id": result["id"], "raw": raw, "page": result.get("html_url"), "visibility": chosen,
+            "published_at_utc": feed["published_at_utc"]}
 
 
 def publish(feed: dict) -> None:
     settings = config()
-    token = github_token(settings)
-    if not settings.get("public") or not token:
+    chosen, token = visibility(settings), github_token(settings)
+    if chosen == "off" or not token:
         return
-    receipt_path = ROOT / "public-feed.json"
+    receipt = current_receipt(chosen)
     try:
-        result = gist_save(token, as_dict(read_json(receipt_path, {})).get("id"), feed)
-    except GistMissing:
-        result = gist_save(token, None, feed)
-    raw = f"https://gist.githubusercontent.com/{result['owner']['login']}/{result['id']}/raw/{GIST_FILE}"
-    atomic_json(receipt_path, {"id": result["id"], "raw": raw, "page": result.get("html_url"),
-                               "published_at_utc": feed["published_at_utc"]})
+        result = save_or_recreate(token, receipt.get("id"), feed, chosen)
+    except (SyncError, OSError) as exc:
+        atomic_json(receipt_path(), {**receipt, "last_error": describe_error(exc),
+                                     "last_error_at": feed["published_at_utc"]})
+        raise
+    atomic_json(receipt_path(), published(receipt, result, chosen, feed))
+
+
+# ---------- publishing health (for status) ----------
+
+def gist_lines(chosen: str, receipt: dict) -> list:
+    if chosen == "off":
+        return []
+    raw = receipt.get("raw") if receipt.get("visibility", "public") == chosen else None
+    return [f"Gist: {raw or 'not published yet (the next sync makes it)'}"]
+
+
+def error_lines(receipt: dict) -> list:
+    if receipt.get("last_error_at", "") <= receipt.get("published_at_utc", ""):
+        return []
+    return [f"Publishing has failed since {receipt['last_error_at']}: {receipt.get('last_error')}"]
+
+
+def old_gists(chosen: str, receipt: dict) -> list:
+    old = list(receipt.get("replaced", []))
+    if chosen == "off" and receipt.get("id"):
+        old.append(retired(receipt))
+    return old
+
+
+def repo_note(chosen: str, old: list) -> list:
+    if chosen == "public" or not any(gist.get("visibility") == "public" for gist in old):
+        return []
+    return [f"Days already copied to the public repo stay in its history ({REPO_URL}); this app doesn't remove them."]
+
+
+def cleanup_lines(chosen: str, receipt: dict) -> list:
+    old = old_gists(chosen, receipt)
+    lines = [f"Earlier {gist.get('visibility')} gist is still online. Delete it there if you no longer want it: "
+             f"{gist.get('page')}" for gist in old]
+    return lines + repo_note(chosen, old)
+
+
+def publishing_lines(settings: dict) -> list:
+    chosen, receipt = visibility(settings), as_dict(read_json(receipt_path(), {}))
+    return ([f"Publishing: {VISIBILITY_TEXT[chosen]}"] + gist_lines(chosen, receipt) + PUBLIC_LINKS.get(chosen, [])
+            + error_lines(receipt) + cleanup_lines(chosen, receipt))
 
 
 # ---------- commands ----------
@@ -562,11 +689,9 @@ def record(ok: bool, message: str) -> None:
 
 def cmd_status(args=None) -> int:
     last = as_dict(read_json(ROOT / "last-sync.json", {}))
-    receipt = as_dict(read_json(ROOT / "public-feed.json", {}))
     log(f"Last sync: {last.get('at', 'never')} · {last.get('message', '')}")
-    log(f"Public gist: {receipt.get('raw', 'not published yet')}")
-    log(f"Public repo copy (updated hourly): {REPO_URL}")
-    log(f"Short link: {SHORT_URL}")
+    for line in publishing_lines(config()):
+        log(line)
     return 0 if last.get("ok") else 1
 
 
@@ -592,12 +717,13 @@ def cmd_uninstall(args=None, quiet: bool = False) -> int:
     subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{LABEL}"], check=False, capture_output=True)
     if not quiet:
         plist_path().unlink(missing_ok=True)
-        log("Hourly Fitbit sync removed. Your data and public copies are unchanged.")
+        log("Fitbit sync job removed. Your data and any published copies are unchanged.")
     return 0
 
 
-def ask_yes(question: str) -> bool:
-    return input(question + " [Y/n] ").strip().lower() not in ("n", "no")
+def ask_yes(question: str, default: bool = False) -> bool:
+    answer = input(f"{question} {'[Y/n]' if default else '[y/N]'} ").strip().lower()
+    return answer in ("y", "yes") if answer else default
 
 
 def ask_client() -> Path:
@@ -609,19 +735,42 @@ def ask_client() -> Path:
     return find_client(dropped.strip().strip("'\"").replace("\\ ", " "))
 
 
-def ask_publishing(settings: dict) -> dict:
-    if not ask_yes("Publish your daily Fitbit summaries publicly so dashboards and AI agents can read them? "
-                   "Anyone can see them, and the public repo keeps every past day."):
-        return {**settings, "public": False}
-    if github_token(settings):
-        log("Using the GitHub token you already gave the Inkbird installer.")
-        return {**settings, "public": True}
+def token_ok(token: str) -> bool:
+    log("Checking the token with GitHub (makes and deletes a small secret gist)…")
+    problem = check_gist_token(token)
+    if problem:
+        log("  " + problem)
+    return problem is None
+
+
+def paste_token() -> dict:
+    """Ask until GitHub confirms the token can make a gist, so a bad token is never saved."""
     log("GitHub is opening a token page with only 'gist' ticked. Click Generate token, copy it, paste it here.")
     subprocess.run(["open", TOKEN_URL], check=False)
-    token = getpass("Paste GitHub token (hidden): ").strip()
-    if not token:
-        raise SyncError("No token entered. Run the installer again.")
-    return {**settings, "public": True, "github_token": token}
+    for _ in range(TOKEN_ATTEMPTS):
+        token = getpass("Paste GitHub token (hidden): ").strip()
+        if token and token_ok(token):
+            return {"github_token": token}
+    raise SyncError(f"GitHub didn't accept a token after {TOKEN_ATTEMPTS} tries, so nothing was saved. "
+                    "Run this again with a new token.")
+
+
+def ask_token(settings: dict) -> dict:
+    existing = github_token(settings)
+    if existing:
+        log("Found a GitHub token on this Mac (from an earlier setup or the Inkbird installer).")
+    if existing and token_ok(existing):
+        return {}
+    return paste_token()
+
+
+def ask_publishing(settings: dict) -> dict:
+    """Off unless the owner says yes; then a secret gist unless they also say yes to public."""
+    log(PUBLISH_NOTICE)
+    if not ask_yes(PUBLISH_QUESTION):
+        return {**settings, "visibility": "off", "public": False}
+    chosen = "public" if ask_yes(PUBLIC_QUESTION) else "secret"
+    return {**settings, **ask_token(settings), "visibility": chosen, "public": chosen == "public"}
 
 
 def already_set_up() -> bool:
@@ -630,6 +779,8 @@ def already_set_up() -> bool:
 
 def cmd_update() -> int:
     log("Already set up: updating the app and keeping your sign-in and publishing choices.")
+    log(f"Publishing is {VISIBILITY_TEXT[visibility(config())]}. To change it, open 'Fitbit Publishing' "
+        "(Spotlight finds it).")
     cmd_sync()
     cmd_install()
     return cmd_status()
@@ -648,6 +799,13 @@ def cmd_setup(args=None) -> int:
     return cmd_status()
 
 
+def cmd_publishing(args=None) -> int:
+    atomic_json(ROOT / "config.json", ask_publishing(config()))
+    log("Saved. Syncing now so the change takes effect…")
+    cmd_sync()
+    return cmd_status()
+
+
 def cmd_self_test(args=None) -> int:
     suite = unittest.defaultTestLoader.discover(str(Path(__file__).resolve().parent), pattern="test_fitbit*.py")
     if suite.countTestCases() == 0:
@@ -656,7 +814,8 @@ def cmd_self_test(args=None) -> int:
     return 0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1
 
 
-COMMANDS = {"setup": cmd_setup, "connect": cmd_connect, "sync": cmd_sync, "status": cmd_status,
+COMMANDS = {"setup": cmd_setup, "connect": cmd_connect, "sync": cmd_sync, "publishing": cmd_publishing,
+            "status": cmd_status,
             "install": cmd_install, "uninstall": cmd_uninstall, "self-test": cmd_self_test}
 
 

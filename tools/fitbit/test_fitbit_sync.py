@@ -263,6 +263,179 @@ class PublishTests(TempHome):
         self.assertIsInstance(fs.gist_error(404), fs.GistMissing)
 
 
+class FakeHttp:
+    """Stands in for urllib.request.urlopen: records each request and answers with a body or an HTTP error code."""
+
+    def __init__(self, *answers):
+        self.answers, self.requests = list(answers), []
+
+    def __call__(self, request, timeout=None):
+        self.requests.append(request)
+        answer = self.answers.pop(0)
+        if isinstance(answer, int):
+            raise fs.urllib.error.HTTPError(request.full_url, answer, "error", {}, None)
+        return mock.mock_open(read_data=json.dumps(answer).encode() if answer is not None else b"")()
+
+
+class VisibilityTests(unittest.TestCase):
+    def test_new_setting_wins(self):
+        self.assertEqual(fs.visibility({"visibility": "secret", "public": True}), "secret")
+
+    def test_configs_without_the_setting_keep_their_old_behaviour(self):
+        self.assertEqual(fs.visibility({"public": True}), "public")
+        self.assertEqual(fs.visibility({"public": False}), "off")
+        self.assertEqual(fs.visibility({}), "off")
+        self.assertEqual(fs.visibility({"visibility": "bogus"}), "off")
+
+
+class TokenCheckTests(unittest.TestCase):
+    def test_good_token_creates_and_deletes_a_secret_probe(self):
+        http = FakeHttp({"id": "probe1"}, None)
+        with mock.patch.object(fs.urllib.request, "urlopen", http):
+            self.assertIsNone(fs.check_gist_token("t"))
+        create, delete = http.requests
+        self.assertEqual((create.get_method(), create.full_url), ("POST", fs.GISTS_URL))
+        self.assertFalse(json.loads(create.data)["public"])
+        self.assertEqual((delete.get_method(), delete.full_url), ("DELETE", fs.GISTS_URL + "/probe1"))
+
+    def test_github_refusals_are_explained_in_plain_english(self):
+        expected = {401: "expired or revoked", 403: "isn't allowed to create or edit gists", 404: "different GitHub account"}
+        for code, text in expected.items():
+            with self.subTest(code=code), mock.patch.object(fs.urllib.request, "urlopen", FakeHttp(code)):
+                self.assertIn(text, fs.check_gist_token("t"))
+
+    def test_network_failure_is_reported_without_details(self):
+        with mock.patch.object(fs.urllib.request, "urlopen", side_effect=fs.urllib.error.URLError("secret host")):
+            problem = fs.check_gist_token("t")
+        self.assertEqual(problem, "couldn't reach GitHub (URLError)")
+
+
+class SetupQuestionTests(TempHome):
+    def ask(self, answers, settings=None, check=None):
+        with mock.patch("builtins.input", side_effect=answers), mock.patch("builtins.print"), \
+                mock.patch.object(fs, "check_gist_token", side_effect=check or (lambda token: None)) as checker, \
+                mock.patch.object(fs, "getpass", return_value="pasted"), mock.patch.object(fs.subprocess, "run"):
+            return fs.ask_publishing(settings or {}), checker
+
+    def test_pressing_return_publishes_nothing_and_asks_for_no_token(self):
+        settings, checker = self.ask([""])
+        self.assertEqual((settings["visibility"], settings["public"]), ("off", False))
+        self.assertNotIn("github_token", settings)
+        checker.assert_not_called()
+
+    def test_opting_in_defaults_to_a_secret_gist(self):
+        settings, checker = self.ask(["y", ""])
+        self.assertEqual((settings["visibility"], settings["public"], settings["github_token"]), ("secret", False, "pasted"))
+        checker.assert_called_once_with("pasted")
+
+    def test_public_needs_a_second_yes(self):
+        settings, _ = self.ask(["yes", "y"])
+        self.assertEqual((settings["visibility"], settings["public"]), ("public", True))
+
+    def test_an_existing_inkbird_token_is_checked_before_reuse(self):
+        fs.atomic_json(fs.INKBIRD_CONFIG, {"public_gist": {"token": "ink"}})
+        settings, checker = self.ask(["y", "n"])
+        checker.assert_called_once_with("ink")
+        self.assertNotIn("github_token", settings)
+
+    def test_a_failing_token_is_never_saved(self):
+        with self.assertRaisesRegex(fs.SyncError, "nothing was saved"):
+            self.ask(["y", ""], check=lambda token: "GitHub rejected the token")
+        self.assertFalse((fs.ROOT / "config.json").exists())
+
+    def test_publishing_command_saves_the_new_choice(self):
+        fs.atomic_json(fs.ROOT / "config.json", {"public": True, "github_token": "t"})
+        with mock.patch("builtins.input", return_value=""), mock.patch("builtins.print"), \
+                mock.patch.object(fs, "cmd_sync") as sync:
+            fs.cmd_publishing()
+        self.assertEqual(fs.config()["visibility"], "off")
+        sync.assert_called_once()
+
+
+class PrivatePublishTests(TempHome):
+    FEED = {"published_at_utc": "2026-12-02T10:00:00+00:00", "days": []}
+
+    def result(self, gid):
+        return {"id": gid, "owner": {"login": "josh"}, "html_url": "https://gist.github.com/" + gid}
+
+    def configure(self, **settings):
+        fs.atomic_json(fs.ROOT / "config.json", {"github_token": "t", **settings})
+
+    def receipt(self):
+        return json.loads((fs.ROOT / "public-feed.json").read_text())
+
+    def status(self):
+        with mock.patch.object(fs, "log") as log:
+            fs.cmd_status()
+        return "\n".join(call.args[0] for call in log.call_args_list)
+
+    def test_off_publishes_nothing_even_with_a_token(self):
+        self.configure(visibility="off")
+        with mock.patch.object(fs, "gist_request") as request:
+            fs.publish(self.FEED)
+        request.assert_not_called()
+
+    def test_secret_creates_an_unlisted_gist_and_status_hides_public_links(self):
+        self.configure(visibility="secret")
+        with mock.patch.object(fs, "gist_request", return_value=self.result("s1")) as request:
+            fs.publish(self.FEED)
+        self.assertIs(request.call_args.args[3]["public"], False)
+        self.assertEqual(self.receipt()["visibility"], "secret")
+        text = self.status()
+        self.assertIn("secret gist", text)
+        self.assertIn("/s1/raw/google-health.json", text)
+        self.assertNotIn(fs.REPO_URL, text)
+        self.assertNotIn(fs.SHORT_URL, text)
+
+    def test_legacy_public_install_keeps_its_gist_and_links(self):
+        self.configure(public=True)
+        fs.atomic_json(fs.ROOT / "public-feed.json", {"id": "old", "page": "https://gist.github.com/old"})
+        with mock.patch.object(fs, "gist_request", return_value=self.result("old")) as request:
+            fs.publish(self.FEED)
+        self.assertEqual(request.call_args.args[1:3], ("https://api.github.com/gists/old", "PATCH"))
+        self.assertIn(fs.REPO_URL, self.status())
+
+    def test_switching_to_secret_makes_a_new_gist_and_remembers_the_old_one(self):
+        self.configure(visibility="secret")
+        fs.atomic_json(fs.ROOT / "public-feed.json", {"id": "old", "page": "https://gist.github.com/old"})
+        with mock.patch.object(fs, "gist_request", return_value=self.result("new")) as request:
+            fs.publish(self.FEED)
+        self.assertEqual([c.args[2] for c in request.call_args_list], ["POST"])  # nothing deleted
+        self.assertIs(request.call_args.args[3]["public"], False)
+        receipt = self.receipt()
+        self.assertEqual(receipt["id"], "new")
+        self.assertEqual(receipt["replaced"], [{"page": "https://gist.github.com/old", "visibility": "public"}])
+        text = self.status()
+        self.assertIn("Earlier public gist is still online", text)
+        self.assertIn("https://gist.github.com/old", text)
+        self.assertIn("stay in its history", text)
+
+    def test_turning_off_keeps_the_gist_and_tells_the_owner_to_delete_it(self):
+        self.configure(visibility="off")
+        fs.atomic_json(fs.ROOT / "public-feed.json", {"id": "s1", "page": "https://gist.github.com/s1",
+                                                       "visibility": "secret"})
+        text = self.status()
+        self.assertIn("Publishing: off", text)
+        self.assertIn("Earlier secret gist is still online", text)
+        self.assertNotIn("stay in its history", text)
+
+    def test_failures_are_recorded_and_shown_until_the_next_success(self):
+        self.configure(visibility="secret")
+        with mock.patch.object(fs, "gist_request", side_effect=fs.gist_error(401)), \
+                self.assertRaises(fs.SyncError):
+            fs.publish(self.FEED)
+        self.assertIn("Publishing has failed since 2026-12-02T10:00:00+00:00: GitHub rejected the token", self.status())
+        later = {**self.FEED, "published_at_utc": "2026-12-02T10:20:00+00:00"}
+        with mock.patch.object(fs, "gist_request", return_value=self.result("s1")):
+            fs.publish(later)
+        self.assertNotIn("failed", self.status())
+        self.assertNotIn("last_error", self.receipt())
+
+    def test_gist_request_accepts_an_empty_204_reply(self):
+        with mock.patch.object(fs.urllib.request, "urlopen", FakeHttp(None)):
+            self.assertEqual(fs.gist_request("t", fs.GISTS_URL + "/x", "DELETE"), {})
+
+
 class ReconnectTests(TempHome):
     def test_recent_prompt_is_not_repeated(self):
         fs.atomic_json(fs.ROOT / "last-sign-in-prompt.json", {"at": 1000})

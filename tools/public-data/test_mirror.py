@@ -34,6 +34,13 @@ class MirrorTests(unittest.TestCase):
                                      gist("2026-12-03", ["fitbit.json"], public=False), gist("2026-12-01", ["x.json"])])
         self.assertEqual(found, {"fitbit.json": "https://raw/2026-12-02/fitbit.json"})
 
+    def test_secret_fitbit_gist_is_never_copied_into_the_public_repo(self):
+        # The Fitbit sync's default when publishing is a secret gist; only an explicit "public" choice is mirrored.
+        fake = FakeGitHub([gist("2026-12-03", ["google-health.json"], public=False)], {})
+        self.assertEqual(mirror.run(self.out, "josh", None, fake), [])
+        self.assertFalse((self.out / "fitbit").exists())
+        self.assertNotIn("fitbit", (self.out / "README.md").read_text())
+
     def test_list_gists_pages_until_a_short_page(self):
         fake = FakeGitHub([gist(str(i), []) for i in range(150)], {})
         self.assertEqual(len(mirror.list_gists("josh", None, fake)), 150)
