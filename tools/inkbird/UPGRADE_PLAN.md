@@ -1,0 +1,28 @@
+# Inkbird upgrades and hardware acceptance plan
+
+Existing product: DadLAN Inkbird IBS-TH2 Plus. Keep JoshHub as canonical interface and this existing dashboard/feed as the device view. Do not introduce another competing portal.
+
+## Software
+- Collector: 120-second cadence, a bounded retry after scan failure, status battery/stale alerts, ten-minute time coverage independent of mixed historical cadence. No privileged Bluetooth resets or reboot. Upgrade requires running on the Mac.
+- Dashboard: archive/heatmap, outdoor model comparison (Dubbo city centre, not measured outdoors), absolute humidity, conditional linear temperature trend, and low-battery/stale-data indicators. Compare climate descriptively. Office is not bedroom.
+- Safe update: `update.sh <reviewed Git commit>` tests all modules, backs up SQLite and previous app files, preserves settings and reuses LaunchAgent. Automatic installation of floating main is deliberately not enabled. For unattended releases require reviewed commit + passed Linux/Intel macOS CI, signed release manifest or independently pinned digest, scheduled updater outside the collector job, rollback on failed acceptance, and real Mac validation. Never download arbitrary code using an unsigned moving URL.
+- Existing Menu.swift reads local status. Compile on Mac using `swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o dadlan-inkbird-menu`; launch and verify after login. Do not install if Command Line Tools are missing.
+- History recovery: the vendor app supports data export. Export CSV, inspect units, time zone and probe identity. Import only after matching the documented schema and deduplicating timestamps. Keep original CSV and backup. BLE advertisement reads alone do not establish historical-download protocol. Do not guess missing readings.
+- Existing cloud archives preserve received measurements only; check coverage. Do not upload private full-resolution CSV by default.
+- Existing JoshHub hourly monitor and private daily health report own alerts/reports. Add provider health to AntiSlop QA without creating a competing inventory.
+
+## Hardware (not installed)
+1. IBS-TH2 Plus compatible external temperature probe: verify exact variant and connector, select a distinct measurement location, check against sensor and label source. Do not interpret probe temperatures as room ambient without placement verification.
+2. ESP32 BLE proxy: use ESPHome Bluetooth Proxy and existing Home Assistant instance (if available) or evaluate an already-owned low-power Linux host with USB Bluetooth. ESPHome proxy requires Home Assistant as receiver; it is not a standalone GitHub publisher. Verify IBS-TH2 Plus discovery, both values, battery, RSSI, network reconnect and 48 hours overlap before retiring Mac. No guessed advertising bytes.
+3. CO2: actual NDIR SCD40/SCD41 (not estimated eCO2), separately label measured ppm. Use ESPHome scd4x integration, appropriate power and I2C wiring from board datasheet. Validate ventilation response and calibration.
+4. PM2.5: Plantower PMS5003 with appropriate UART/power from board datasheet; ESPHome pmsx003 integration. Label indoor particulate concentration µg/m³ and never estimate it from humidity.
+5. Use a second room sensor if sleep environment is desired. Do not compare office sensor values to bedroom sleep as exposure.
+6. Before hardware cutover: verify hardware IDs and source labels, ensure no duplicate samples, compare overlapping measurements, test recovery after outage, keep current Mac collector as fallback. Do not purchase hardware or provision paid services without approval.
+
+## Sources
+- https://au.inkbird.com/collections/12/products/ibs-th2-plus
+- https://www.home-assistant.io/integrations/inkbird/
+- https://esphome.io/components/bluetooth_proxy/
+- https://esphome.io/components/sensor/scd4x/
+- https://esphome.io/components/sensor/pmsx003/
+- https://open-meteo.com/en/docs
