@@ -74,3 +74,62 @@ class LatestReadingFeedTests(unittest.TestCase):
             self.assertEqual(self.publish_at(c, root, config, start + dt.timedelta(minutes=6))[1], 1, "new reading after 5 min")
             self.assertEqual(self.publish_at(c, root, config, start + dt.timedelta(minutes=40))[1], 0, "no new reading")
             self.assertEqual(json.loads((root / "public-feed.json").read_text())["latest_at"], "2026-12-02T10:02:00+00:00")
+
+
+class PublicIoTTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.c = collector.open_db(self.root)
+        self.addCleanup(self.c.close)
+        self.now = dt.datetime(2026, 12, 2, 10, 1, tzinfo=dt.timezone.utc)
+        self.ts = int(self.now.timestamp()) - 60
+        collector.store_reading(self.c, self.ts, 22.25, 48.5, 99)
+        self.cfg = {"public_iot": {
+            "opensensemap": {"enabled": True, "box_id": "a"*24, "temperature_id": "b"*24,
+                             "humidity_id": "c"*24, "token": "test-secret"},
+            "thingspeak": {"enabled": True, "write_key": "test-write-key"},
+            "sensor_community": {"enabled": True, "mapping_approved": True,
+                                 "registered_chip_id": "test-fixture", "pin": "7",
+                                 "temperature_value_type": "temperature", "humidity_value_type": "humidity"}}}
+
+    def test_all_uploads_allowlist_and_receipts(self):
+        with patch("public_feed._network_post", return_value=b'{"entry_id":1}') as send:
+            public_feed.publish(self.c, self.root, self.cfg, self.now, collector.ZONE)
+            self.assertEqual(send.call_count, 3)
+            osem, thing, community = [call.args for call in send.call_args_list]
+            self.assertEqual(osem[0], "https://api.opensensemap.org/boxes/" + "a"*24 + "/data")
+            self.assertEqual(osem[1], [{"sensor":"b"*24,"value":"22.25"},{"sensor":"c"*24,"value":"48.5"}])
+            self.assertEqual(osem[2], {"Authorization":"test-secret"})
+            self.assertEqual(set(thing[1]), {"api_key","field1","field2","created_at"})
+            self.assertEqual(community[1]["sensordatavalues"], [
+                {"value_type":"temperature","value":"22.25"},{"value_type":"humidity","value":"48.5"}])
+            public_feed.publish(self.c, self.root, self.cfg, self.now, collector.ZONE)
+            self.assertEqual(send.call_count, 3)
+        for name in public_feed.NETWORKS:
+            raw = (self.root / ("iot-" + name + ".json")).read_text()
+            self.assertEqual(json.loads(raw)["status"], "accepted")
+            self.assertNotIn("test-secret", raw)
+            self.assertNotIn("test-write-key", raw)
+
+    def test_opt_in_stale_and_unapproved_mapping(self):
+        with patch("public_feed._network_post") as send:
+            public_feed.publish_networks(self.c, self.root, {}, self.now)
+            public_feed.publish_networks(self.c, self.root, self.cfg, self.now + dt.timedelta(minutes=20))
+            send.assert_not_called()
+            self.cfg["public_iot"]["sensor_community"]["mapping_approved"] = False
+            public_feed.publish_networks(self.c, self.root, {"public_iot":{"sensor_community":self.cfg["public_iot"]["sensor_community"]}}, self.now)
+            send.assert_not_called()
+
+    def test_failure_isolated_and_rate_limited(self):
+        with patch("public_feed._network_post", side_effect=[OSError("private detail"), b'{"entry_id":0}', b"OK"]) as send:
+            public_feed.publish_networks(self.c, self.root, self.cfg, self.now)
+            self.assertEqual(send.call_count, 3)
+            public_feed.publish_networks(self.c, self.root, self.cfg, self.now + dt.timedelta(minutes=1))
+            self.assertEqual(send.call_count, 3)
+        for name in ("opensensemap", "thingspeak"):
+            raw = (self.root / ("iot-" + name + ".json")).read_text()
+            self.assertEqual(json.loads(raw)["status"], "failed")
+            self.assertNotIn("private detail", raw)
+        self.assertEqual(json.loads((self.root / "iot-sensor_community.json").read_text())["status"], "accepted")
