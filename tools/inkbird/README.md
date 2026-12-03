@@ -191,3 +191,83 @@ python collector.py uninstall
 ```
 
 References: https://inkbird-ble.readthedocs.io/en/latest/usage.html · https://api-docs.deepseek.com/guides/thinking_mode/
+
+
+## Optional public IoT networks
+
+The collector can now submit fresh indoor temperature and relative humidity to three
+independent providers. No network is enabled by default. It sends at most once every
+five minutes per provider, never sends old samples, and keeps the Gist and reports
+independent of failures. Public data can be copied permanently by third parties.
+
+Register the actual Inkbird IBS-TH2 Plus as an **indoor** sensor. Never claim it is an
+outdoor weather station or another sensor model. Use an approximate location only
+if the network permits that and clearly label it approximate; otherwise leave
+location unset or do not publish to that network.
+
+1. [openSenseMap](https://opensensemap.org/): create an account and a custom indoor
+   box with temperature in °C and relative humidity in %. Enable box authentication
+   in Security. Copy the box ID, both measurement IDs and box access token.
+2. [ThingSpeak](https://thingspeak.com/): sign in, create a channel called
+   "Dubbo Indoor Climate — Inkbird IBS-TH2 Plus", enable Field 1 (Temperature °C)
+   and Field 2 (Relative humidity %), and make it public. Leave location blank.
+   Copy the channel Write API Key (not the Read API Key).
+3. [Sensor.Community](https://devices.sensor.community/): ask the operators to
+   confirm a supported indoor registration/mapping for an Inkbird IBS-TH2 Plus
+   with an external Bluetooth collector. Do not substitute a different sensor model.
+   Only after they confirm, use their assigned chip identifier, pin and two value types.
+
+On your Mac, update the existing installed collector module without replacing the
+local database, sensor ID or other configuration:
+
+```bash
+ROOT="$HOME/Library/Application Support/DadLAN/Inkbird"
+TMP="$(mktemp)"
+gh api repos/Parris-Tech-Services/DadlanControlCentre/contents/tools/inkbird/public_feed.py --jq .content | base64 -D > "$TMP" &&
+"$ROOT/venv/bin/python" -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$TMP" &&
+cp "$TMP" "$ROOT/app/public_feed.py"
+rm -f "$TMP"
+```
+
+Add a top-level `public_iot` object to your existing private config.json
+(do not replace the rest of the file). Set each enabled flag to true only after
+registering and filling in real values:
+
+```json
+{
+  "public_iot": {
+    "opensensemap": {
+      "enabled": false,
+      "box_id": "",
+      "temperature_id": "",
+      "humidity_id": "",
+      "token": ""
+    },
+    "thingspeak": {
+      "enabled": false,
+      "write_key": ""
+    },
+    "sensor_community": {
+      "enabled": false,
+      "mapping_approved": false,
+      "registered_chip_id": "",
+      "pin": "",
+      "temperature_value_type": "",
+      "humidity_value_type": ""
+    }
+  }
+}
+```
+
+Keep config.json mode 600. Never commit or share the credentials. The next
+scheduled run loads the new module and configuration. Check upload receipts:
+
+```bash
+for f in "$ROOT"/iot-*.json; do
+  [ -f "$f" ] && cat "$f"
+done
+```
+
+An accepted receipt indicates the remote upload responded successfully; verify
+the corresponding **public** channel/sensor page separately before calling the
+integration live. Disable the relevant enabled flag to stop further submissions.
