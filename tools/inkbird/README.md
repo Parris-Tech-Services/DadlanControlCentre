@@ -159,6 +159,41 @@ The Gist updates when there's a new reading, at most every 15 minutes. It publis
 
 Anyone can read and copy that data. Gist revision history keeps about a 15-minute timeline. To stop, revoke the token and delete the Gist. Copies others have made may remain.
 
+## Alerts: Mac notifications and a missed-run heartbeat
+
+Each collector run checks for problems and shows a macOS notification when something needs attention. An alert repeats at most every 6 hours while it lasts, and you get one "back to normal" notification when it clears.
+
+On by default:
+- **Sensor silent:** no reading for over 20 minutes (Bluetooth off, sensor out of range or flat battery).
+- **Low battery:** the Inkbird reports 15% or less.
+
+Opt-in limits, all in `config.json`:
+
+```json
+"alerts": {
+  "high_temp_c": 30,
+  "low_temp_c": 12,
+  "high_humidity_percent": 65,
+  "repeat_hours": 6,
+  "notify": true
+}
+```
+
+Once an alert is on, the value has to come back by 0.5 (°C or %) before it clears, so readings hovering around a limit don't flood you with notifications. While the sensor is silent, other alerts are left as they were, because there's no reading to judge them by. Set `"notify": false` to turn notifications off. The first notification may ask you to allow notifications for Script Editor in System Settings → Notifications.
+
+### Heartbeat: find out when the Mac stops collecting
+
+Notifications can't tell you the Mac is asleep or off. A heartbeat can: after every successful reading the collector pings a URL, and an outside monitoring service alerts you (by email, push or SMS) when the pings stop.
+
+```json
+"heartbeat": {
+  "url": "https://hc-ping.com/your-check-id",
+  "fail_url": "https://hc-ping.com/your-check-id/fail"
+}
+```
+
+This works with [Healthchecks.io](https://healthchecks.io) (free tier, or self-hosted) and [Uptime Kuma](https://github.com/louislam/uptime-kuma) push monitors. Set the check's period to the collector interval (2 minutes) and allow a grace time of 10 to 15 minutes. `fail_url` is optional: when set, a failed scan reports failure straight away instead of waiting for the missed ping. Only `https://` URLs are accepted. The URL contains a secret check ID, so it's never printed or saved outside `config.json`.
+
 ## Data and recovery
 
 Everything lives in the private data folder (mode 700). That includes `readings.sqlite3` (schema v2, upgraded from v1 automatically without rewriting data), the report `.txt` files, `collector.log` and `collector-error.log`. Logs contain no credentials.

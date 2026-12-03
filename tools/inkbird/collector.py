@@ -672,7 +672,20 @@ def command_run(args):
         now = dt.datetime.now(ZONE)
         _publish_snapshot(connection, root, config, outcome, now)
         _publish_public_feed(connection, root, config, now)
+        _run_alerts(connection, root, config, outcome, now)
         send_due_reports(connection, root, config, now)
+
+
+def _run_alerts(connection, root, config, outcome, now):
+    """Heartbeat ping and Mac notifications (alerts.py); a failure here must not stop reports."""
+    from alerts import run_alerts  # imported here so this module's import block stays unchanged
+    try:
+        result = run_alerts(connection, root, config, outcome, int(now.timestamp()))
+    except Exception as exc:
+        print(f"Alerts failed ({_describe(exc)})", file=sys.stderr)
+        return
+    for problem in result["errors"]:
+        print(f"Alert problem: {problem}", file=sys.stderr)
 
 
 def command_status(args):
