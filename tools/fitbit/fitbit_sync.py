@@ -552,9 +552,13 @@ def gh_private_result(result):
     raise SyncError("Private Fitbit publisher: GitHub CLI request failed; check local authentication.")
 
 
+def is_private_repo(repo):
+    return bool(repo) and repo.get("private") is True and repo.get("visibility") == "private"
+
+
 def verify_private_destination():
-    repo = gh_private_api(f"repos/{PRIVATE_REPO}") or {}
-    if repo.get("private") is not True or repo.get("visibility") != "private":
+    repo = gh_private_api(f"repos/{PRIVATE_REPO}")
+    if not is_private_repo(repo):
         raise SyncError("Private Fitbit publisher stopped: destination privacy not confirmed.")
     if not gh_private_api(f"repos/{PRIVATE_REPO}/branches/{PRIVATE_BRANCH}"):
         raise SyncError("Private Fitbit publisher stopped: designated private branch not found.")
