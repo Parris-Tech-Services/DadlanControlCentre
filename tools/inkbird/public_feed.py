@@ -61,7 +61,7 @@ def _is_due(prev, data, now):
     return now.timestamp() - prev.get("published", 0) >= PUBLISH_EVERY_SECONDS
 
 
-def publish(c, root, config, now, zone):
+def _publish_gist(c, root, config, now, zone):
     cfg = config.get("public_gist", {})
     if cfg.get("enabled") is not True:
         return None
@@ -93,3 +93,138 @@ def publish(c, root, config, now, zone):
     atomic_json(receipt, {"id": result_id, "url": url, "page": result["html_url"], "hour": data["updated_hour_utc"],
                           "latest_at": data["latest"]["observed_at_utc"], "published": now.timestamp()})
     return url
+
+
+# Additional public networks; each explicitly enabled and isolated from Gist/reports.
+import math
+import re
+import sys
+
+NETWORKS = ("opensensemap", "thingspeak", "sensor_community")
+
+
+def _required(cfg, key):
+    value = cfg.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Missing required network configuration")
+    return value.strip()
+
+
+def _object_id(cfg, key):
+    value = _required(cfg, key)
+    if not re.fullmatch(r"[0-9a-fA-F]{24}", value):
+        raise ValueError("Invalid openSenseMap identifier")
+    return value
+
+
+def _network_post(url, body, headers=None):
+    req = urllib.request.Request(url, data=json.dumps(body, allow_nan=False).encode(),
+                                 headers={"Content-Type": "application/json",
+                                          "User-Agent": "DadLAN-Inkbird/1", **(headers or {})},
+                                 method="POST")
+    with urllib.request.urlopen(req, timeout=12) as response:
+        if not 200 <= response.status < 300:
+            raise ValueError("Upload not accepted")
+        return response.read(65536)
+
+
+def _send_osem(cfg, ts, temp, hum):
+    box = _object_id(cfg, "box_id")
+    temp_id = _object_id(cfg, "temperature_id")
+    hum_id = _object_id(cfg, "humidity_id")
+    if temp_id == hum_id:
+        raise ValueError("Sensor IDs must differ")
+    token = _required(cfg, "token")
+    _network_post("https://api.opensensemap.org/boxes/" + box + "/data",
+                  [{"sensor": temp_id, "value": str(temp)}, {"sensor": hum_id, "value": str(hum)}],
+                  {"Authorization": token})
+
+
+def _send_thingspeak(cfg, ts, temp, hum):
+    raw = _network_post("https://api.thingspeak.com/update.json",
+                        {"api_key": _required(cfg, "write_key"), "field1": temp, "field2": hum,
+                         "created_at": _utc(ts)})
+    result = json.loads(raw)
+    if not isinstance(result, dict) or not isinstance(result.get("entry_id"), int) or result["entry_id"] <= 0:
+        raise ValueError("ThingSpeak did not confirm an entry")
+
+
+def _send_community(cfg, ts, temp, hum):
+    # Never invent a chip ID or register an Inkbird as a different physical model.
+    if cfg.get("mapping_approved") is not True:
+        raise ValueError("Sensor.Community registration and mapping not confirmed")
+    chip = _required(cfg, "registered_chip_id")
+    pin = _required(cfg, "pin")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", chip) or not pin.isdecimal():
+        raise ValueError("Invalid registered sensor mapping")
+    t_type = _required(cfg, "temperature_value_type")
+    h_type = _required(cfg, "humidity_value_type")
+    if t_type == h_type:
+        raise ValueError("Value types must differ")
+    _network_post("https://api.sensor.community/v1/push-sensor-data/",
+                  {"software_version": "DadLAN-Inkbird-1",
+                   "sensordatavalues": [{"value_type": t_type, "value": str(temp)},
+                                        {"value_type": h_type, "value": str(hum)}]},
+                  {"X-Sensor": chip, "X-Pin": pin})
+
+
+_SENDERS = {"opensensemap": _send_osem, "thingspeak": _send_thingspeak,
+            "sensor_community": _send_community}
+
+
+def _fresh_sample(c, now):
+    row = c.execute("SELECT ts,temp,humidity FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
+    if not row:
+        return None
+    ts, temp, hum = row
+    if not 0 <= now.timestamp() - ts <= 600:
+        return None
+    if not all(math.isfinite(x) for x in (temp, hum)) or not -50 <= temp <= 100 or not 0 <= hum <= 100:
+        return None
+    return ts, round(temp, 2), round(hum, 2)
+
+
+def _network_attempt(name, cfg, sample, root, now):
+    receipt = root / ("iot-" + name + ".json")
+    previous = json.loads(receipt.read_text()) if receipt.exists() else {}
+    ts = sample[0]
+    if previous.get("accepted_sample") == ts or now.timestamp() - previous.get("attempted_at", 0) < 300:
+        return
+    state = {**previous, "attempted_at": now.timestamp(), "status": "attempting"}
+    atomic_json(receipt, state)
+    try:
+        _SENDERS[name](cfg, *sample)
+    except Exception as exc:
+        # Never persist credentials, URLs, server response bodies or exception text.
+        state.update(status="failed", error=type(exc).__name__)
+        atomic_json(receipt, state)
+        print("Public IoT " + name + " failed (" + type(exc).__name__ + ")", file=sys.stderr)
+        return
+    state.pop("error", None)
+    state.update(status="accepted", accepted_sample=ts, accepted_at=now.timestamp())
+    atomic_json(receipt, state)
+
+
+def publish_networks(c, root, config, now):
+    networks = config.get("public_iot", {})
+    if not isinstance(networks, dict):
+        return
+    sample = _fresh_sample(c, now)
+    if sample is None:
+        return
+    for name in NETWORKS:
+        cfg = networks.get(name, {})
+        if not isinstance(cfg, dict) or cfg.get("enabled") is not True:
+            continue
+        try:
+            _network_attempt(name, cfg, sample, root, now)
+        except Exception as exc:
+            print("Public IoT " + name + " failed (" + type(exc).__name__ + ")", file=sys.stderr)
+
+
+def publish(c, root, config, now, zone):
+    try:
+        publish_networks(c, root, config, now)
+    except Exception as exc:
+        print("Public IoT failed (" + type(exc).__name__ + ")", file=sys.stderr)
+    return _publish_gist(c, root, config, now, zone)
