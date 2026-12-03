@@ -2,15 +2,15 @@
  "schema": 2,
  "about": "Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every 2 minutes on a Mac and published about every 5 minutes. Times are UTC. 'recent' holds every individual reading from the last 24 hours; 'hours' holds 30 days of hourly aggregates. Dew point (°C) is calculated from temperature and humidity. If latest.observed_at_utc is more than 15 minutes old, the collector is offline and the reading is stale.",
  "model": "IBS-TH2 Plus",
- "summary": "Latest: 26.44 °C, 47.67 % RH at 2026-12-03T19:10:00+00:00.",
+ "summary": "Latest: 26.41 °C, 47.67 % RH at 2026-12-03T19:18:00+00:00.",
  "latest": {
-  "observed_at_utc": "2026-12-03T19:10:00+00:00",
-  "temperature_c": 26.44,
+  "observed_at_utc": "2026-12-03T19:18:00+00:00",
+  "temperature_c": 26.41,
   "humidity_percent": 47.67,
-  "dew_point_c": 14.43,
+  "dew_point_c": 14.41,
   "battery_percent": 100.0
  },
- "published_at_utc": "2026-12-03T19:12:00+00:00",
+ "published_at_utc": "2026-12-03T19:19:03+00:00",
  "interval": "hourly aggregates",
  "updated_hour_utc": "2026-12-03T19:00:00+00:00",
  "recent": [
@@ -2974,6 +2974,27 @@
    "humidity_percent": 47.67,
    "dew_point_c": 14.43,
    "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T19:14:00+00:00",
+   "temperature_c": 26.41,
+   "humidity_percent": 47.61,
+   "dew_point_c": 14.39,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T19:16:00+00:00",
+   "temperature_c": 26.41,
+   "humidity_percent": 47.79,
+   "dew_point_c": 14.44,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T19:18:00+00:00",
+   "temperature_c": 26.41,
+   "humidity_percent": 47.67,
+   "dew_point_c": 14.41,
+   "battery_percent": 100.0
   }
  ],
  "hours": [
@@ -3489,7 +3510,7 @@
   },
   {
    "hour_utc": "2026-12-03T19:00:00+00:00",
-   "samples": 5,
+   "samples": 8,
    "temp_c": {
     "min": 26.41,
     "max": 26.47,
@@ -3497,8 +3518,8 @@
    },
    "humidity_pct": {
     "min": 47.52,
-    "max": 47.67,
-    "mean": 47.61
+    "max": 47.79,
+    "mean": 47.64
    },
    "dew_point_c_mean": 14.41
   }
