@@ -526,52 +526,79 @@ PRIVATE_BRANCH = "monitor-connector-data"
 PRIVATE_PATH = "monitor-data/fitbit-latest.json"
 
 
+def gh_path():
+    # launchd PATH may not include either Homebrew prefix.
+    for path in ("/usr/local/bin/gh", "/opt/homebrew/bin/gh"):
+        if Path(path).is_file():
+            return path
+    return "gh"
+
+
 def gh_private_api(endpoint: str, method=None, payload=None, raw=False):
-    command = ["gh", "api", endpoint]
+    command = [gh_path(), "api", endpoint]
     if raw:
         command.extend(["-H", "Accept: application/vnd.github.raw+json"])
     if method:
         command.extend(["--method", method, "--input", "-"])
-    result = subprocess.run(command, input=json.dumps(payload) if payload is not None else None,
-                            text=True, capture_output=True, timeout=60, check=False)
-    if result.returncode:
-        if "HTTP 404" in result.stderr:
-            return None
-        raise SyncError("Private Fitbit publisher: GitHub CLI request failed; check local authentication.")
-    return json.loads(result.stdout)
+    return gh_private_result(subprocess.run(command, input=json.dumps(payload) if method else None,
+                                            text=True, capture_output=True, timeout=60, check=False))
 
 
-def publish_private(feed: dict) -> None:
-    repo = gh_private_api(f"repos/{PRIVATE_REPO}")
-    if not repo or repo.get("private") is not True or repo.get("visibility") != "private":
+def gh_private_result(result):
+    if not result.returncode:
+        return json.loads(result.stdout)
+    if "HTTP 404" in result.stderr:
+        return None
+    raise SyncError("Private Fitbit publisher: GitHub CLI request failed; check local authentication.")
+
+
+def verify_private_destination():
+    repo = gh_private_api(f"repos/{PRIVATE_REPO}") or {}
+    if repo.get("private") is not True or repo.get("visibility") != "private":
         raise SyncError("Private Fitbit publisher stopped: destination privacy not confirmed.")
-    branch = gh_private_api(f"repos/{PRIVATE_REPO}/branches/{PRIVATE_BRANCH}")
-    if not branch:
+    if not gh_private_api(f"repos/{PRIVATE_REPO}/branches/{PRIVATE_BRANCH}"):
         raise SyncError("Private Fitbit publisher stopped: designated private branch not found.")
-    endpoint = f"repos/{PRIVATE_REPO}/contents/{PRIVATE_PATH}"
-    previous = gh_private_api(endpoint + "?ref=" + PRIVATE_BRANCH)
+
+
+def private_payload(feed, previous):
     payload = {"message": "Update private Fitbit aggregate", "branch": PRIVATE_BRANCH,
                "content": base64.b64encode(json.dumps(feed, separators=(",", ":")).encode()).decode()}
-    if previous:
+    if previous is not None:
         if not previous.get("sha"):
             raise SyncError("Private Fitbit publisher stopped: destination file revision unknown.")
         payload["sha"] = previous["sha"]
+    return payload
+
+
+def publish_private(feed: dict) -> None:
+    verify_private_destination()
+    endpoint = f"repos/{PRIVATE_REPO}/contents/{PRIVATE_PATH}"
+    versioned = endpoint + "?ref=" + PRIVATE_BRANCH
+    payload = private_payload(feed, gh_private_api(versioned))
     if not gh_private_api(endpoint, "PUT", payload):
         raise SyncError("Private Fitbit publisher: write not confirmed.")
-    if gh_private_api(endpoint + "?ref=" + PRIVATE_BRANCH, raw=True) != feed:
+    if gh_private_api(versioned, raw=True) != feed:
         raise SyncError("Private Fitbit publisher: read-back did not match.")
 
 
-def cmd_migrate_private(args=None) -> int:
+def fresh_local_feed():
     feed = as_dict(read_json(ROOT / "fitbit.json", {}))
     try:
         observed = dt.datetime.fromisoformat(feed["published_at_utc"].replace("Z", "+00:00"))
         age = (dt.datetime.now(dt.timezone.utc) - observed).total_seconds()
     except (KeyError, ValueError, TypeError):
         raise SyncError("Sync Fitbit successfully before migration.") from None
-    if not isinstance(feed.get("days"), list) or not feed["days"] or not 0 <= age <= 21600:
+    if not valid_migration_feed(feed, age):
         raise SyncError("Sync Fitbit successfully before migration (fresh readings required).")
-    publish_private(feed)
+    return feed
+
+
+def valid_migration_feed(feed, age):
+    return isinstance(feed.get("days"), list) and bool(feed["days"]) and 0 <= age <= 21600
+
+
+def cmd_migrate_private(args=None) -> int:
+    publish_private(fresh_local_feed())
     # Change local mode only after authenticated write/read-back succeeds. Old public history is not deleted.
     atomic_json(ROOT / "config.json", {**config(), "private": True, "public": False})
     log("Private Fitbit feed verified; future syncs no longer publish to the public gist.")
@@ -582,7 +609,11 @@ def publish(feed: dict) -> None:
     settings = config()
     if settings.get("private"):
         publish_private(feed)
-        return
+    else:
+        publish_public(feed, settings)
+
+
+def publish_public(feed, settings):
     token = github_token(settings)
     if not settings.get("public") or not token:
         return
