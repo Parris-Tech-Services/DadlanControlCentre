@@ -222,8 +222,10 @@ local database, sensor ID or other configuration:
 
 ```bash
 ROOT="$HOME/Library/Application Support/DadLAN/Inkbird"
+set -o pipefail
 TMP="$(mktemp)"
 gh api repos/Parris-Tech-Services/DadlanControlCentre/contents/tools/inkbird/public_feed.py --jq .content | base64 -D > "$TMP" &&
+test -s "$TMP" &&
 "$ROOT/venv/bin/python" -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$TMP" &&
 cp "$TMP" "$ROOT/app/public_feed.py"
 rm -f "$TMP"
