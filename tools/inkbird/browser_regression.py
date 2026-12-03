@@ -48,6 +48,22 @@ with sync_playwright() as p:
         page.locator("#surface").fill("30")
         assert "Above" in page.locator("#surfacestate").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),f"Page overflow at {width}px"
+        # Private room files: both share one measured hour; office has an extra unmatched hour.
+        before=hour-dt.timedelta(hours=2)
+        header="timestamp,temperature_c,humidity_percent\n"
+        def csvfile(name,rows):
+            content=header+"".join(f"{stamp(ts)},{temp},{rh}\n" for ts,temp,rh in rows)
+            return {"name":name,"mimeType":"text/csv","buffer":content.encode()}
+        page.locator("#roomFiles").set_input_files([
+          csvfile("office.csv",[(before,25,50),(before+dt.timedelta(hours=1),30,45)]),
+          csvfile("bedroom.csv",[(before,20,55),(hour,21,50)])])
+        page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('1/24 shared')")
+        assert "25.0" in page.locator("#roomRows tr").nth(0).inner_text()
+        assert "20.0" in page.locator("#roomRows tr").nth(1).inner_text()
+        page.locator("#roomFiles").set_input_files([csvfile("bad.csv",[(before,25,50),(before,26,50)])])
+        page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('Conflicting duplicate')")
+        page.locator("#clearRooms").click()
+        assert page.locator("#roomRows tr").count()==0
         assert not errors,errors
         print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
         page.close()
