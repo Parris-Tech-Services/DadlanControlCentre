@@ -2,15 +2,15 @@
  "schema": 2,
  "about": "Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every 5 minutes on a Mac and published about every 15 minutes. Times are UTC. Measured values only. If latest.observed_at_utc is more than 30 minutes old, the collector is offline and the reading is stale.",
  "model": "IBS-TH2 Plus",
- "summary": "Latest: 28.68 °C, 45.09 % RH at 2026-12-03T01:50:00+00:00.",
+ "summary": "Latest: 28.93 °C, 45.19 % RH at 2026-12-03T02:05:00+00:00.",
  "latest": {
-  "observed_at_utc": "2026-12-03T01:50:00+00:00",
-  "temperature_c": 28.68,
-  "humidity_percent": 45.09
+  "observed_at_utc": "2026-12-03T02:05:00+00:00",
+  "temperature_c": 28.93,
+  "humidity_percent": 45.19
  },
- "published_at_utc": "2026-12-03T01:51:26+00:00",
+ "published_at_utc": "2026-12-03T02:07:28+00:00",
  "interval": "hourly aggregates",
- "updated_hour_utc": "2026-12-03T01:00:00+00:00",
+ "updated_hour_utc": "2026-12-03T02:00:00+00:00",
  "hours": [
   {
    "hour_utc": "2026-12-02T09:00:00+00:00",
@@ -238,16 +238,30 @@
   },
   {
    "hour_utc": "2026-12-03T01:00:00+00:00",
-   "samples": 10,
+   "samples": 11,
    "temp_c": {
     "min": 28.3,
     "max": 28.71,
-    "mean": 28.52
+    "mean": 28.53
    },
    "humidity_pct": {
-    "min": 45.09,
+    "min": 45.04,
     "max": 45.29,
-    "mean": 45.17
+    "mean": 45.16
+   }
+  },
+  {
+   "hour_utc": "2026-12-03T02:00:00+00:00",
+   "samples": 2,
+   "temp_c": {
+    "min": 28.93,
+    "max": 28.93,
+    "mean": 28.93
+   },
+   "humidity_pct": {
+    "min": 45.19,
+    "max": 45.36,
+    "mean": 45.27
    }
   }
  ]
