@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-03T20:36:38+00:00",
+ "updated_from_feed_at_utc": "2026-12-03T20:50:50+00:00",
  "fields": {},
  "hours": [
   {
@@ -531,18 +531,18 @@
   },
   {
    "hour_utc": "2026-12-03T20:00:00+00:00",
-   "samples": 16,
+   "samples": 22,
    "temp_c": {
     "min": 26.28,
-    "max": 26.54,
-    "mean": 26.42
+    "max": 26.64,
+    "mean": 26.45
    },
    "humidity_pct": {
     "min": 48.41,
-    "max": 48.95,
-    "mean": 48.59
+    "max": 49.21,
+    "mean": 48.7
    },
-   "dew_point_c_mean": 14.71
+   "dew_point_c_mean": 14.78
   }
  ]
 }
