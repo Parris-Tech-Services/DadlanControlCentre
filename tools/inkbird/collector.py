@@ -157,6 +157,13 @@ def summarise(connection, start, end):
     expected = max(1, round((end - start) / SAMPLE_SECONDS))
     summary = {"start": _local_iso(start), "end": _local_iso(end), "samples": len(rows), "expected_samples": expected,
                "coverage_percent": round(min(100, 100 * len(rows) / expected), 1)}
+    # Count complete ten-minute buckets, independent of a change in sampling cadence.
+    first_bucket = (start + 599) // 600
+    end_bucket = end // 600
+    complete_buckets = max(0, end_bucket - first_bucket)
+    occupied = {row[0] // 600 for row in rows if first_bucket <= row[0] // 600 < end_bucket}
+    summary["time_coverage_10m_percent"] = round(100 * len(occupied) / complete_buckets, 1) if complete_buckets else None
+    summary["coverage_assumption"] = "Sample ratio assumes the current sampling interval throughout; mixed historical cadence may differ."
     if rows:
         summary.update(_measured_statistics(rows))
     return summary
@@ -188,7 +195,9 @@ def due_periods(now):
 # --- Report text -------------------------------------------------------------
 
 def _coverage_line(data):
-    line = f"Coverage: {data['coverage_percent']}% of expected {SAMPLE_SECONDS // 60}-minute samples ({data['samples']}/{data['expected_samples']})."
+    line = f"Coverage: {data['coverage_percent']}% of expected {SAMPLE_SECONDS // 60}-minute samples ({data['samples']}/{data['expected_samples']}); assumes current cadence."
+    if data.get("time_coverage_10m_percent") is not None:
+        line += f" Observed 10-minute time coverage: {data['time_coverage_10m_percent']}%."
     if data["coverage_percent"] < LOW_COVERAGE_PERCENT:
         line += " LOW COVERAGE: extremes and averages may miss part of the period."
     return line
@@ -534,10 +543,20 @@ def _latest_reading(connection, now_epoch):
 
 def collector_status(connection, root, now_epoch):
     undelivered = connection.execute("SELECT period,attempts,last_error FROM delivery_attempts ORDER BY period").fetchall()
+    coverage = summarise(connection, now_epoch - 86400, now_epoch)
+    latest = _latest_reading(connection, now_epoch)
+    alerts = []
+    if latest is None or latest["age_minutes"] > 15:
+        alerts.append("STALE_OR_MISSING_READING")
+    if latest and latest["battery_percent"] is not None and latest["battery_percent"] <= 20:
+        alerts.append("LOW_BATTERY")
     return {
         "data_directory": str(root),
-        "latest_reading": _latest_reading(connection, now_epoch),
-        "last_24h_coverage_percent": summarise(connection, now_epoch - 86400, now_epoch)["coverage_percent"],
+        "latest_reading": latest,
+        "last_24h_coverage_percent": coverage["coverage_percent"],
+        "last_24h_time_coverage_10m_percent": coverage["time_coverage_10m_percent"],
+        "coverage_assumption": coverage["coverage_assumption"],
+        "alerts": alerts,
         "last_scan": _get_state(connection, "last_scan"),
         "recent_reports": [row[0] for row in connection.execute("SELECT period FROM sent ORDER BY rowid DESC LIMIT 4")],
         "undelivered_reports": [{"period": p, "attempts": a, "last_error": e} for p, a, e in undelivered],
@@ -629,6 +648,10 @@ def command_run(args):
     config = load_config(root)
     with contextlib.closing(open_db(root)) as connection:
         outcome = collect_sample(connection, config, int(time.time()))
+        if outcome["result"] == "scan_failed":
+            # A fresh scan on transient BLE failure; no privileged Bluetooth reset.
+            time.sleep(2)
+            outcome = collect_sample(connection, config, int(time.time()))
         now = dt.datetime.now(ZONE)
         _publish_snapshot(connection, root, config, outcome, now)
         _publish_public_feed(connection, root, config, now)
