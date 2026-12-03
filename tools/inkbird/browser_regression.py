@@ -1,0 +1,47 @@
+"""Real Chromium browser regression with synthetic feed responses. No private data."""
+import datetime as dt
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+HTML=(Path(__file__).resolve().parents[2]/"live/inkbird/dashboard.html").read_text()
+now=dt.datetime.now(dt.timezone.utc)
+stamp=lambda t:t.isoformat()
+def group(v): return {"min":v,"mean":v,"max":v}
+hour=now.replace(minute=0,second=0,microsecond=0)
+hours=[{"hour_utc":stamp(hour-dt.timedelta(hours=i)),"samples":3,"temp_c":group(24+i%3),"humidity_pct":group(50)} for i in range(12, -1, -1)]
+recent=[{"observed_at_utc":stamp(now-dt.timedelta(minutes=i*5)),"temperature_c":25 if i<6 else 22,"humidity_percent":50} for i in range(12,-1,-1)]
+feed={"hours":hours,"recent":recent,"latest":{**recent[-1],"battery_percent":15},"published_at_utc":stamp(now)}
+weather={"current":{"time":int(now.timestamp()),"temperature_2m":20,"relative_humidity_2m":45}}
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for width in (390,1280):
+        page=browser.new_page(viewport={"width":width,"height":900})
+        errors=[]
+        page.on("pageerror",lambda error:errors.append(str(error)))
+        def route(r):
+            path=r.request.url.split("?",1)[0]
+            if path.endswith("/feed.json"): body=feed
+            elif path.endswith("/history.json"): body={"hours":hours}
+            elif path.endswith("/outdoor.json"): body=weather
+            elif path=="https://inkbird.test/":
+                return r.fulfill(status=200,content_type="text/html",body=HTML)
+            else: return r.abort()
+            r.fulfill(status=200,content_type="application/json",body=json.dumps(body))
+        page.route("**/*",route)
+        page.goto("https://inkbird.test/")
+        page.wait_for_function("document.querySelector('#battery').textContent.includes('15%')")
+        page.wait_for_function("document.querySelector('#outtemp').textContent.includes('20.0')")
+        assert "Low battery" in page.locator("#healthnote").inner_text()
+        assert "Unusual change" in page.locator("#anomaly").inner_text()
+        assert page.locator("#heatmap tr").count()>=2
+        assert page.locator("#seasons tr").count()>=1
+        page.locator("#surface").fill("5")
+        assert "At/below" in page.locator("#surfacestate").inner_text()
+        page.locator("#surface").fill("30")
+        assert "Above" in page.locator("#surfacestate").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),f"Page overflow at {width}px"
+        assert not errors,errors
+        print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
+        page.close()
+    browser.close()
