@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "Google Health API (Fitbit), synced hourly by a Mac",
  "timezone": "Australia/Sydney",
- "published_at_utc": "2026-12-03T13:58:42+00:00",
+ "published_at_utc": "2026-12-03T14:59:09+00:00",
  "about": "Daily Fitbit summaries for the last 30 days. Today is partial. A missing value means no measurement, not zero. Sleep counts on the day you woke up.",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
