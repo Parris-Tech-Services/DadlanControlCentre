@@ -36,6 +36,13 @@ with sync_playwright() as p:
         assert "Unusual change" in page.locator("#anomaly").inner_text()
         assert page.locator("#heatmap tr").count()>=2
         assert page.locator("#seasons tr").count()>=1
+        page.wait_for_function("document.querySelector('#medianTemp').textContent.includes('°C')")
+        assert "Insufficient" in page.locator("#periodDelta").inner_text()
+        page.locator("#target").fill("20")
+        assert "at or above 20.0" in page.locator("#warmHours").inner_text()
+        page.locator("#baselineRange").select_option("168")
+        assert "/168 hours" in page.locator("#periodCoverage").inner_text()
+        assert page.locator("#gapRows tr").count()>=1
         page.locator("#surface").fill("5")
         assert "At/below" in page.locator("#surfacestate").inner_text()
         page.locator("#surface").fill("30")

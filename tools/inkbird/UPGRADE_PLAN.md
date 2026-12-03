@@ -26,3 +26,20 @@ Existing product: DadLAN Inkbird IBS-TH2 Plus. Keep JoshHub as canonical interfa
 - https://esphome.io/components/sensor/scd4x/
 - https://esphome.io/components/sensor/pmsx003/
 - https://open-meteo.com/en/docs
+
+## Open-source comparison and implementation (3 December 2026)
+
+| Project | Useful ideas | Decision |
+|---|---|---|
+| [WaffleWeather](https://github.com/timothybrown/WaffleWeather) | calendar heatmaps, period navigation, degree days, station UI | Adapt period comparison, gaps, thresholds; avoid unsupported weather sensors. |
+| [Aurboda](https://github.com/fiddur/aurboda) | unified timeline, tags, correlations | Private HealthLens: compare matched dates, avoid causal interpretations. |
+| [VitalChronicle](https://github.com/SebRoLENS/VitalChronicle) | local-first charts, deterministic evidence, private AI | Keep health computation private; don't copy OAuth or send records to third parties. |
+| [tonnd](https://github.com/hemati/tonnd) | wearable integrations, recovery and trend cards | Consider additional measured metrics after schema verification. |
+| [Quantified Self](https://github.com/jimmykane/quantified-self) | activity history, routes, multi-provider import | Preserve source-specific semantics; route/location import opt-in only. |
+| [Open Health Sync](https://github.com/soma-intelligence/open-health-sync) | standard API, FHIR, provider adapters | AGPL-3.0; feature reference only, no copying into this project. |
+| [Home Assistant Inkbird](https://www.home-assistant.io/integrations/inkbird/) | BLE sensor abstraction | Existing decoder/HA bridge retained. |
+| [BirdMenu](https://github.com/rioriost/birdmenu) | menu bar, history, export | Existing companion retained; undocumented offline protocol remains blocked. |
+| [Uptime Kuma](https://github.com/louislam/uptime-kuma), [Healthchecks](https://github.com/healthchecks/healthchecks) | heartbeat, alerts, incident state | Existing hourly JoshHub monitor retained; coverage and gaps now explicit. |
+| [Simple Statistics](https://github.com/simple-statistics/simple-statistics) | robust quantiles and baseline | Reused quantile_sorted.js from cc130a5adac67d13fe775d98739b6692aaee379a, ISC notice inline in dashboard and tools/inkbird/licenses/simple-statistics.txt. Median absolute deviation calculation uses local median calls. |
+
+Implemented in existing dashboard: selected period percentile bands, sample-weighted equal-window delta with 75% hourly coverage gate, user-selectable warm-hour threshold, robust median/MAD screening, missing-interval table and archived hourly data in main graphs. Browser fixtures exercise controls and missing data. Not exhaustive: new sensors, real remote execution, signed release automation and vendor history export still require local evidence. No vendor app or unrelated upstream source copied.

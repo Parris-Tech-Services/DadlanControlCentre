@@ -2,7 +2,7 @@
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d2c"><title>Inkbird • Office climate</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1521;--panel:#152538;--border:#2a4055;--ink:#f1f7fb;--muted:#a3b9ca;--temp:#ffc07d;--rh:#69d9e6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#17364a 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 48px}header,.toolbar,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{letter-spacing:.15em;text-transform:uppercase;color:var(--rh);font-size:11px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:5px 0 0;line-height:1.1}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0;color:var(--muted)}a{color:var(--rh)}button,select{background:#1b3348;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;min-height:44px}button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--rh);outline-offset:3px}button[aria-pressed=true]{background:var(--rh);color:#10232e;border-color:var(--rh);font-weight:700}.pill{border:1px solid var(--border);border-radius:30px;padding:8px 13px;color:var(--muted)}.pill.live{color:#a7f3c3;border-color:#408060}.pill.stale{color:#ffd398;border-color:#99703d}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.card,section{background:linear-gradient(140deg,#172a3c,#112032);border:1px solid var(--border);border-radius:18px;padding:20px}.card .label{color:var(--muted);font-size:13px}.value{font-size:clamp(25px,4.2vw,43px);font-weight:650;letter-spacing:-.045em;white-space:nowrap;line-height:1.35;font-variant-numeric:tabular-nums}.unit{font-size:16px;color:var(--muted);letter-spacing:0}.temp{color:var(--temp)}.rh{color:var(--rh)}small{color:var(--muted)}.toolbar{margin:20px 0}.seg{display:flex;gap:6px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{margin-bottom:14px;min-width:0}.chart{width:100%;display:block;aspect-ratio:2/1;min-height:180px}svg text{font-family:system-ui;fill:var(--muted);font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--border);padding-top:12px}.stats strong{display:block;font-size:21px}.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}th{position:sticky;top:0;background:#152538;color:var(--muted);font-size:12px}footer{color:var(--muted);font-size:13px}#error{color:#ffd398}#insight{color:var(--ink)}@media(max-width:700px){svg text{font-size:17px}.table-scroll{margin:0 -4px}main{padding:20px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,section{padding:14px}.charts{grid-template-columns:1fr}.value{font-size:32px}.toolbar{align-items:flex-start}.chart{min-height:160px}}@media(prefers-reduced-motion:no-preference){.card{transition:background .2s}} 
-</style></head><body><main><header><div><div class="eyebrow">DadLAN · Sensor station</div><h1>Office climate</h1><p>Inkbird IBS-TH2 Plus · Sydney time</p></div><div id="state" class="pill" role="status">Connecting…</div></header>
+input[type=number]{min-height:44px;max-width:100%;width:10rem;background:#1b3348;color:#fff;border:1px solid #567;border-radius:8px;padding:10px;font:inherit}.stats strong{overflow-wrap:anywhere}</style></head><body><main><header><div><div class="eyebrow">DadLAN · Sensor station</div><h1>Office climate</h1><p>Inkbird IBS-TH2 Plus · Sydney time</p></div><div id="state" class="pill" role="status">Connecting…</div></header>
 <div class="cards"><div class="card"><div class="label">Temperature</div><div class="value temp" id="temp">—</div><small>Latest measured</small></div><div class="card"><div class="label">Relative humidity</div><div class="value rh" id="rh">—</div><small>Latest measured</small></div><div class="card"><div class="label">Dew point</div><div class="value" id="dew">—</div><small>Calculated from latest</small></div><div class="card"><div class="label">Vapour pressure deficit</div><div class="value" id="vpd">—</div><small>Calculated from latest</small></div></div>
 <p id="last">Waiting for sensor data.</p><p id="error" role="alert"></p>
 <div class="toolbar"><div class="seg" aria-label="History range"><button data-hours="24" aria-pressed="true">24h</button><button data-hours="168" aria-pressed="false">7 days</button><button data-hours="720" aria-pressed="false">30 days</button></div><div><button id="refresh">↻ Refresh</button> <button id="csv" disabled>Export CSV</button> <button id="import">Open full CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden> <button id="live" hidden>Return to live</button></div></div>
@@ -16,14 +16,14 @@
 <section><h2>Historical archive</h2><div class="stats"><div><small>Stored hourly buckets</small><strong id="archivecount">—</strong></div><div><small>30-day mean</small><strong id="monthmean">—</strong></div><div><small>365-day mean</small><strong id="yearmean">—</strong></div></div><p id="archivestatus">Loading existing DadLAN history.</p><div class="scroll"><table><thead><tr><th>Month (Sydney)</th><th>Hours</th><th>Samples</th><th>Mean °C</th><th>Mean % RH</th></tr></thead><tbody id="monthly"></tbody></table></div><small>Archive contains only actually received hourly aggregates; incomplete periods are not extrapolated.</small> · <a href="/history.json">Archive JSON</a></section>
 <section><h2>Condensation &amp; unusual changes</h2><div class="stats"><div><small>Condensation threshold</small><strong id="condthreshold">—</strong></div><div><small>30-minute change</small><strong id="change30">—</strong></div><div><small>Surface comparison</small><strong id="surfacestate">—</strong></div></div><label for="surface">Measured surface temperature (°C, optional)</label> <input id="surface" type="number" min="-40" max="100" step="0.1" placeholder="Enter measurement" style="max-width:100%;background:#1b3348;color:#fff;border:1px solid #567;border-radius:8px;padding:10px;font:inherit"><p id="condnote">Enter a measured window or wall surface temperature to compare with dew point.</p><p id="anomaly" role="status">Waiting for recent data.</p><small>Condensation is possible at or below dew point; this is not a measured surface temperature or a mould prediction. A change of at least 2°C over approximately 30 minutes is flagged as a fixed screening threshold, not a diagnosis.</small></section>
 <section><h2>Seasonal trends</h2><div class="scroll"><table><thead><tr><th>Australian season</th><th>Measured hours</th><th>Samples</th><th>Mean °C</th><th>Mean RH</th></tr></thead><tbody id="seasons"></tbody></table></div><p id="seasonnote">Only recorded hours are included; partial seasons are not extrapolated.</p><small>Summer: December–February; autumn: March–May; winter: June–August; spring: September–November.</small></section>
-<section><h2>Connected health &amp; device tools</h2><p>Office climate is not bedroom exposure. Compare with daytime activity and personal trends only, without implying causation.</p><a href="/api/google-health/dashboard">Private HealthLens graphs</a> · <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">DadLAN collector &amp; maintenance</a></section><footer><p>Measurements collected every 2 minutes; public feed typically updates every 5 minutes. The feed retains 30 days of hourly aggregates and up to 24 hours of individual readings. All live charts show measured hourly values; missing hours are left blank. Open full CSV to view the original samples privately in this browser. No credentials are needed.</p><a href="/feed.json">AI-readable JSON</a> · <a href="/setup">Mac setup</a> · <a href="https://gist.github.com/joshualparris/e760b682317bb81cde09091f065a358f">Source Gist</a></footer>
+<section><h2>Connected health &amp; device tools</h2><p>Office climate is not bedroom exposure. Compare with daytime activity and personal trends only, without implying causation.</p><a href="/api/google-health/dashboard">Private HealthLens graphs</a> · <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">DadLAN collector &amp; maintenance</a></section><section><h2>Climate baseline &amp; data quality</h2><div class="toolbar"><label for="baselineRange">Compare period</label><select id="baselineRange"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select><label for="target">Warm-hour threshold (°C)</label><input id="target" type="number" value="28" min="0" max="50" step="0.5"></div><div class="stats"><div><small>Median hourly temperature</small><strong id="medianTemp">—</strong></div><div><small>10th–90th percentile</small><strong id="percentileTemp">—</strong></div><div><small>Change vs preceding period</small><strong id="periodDelta">—</strong></div></div><p id="periodCoverage"></p><p id="warmHours"></p><p id="baselineAnomaly"></p><p id="gapSummary"></p><div class="scroll"><table><thead><tr><th>Missing interval (Sydney)</th><th>Hours</th></tr></thead><tbody id="gapRows"></tbody></table></div><small>Percentiles describe hourly means, not individual samples. Comparisons require at least 75% of both equal-duration periods. Missing buckets do not imply sensor failure; current incomplete hour excluded. Threshold is a personal setting, not a health recommendation.</small></section><footer><p>Measurements collected every 2 minutes; public feed typically updates every 5 minutes. The feed retains 30 days of hourly aggregates and up to 24 hours of individual readings. All live charts show measured hourly values; missing hours are left blank. Open full CSV to view the original samples privately in this browser. No credentials are needed.</p><a href="/feed.json">AI-readable JSON</a> · <a href="/setup">Mac setup</a> · <a href="https://gist.github.com/joshualparris/e760b682317bb81cde09091f065a358f">Source Gist</a></footer>
 </main><script>
 "use strict";
 const RAW="https://gist.githubusercontent.com/joshualparris/e760b682317bb81cde09091f065a358f/raw/inkbird.json";
 const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):"—", date=t=>new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(t));
 let data=null, hours=24,busy=false,localMode=false;
 const validGroup=g=>g&&["min","mean","max"].every(k=>Number.isFinite(g[k]))&&g.min<=g.mean&&g.mean<=g.max;
-function rows(range=hours){const cutoff=Date.now()-range*3600000;return (data?.hours||[]).filter(r=>Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)>=cutoff&&Date.parse(r.hour_utc)<=Date.now()&&Number.isInteger(r.samples)&&r.samples>0&&validGroup(r.temp_c)&&validGroup(r.humidity_pct)).sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc))}
+function rows(range=hours){const cutoff=Date.now()-range*3600000;return (localMode?(data?.hours||[]):combinedHours()).filter(r=>Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)>=cutoff&&Date.parse(r.hour_utc)<=Date.now()&&Number.isInteger(r.samples)&&r.samples>0&&validGroup(r.temp_c)&&validGroup(r.humidity_pct)).sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc))}
 function stats(rs,key){if(!rs.length)return null;const n=rs.reduce((s,r)=>s+r.samples,0);return {min:Math.min(...rs.map(r=>r[key].min)),max:Math.max(...rs.map(r=>r[key].max)),mean:rs.reduce((s,r)=>s+r[key].mean*r.samples,0)/n,n}}
 function node(tag,attrs={},value){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(value!==undefined)el.textContent=value;return el}
 function niceStep(raw){const mag=10**Math.floor(Math.log10(raw));return [1,2,5,10].map(m=>m*mag).find(s=>s>=raw)}
@@ -38,7 +38,7 @@ const rs=rows(),ts=stats(rs,"temp_c"),hs=stats(rs,"humidity_pct");$("timeheading
 async function refresh(){if(busy||localMode)return;busy=true;$("refresh").disabled=true;try{let candidate;for(const url of ["/feed.json",RAW]){try{const r=await fetch(url+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!Array.isArray(j.hours))throw Error("Unexpected feed format");candidate=j;break}catch(e){}}if(!candidate)throw Error("Could not reach the sensor feed");if(localMode)return;data=candidate;$("error").textContent="";render()}catch(e){$("error").textContent="Feed unavailable. "+(data?"Showing last received data.":"No live values loaded.");if(data)render();else $("state").textContent="◉ Unavailable"}finally{busy=false;$("refresh").disabled=false}}
 document.querySelectorAll("[data-hours]").forEach(b=>b.addEventListener("click",()=>{hours=Number(b.dataset.hours);document.querySelectorAll("[data-hours]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));$("refresh").addEventListener("click",refresh);$("import").addEventListener("click",()=>$("file").click());$("live").addEventListener("click",()=>{localMode=false;data=null;$("live").hidden=true;$("file").value="";refresh()});$("file").addEventListener("change",async()=>{try{const file=$("file").files[0];if(!file)return;if(file.size>20*1024*1024)throw Error("CSV too large (20 MB limit)");const lines=(await file.text()).trim().split(/\r?\n/),header=lines.shift().split(",");const i=header.indexOf("timestamp"),t=header.indexOf("temperature_c"),h=header.indexOf("humidity_percent");if([i,t,h].some(x=>x<0))throw Error("Expected the Mac collector history.csv");const byTime=new Map();for(const line of lines){const cols=line.split(","),time=Date.parse(cols[i]),temp=Number(cols[t]),rh=Number(cols[h]);if(!cols[t]||!cols[h]||!Number.isFinite(time)||!Number.isFinite(temp)||!Number.isFinite(rh)||rh<0||rh>100)continue;const stamp=new Date(time).toISOString();byTime.set(time,{hour_utc:stamp,samples:1,temp_c:{min:temp,mean:temp,max:temp},humidity_pct:{min:rh,mean:rh,max:rh}})}const readings=[...byTime.values()].sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc));if(!readings.length)throw Error("No valid samples");const last=readings[readings.length-1];localMode=true;data={latest:{observed_at_utc:last.hour_utc,temperature_c:last.temp_c.mean,humidity_percent:last.humidity_pct.mean},hours:readings};$("live").hidden=false;$("error").textContent="Private file opened in this browser only; it is not uploaded. Choose Return to live to resume automatic updates.";render()}catch(e){$("error").textContent=e.message}});$("csv").addEventListener("click",()=>{const lines=["hour_utc,samples,temp_min_c,temp_mean_c,temp_max_c,humidity_min_pct,humidity_mean_pct,humidity_max_pct",...rows().map(r=>[r.hour_utc,r.samples,r.temp_c.min,r.temp_c.mean,r.temp_c.max,r.humidity_pct.min,r.humidity_pct.mean,r.humidity_pct.max].join(","))];const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="inkbird-hourly.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});refresh();setInterval(refresh,60000);setInterval(render,60000);
 
-const UPGRADE_VERSION="office-climate-2026-12-03-v2";
+const UPGRADE_VERSION="office-climate-2026-12-03-v3";
 let archiveRows=[],outdoor=null,archiveOK=false;
 const timeKey=(value,opts)=>new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",...opts}).format(new Date(value));
 function localParts(value){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date(value));return Object.fromEntries(p.map(x=>[x.type,x.value]));}
@@ -95,4 +95,97 @@ function renderAdditional(){
  $("seasons").replaceChildren();for(const [s,rr] of [...seasons].reverse()){const tr=document.createElement("tr"),a=stats(rr,"temp_c"),b=stats(rr,"humidity_pct");for(const v of [s,rr.length,a.n,fmt(a.mean),fmt(b.mean)])addCell(tr,"td",String(v));$("seasons").append(tr);}
 }
 const previousExtended=renderExtended;renderExtended=function(){previousExtended();renderAdditional()};$("surface").addEventListener("input",renderAdditional);renderAdditional();
+
+// Adapted from simple-statistics/src/quantile_sorted.js, cc130a5adac67d13fe775d98739b6692aaee379a.
+// ISC License
+// 
+// Copyright (c) 2014, Tom MacWright
+// 
+// Permission to use, copy, modify, and/or distribute this software for any
+// purpose with or without fee is hereby granted, provided that the above
+// copyright notice and this permission notice appear in all copies.
+// 
+// THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+// REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+// INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+// LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+// OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+// PERFORMANCE OF THIS SOFTWARE.
+/**
+ * This is the internal implementation of quantiles: when you know
+ * that the order is sorted, you don't need to re-sort it, and the computations
+ * are faster.
+ *
+ * This implements the linear interpolation method (type=7 in R/numpy),
+ * which is the default in numpy.percentile and R's quantile.
+ *
+ * @param {Array<number>} x sample of one or more data points
+ * @param {number} p desired quantile: a number between 0 to 1, inclusive
+ * @returns {number} quantile value
+ * @throws {Error} if p ix outside of the range from 0 to 1
+ * @throws {Error} if x is empty
+ * @example
+ * quantileSorted([3, 6, 7, 8, 8, 9, 10, 13, 15, 16, 20], 0.5); // => 9
+ */
+function quantileSorted(x, p) {
+    // Use (n-1) * p for index, matching numpy's linear method (type=7)
+    const idx = (x.length - 1) * p;
+    if (x.length === 0) {
+        throw new Error("quantile requires at least one data point.");
+    } else if (p < 0 || p > 1) {
+        throw new Error("quantiles must be between 0 and 1");
+    } else if (p === 1) {
+        // If p is 1, directly return the last element
+        return x[x.length - 1];
+    } else if (p === 0) {
+        // If p is 0, directly return the first element
+        return x[0];
+    } else if (idx % 1 !== 0) {
+        // If idx is not integer, interpolate linearly between floor and ceil
+        const lower = Math.floor(idx);
+        const upper = Math.ceil(idx);
+        const fraction = idx - lower;
+        const lowerValue = x[lower];
+        const upperValue = x[upper];
+        const difference = upperValue - lowerValue;
+        if (
+            Number.isFinite(lowerValue) &&
+            Number.isFinite(upperValue) &&
+            !Number.isFinite(difference)
+        ) {
+            // Keep ordinary interpolation when subtraction is safe; finite
+            // extremes can overflow, so use a weighted average for those cases.
+            return lowerValue * (1 - fraction) + upperValue * fraction;
+        }
+        return lowerValue + fraction * difference;
+    } else {
+        // If idx is integer, type=7 returns the value at that index
+        return x[idx];
+    }
+}
+
+
+
+function renderBaseline(){
+ if(!data||localMode){for(const id of ["medianTemp","percentileTemp","periodDelta","periodCoverage","warmHours","baselineAnomaly","gapSummary"])$(id).textContent="Live data only";$("gapRows").replaceChildren();return;}
+ const size=Number($("baselineRange").value),end=Math.floor(Date.now()/3600000)*3600000,start=end-size*3600000,prev=start-size*3600000;
+ const map=new Map(combinedHours().filter(r=>Number.isInteger(r.samples)&&r.samples>0).map(r=>[Math.floor(Date.parse(r.hour_utc)/3600000)*3600000,r]));
+ const current=[],previous=[],gaps=[];let gap=null;
+ for(let t=prev;t<end;t+=3600000){const r=map.get(t);if(t<start){if(r)previous.push(r);continue;}if(r){current.push(r);gap=null;}else{if(!gap){gap={start:t,hours:0};gaps.push(gap);}gap.hours++;}}
+ const vals=current.map(r=>r.temp_c.mean).sort((a,b)=>a-b);
+ const median=vals.length?quantileSorted(vals,.5):NaN;
+ $("medianTemp").textContent=vals.length?fmt(median)+" °C":"—";
+ $("percentileTemp").textContent=vals.length>=5?fmt(quantileSorted(vals,.1))+"–"+fmt(quantileSorted(vals,.9))+" °C":"Insufficient";
+ const a=stats(current,"temp_c"),b=stats(previous,"temp_c");
+ $("periodDelta").textContent=current.length>=size*.75&&previous.length>=size*.75&&a&&b?((a.mean-b.mean>=0?"+":"")+fmt(a.mean-b.mean)+" °C"):"Insufficient";
+ $("periodCoverage").textContent="Current: "+current.length+"/"+size+" hours · previous: "+previous.length+"/"+size+" hours. Sample-weighted mean comparison.";
+ const raw=$("target").value.trim(),target=raw===""?NaN:Number(raw);
+ $("warmHours").textContent=Number.isFinite(target)&&target>=0&&target<=50?current.filter(r=>r.temp_c.mean>=target).length+" of "+current.length+" observed hourly means at or above "+fmt(target)+" °C.":"Enter a threshold from 0–50°C.";
+ const l=data.latest||{},age=Date.now()-Date.parse(l.observed_at_utc),deviations=vals.map(v=>Math.abs(v-median)).sort((a,b)=>a-b),mad=deviations.length?quantileSorted(deviations,.5):NaN;
+ $("baselineAnomaly").textContent=vals.length>=12&&Number.isFinite(l.temperature_c)&&age>=0&&age<=900000&&Number.isFinite(mad)&&mad>0?("Latest vs hourly baseline: "+fmt(Math.abs(l.temperature_c-median)/(1.4826*mad))+" robust scale units. Exploratory only; time of day is not adjusted."):"Robust anomaly baseline unavailable or insufficient.";
+ $("gapSummary").textContent=gaps.length+" missing interval(s) across "+(size-current.length)+" hours.";
+ $("gapRows").replaceChildren();for(const g of gaps.slice(-30).reverse()){const tr=document.createElement("tr");addCell(tr,"td",date(g.start)+" – "+date(g.start+g.hours*3600000));addCell(tr,"td",String(g.hours));$("gapRows").append(tr);}
+}
+const baselinePrevious=renderExtended;renderExtended=function(){baselinePrevious();renderBaseline()};$("baselineRange").addEventListener("change",renderBaseline);$("target").addEventListener("input",renderBaseline);renderBaseline();
 </script></body></html>
