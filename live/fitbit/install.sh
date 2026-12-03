@@ -3,6 +3,7 @@
 #   curl -fsSL https://claude-inkbird.vercel.app/fitbit | bash
 # Downloads tools/fitbit from the main branch of Parris-Tech-Services/DadlanControlCentre (GitHub's own
 # tarball) and runs its installer. curl avoids the "unidentified developer" block on downloaded .command files.
+# Nothing is published unless you opt in. Opting in makes a secret gist; the public repo copy needs a second yes.
 set -euo pipefail
 
 main() {

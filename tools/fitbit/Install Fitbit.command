@@ -29,5 +29,9 @@ mkdir -p "$HOME/Applications"
 RECONNECT="$HOME/Applications/Reconnect Fitbit.command"
 printf '#!/bin/bash\n"%s" "%s" connect\nread -r -p "Press Return to close..." _\n' "$PY" "$APP/fitbit_sync.py" > "$RECONNECT"
 chmod 700 "$RECONNECT"
+# A double-clickable "Fitbit Publishing" to switch between off, a secret gist and public. Spotlight finds it.
+PUBLISHING="$HOME/Applications/Fitbit Publishing.command"
+printf '#!/bin/bash\n"%s" "%s" publishing\nread -r -p "Press Return to close..." _\n' "$PY" "$APP/fitbit_sync.py" > "$PUBLISHING"
+chmod 700 "$PUBLISHING"
 
 "$PY" "$APP/fitbit_sync.py" setup
