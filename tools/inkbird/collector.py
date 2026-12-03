@@ -152,17 +152,21 @@ def _measured_statistics(rows):
     }
 
 
+def _time_coverage_10m(rows, start, end):
+    """Fraction of complete ten-minute buckets with an observation."""
+    first_bucket = (start + 599) // 600
+    end_bucket = end // 600
+    complete_buckets = max(0, end_bucket - first_bucket)
+    occupied = {row[0] // 600 for row in rows if first_bucket <= row[0] // 600 < end_bucket}
+    return round(100 * len(occupied) / complete_buckets, 1) if complete_buckets else None
+
+
 def summarise(connection, start, end):
     rows = connection.execute("SELECT ts,temp,humidity,battery FROM readings WHERE ts>=? AND ts<? ORDER BY ts", (start, end)).fetchall()
     expected = max(1, round((end - start) / SAMPLE_SECONDS))
     summary = {"start": _local_iso(start), "end": _local_iso(end), "samples": len(rows), "expected_samples": expected,
                "coverage_percent": round(min(100, 100 * len(rows) / expected), 1)}
-    # Count complete ten-minute buckets, independent of a change in sampling cadence.
-    first_bucket = (start + 599) // 600
-    end_bucket = end // 600
-    complete_buckets = max(0, end_bucket - first_bucket)
-    occupied = {row[0] // 600 for row in rows if first_bucket <= row[0] // 600 < end_bucket}
-    summary["time_coverage_10m_percent"] = round(100 * len(occupied) / complete_buckets, 1) if complete_buckets else None
+    summary["time_coverage_10m_percent"] = _time_coverage_10m(rows, start, end)
     summary["coverage_assumption"] = "Sample ratio assumes the current sampling interval throughout; mixed historical cadence may differ."
     if rows:
         summary.update(_measured_statistics(rows))
@@ -541,15 +545,28 @@ def _latest_reading(connection, now_epoch):
     return {"at": _local_iso(row[0]), "age_minutes": (now_epoch - row[0]) // 60, "temperature_c": row[1], "humidity_percent": row[2], "battery_percent": row[3]}
 
 
+def _stale_reading(latest):
+    return latest is None or latest["age_minutes"] > 15
+
+
+def _low_battery(latest):
+    return latest is not None and latest["battery_percent"] is not None and latest["battery_percent"] <= 20
+
+
+def _collector_alerts(latest):
+    alerts = []
+    if _stale_reading(latest):
+        alerts.append("STALE_OR_MISSING_READING")
+    if _low_battery(latest):
+        alerts.append("LOW_BATTERY")
+    return alerts
+
+
 def collector_status(connection, root, now_epoch):
     undelivered = connection.execute("SELECT period,attempts,last_error FROM delivery_attempts ORDER BY period").fetchall()
     coverage = summarise(connection, now_epoch - 86400, now_epoch)
     latest = _latest_reading(connection, now_epoch)
-    alerts = []
-    if latest is None or latest["age_minutes"] > 15:
-        alerts.append("STALE_OR_MISSING_READING")
-    if latest and latest["battery_percent"] is not None and latest["battery_percent"] <= 20:
-        alerts.append("LOW_BATTERY")
+    alerts = _collector_alerts(latest)
     return {
         "data_directory": str(root),
         "latest_reading": latest,
