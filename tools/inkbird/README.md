@@ -35,7 +35,7 @@ That downloads `tools/inkbird` from the `main` branch (GitHub's own tarball, abo
 1. Puts a private Python runtime (via uv) and the pinned packages in the data folder.
 2. Runs the full self-test on the Mac.
 3. Scans for the sensor and asks you to pick the reading that matches the Inkbird app.
-4. Offers the public feed. Pressing Return means yes.
+4. Offers the feed for AI agents. Pressing Return means yes, as a secret Gist. It checks the GitHub token works before saving it, and asks again if it doesn't.
 5. Takes a first reading and installs the five-minute LaunchAgent.
 6. **Checks that the background job itself can read Bluetooth**, and tells you if macOS blocked it.
 
@@ -116,7 +116,7 @@ Keep the Mac awake, logged in and within Bluetooth range. Display sleep is fine.
 | --- | --- |
 | `discover` | 30 s scan; lists decodable sensors and explains any that can't be logged |
 | `run` | One 20 s scan, stores the reading in its 5-minute slot, sends due reports |
-| `status` | JSON computed when you run it: latest reading and its age, 24 h coverage, last scan outcome (with model and signal strength), recent and undelivered reports |
+| `status` | JSON computed when you run it: latest reading and its age, 24 h coverage (share of 10-minute windows with a reading), last scan outcome (with model and signal strength), Gist feed health, recent and undelivered reports |
 | `export` | Writes the full history to `history.csv`, with dew point and vapour pressure deficit |
 | `backup` | Consistent, integrity-checked copy of the database into `backups/` |
 | `install` / `uninstall` | Add or remove the LaunchAgent. Uninstall keeps all data |
@@ -146,9 +146,11 @@ If `status.json` or Home Assistant fails, the error is logged and reports still 
 
 ## Public feed (opt-in)
 
-Set `"public_gist": {"enabled": true, "token": "..."}`, using a classic token with only the `gist` scope. The installer sets this up when you press Return at the feed prompt.
+Set `"public_gist": {"enabled": true, "token": "...", "visibility": "secret"}`, using a classic token with only the `gist` scope. The installer sets this up when you press Return at the feed prompt, and confirms the token can create a gist before saving it.
 
-The collector then keeps a public Gist (`inkbird.json`) linked to your GitHub account, which any AI agent can read at its raw URL. The file holds:
+`visibility` is `"secret"` (the installer's default: unlisted, not on your profile or in search, but readable by anyone with the link) or `"public"`. Configs without the setting keep a public Gist, as before. Changing it starts a new Gist, because GitHub can't change an existing Gist's visibility; `status` then lists the old Gist under `public_feed.old_public_gist_to_delete` so you can delete it.
+
+The collector then keeps the Gist (`inkbird.json`) in your GitHub account, which any AI agent can read at its raw URL. The file holds:
 
 - `about`: what the data is, its units, and when to treat it as stale.
 - `summary`: one line.
@@ -157,7 +159,9 @@ The collector then keeps a public Gist (`inkbird.json`) linked to your GitHub ac
 
 The Gist updates when there's a new reading, at most every 15 minutes. It publishes no battery level, location, device IDs or credentials.
 
-Anyone can read and copy that data. Gist revision history keeps about a 15-minute timeline. To stop, revoke the token and delete the Gist. Copies others have made may remain.
+Anyone with the link can read and copy that data, and a public Gist can also be found by search. Gist revision history keeps about a 15-minute timeline. To stop, revoke the token and delete the Gist. Copies others have made may remain.
+
+`status` shows the feed's link, visibility and last successful publish under `public_feed`. If publishing is failing it also shows when it started failing and the likely cause, for example a token without the `gist` scope.
 
 ## Data and recovery
 

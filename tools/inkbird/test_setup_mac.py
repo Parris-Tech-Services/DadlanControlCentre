@@ -26,10 +26,33 @@ class SetupTests(unittest.TestCase):
     def test_pressing_return_enables_the_public_feed_and_asks_for_a_token(self):
         config = {}
         with mock.patch("builtins.input", return_value=""), mock.patch.object(setup_mac, "getpass", return_value=" tok "), \
+                mock.patch.object(setup_mac.public_feed, "check_gist_token", return_value=None) as check, \
                 mock.patch.object(setup_mac.webbrowser, "open") as browser, redirect_stdout(StringIO()):
             setup_mac.configure_public_feed(config)
-        self.assertEqual(config["public_gist"], {"enabled": True, "token": "tok"})
+        self.assertEqual(config["public_gist"], {"enabled": True, "token": "tok", "visibility": "secret"})
+        check.assert_called_once_with("tok")
         self.assertIn("scopes=gist", browser.call_args.args[0])
+
+    def test_a_rejected_token_is_asked_for_again_and_never_saved(self):
+        config = {}
+        with mock.patch("builtins.input", return_value=""), mock.patch.object(setup_mac, "getpass", side_effect=["bad", "good"]), \
+                mock.patch.object(setup_mac.public_feed, "check_gist_token", side_effect=["no gist scope", None]), \
+                mock.patch.object(setup_mac.webbrowser, "open"), redirect_stdout(StringIO()) as out:
+            setup_mac.configure_public_feed(config)
+        self.assertEqual(config["public_gist"]["token"], "good")
+        self.assertIn("That token did not work: no gist scope", out.getvalue())
+
+    def test_three_rejected_tokens_stop_setup(self):
+        with mock.patch("builtins.input", return_value=""), mock.patch.object(setup_mac, "getpass", return_value="bad"), \
+                mock.patch.object(setup_mac.public_feed, "check_gist_token", return_value="no gist scope"), \
+                mock.patch.object(setup_mac.webbrowser, "open"), redirect_stdout(StringIO()), self.assertRaises(SystemExit):
+            setup_mac.configure_public_feed({})
+
+    def test_choosing_fully_public_keeps_the_existing_token(self):
+        config = {"public_gist": {"enabled": False, "token": "kept"}}
+        with mock.patch("builtins.input", side_effect=["", "y"]), redirect_stdout(StringIO()):
+            setup_mac.configure_public_feed(config)
+        self.assertEqual(config["public_gist"], {"enabled": True, "token": "kept", "visibility": "public"})
 
     def test_answering_no_removes_the_public_feed(self):
         config = {"public_gist": {"enabled": True, "token": "old"}}

@@ -328,6 +328,8 @@ class CollectAndStatusTests(TempRoot):
         self.assertEqual(status["latest_reading"]["age_minutes"], 30)
         self.assertEqual(status["last_scan"]["result"], "stored")
         self.assertEqual(status["undelivered_reports"], [{"period": "daily-2026-12-01", "attempts": 1, "last_error": "OSError"}])
+        self.assertEqual(status["last_24h_samples"], 1)
+        self.assertIsNone(status["public_feed"], "no feed configured")
 
 
 class SnapshotTests(TempRoot):
