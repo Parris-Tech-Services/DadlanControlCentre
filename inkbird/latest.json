@@ -2,39 +2,18 @@
  "schema": 2,
  "about": "Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every 2 minutes on a Mac and published about every 5 minutes. Times are UTC. 'recent' holds every individual reading from the last 24 hours; 'hours' holds 30 days of hourly aggregates. Dew point (°C) is calculated from temperature and humidity. If latest.observed_at_utc is more than 15 minutes old, the collector is offline and the reading is stale.",
  "model": "IBS-TH2 Plus",
- "summary": "Latest: 27.29 °C, 42.2 % RH at 2026-12-03T13:54:00+00:00.",
+ "summary": "Latest: 27.17 °C, 42.5 % RH at 2026-12-03T14:08:00+00:00.",
  "latest": {
-  "observed_at_utc": "2026-12-03T13:54:00+00:00",
-  "temperature_c": 27.29,
-  "humidity_percent": 42.2,
+  "observed_at_utc": "2026-12-03T14:08:00+00:00",
+  "temperature_c": 27.17,
+  "humidity_percent": 42.5,
   "dew_point_c": 13.32,
   "battery_percent": 100.0
  },
- "published_at_utc": "2026-12-03T13:54:50+00:00",
+ "published_at_utc": "2026-12-03T14:08:56+00:00",
  "interval": "hourly aggregates",
- "updated_hour_utc": "2026-12-03T13:00:00+00:00",
+ "updated_hour_utc": "2026-12-03T14:00:00+00:00",
  "recent": [
-  {
-   "observed_at_utc": "2026-12-02T13:55:00+00:00",
-   "temperature_c": 26.92,
-   "humidity_percent": 46.55,
-   "dew_point_c": 14.5,
-   "battery_percent": 100.0
-  },
-  {
-   "observed_at_utc": "2026-12-02T14:00:00+00:00",
-   "temperature_c": 26.86,
-   "humidity_percent": 46.52,
-   "dew_point_c": 14.44,
-   "battery_percent": 100.0
-  },
-  {
-   "observed_at_utc": "2026-12-02T14:05:00+00:00",
-   "temperature_c": 26.79,
-   "humidity_percent": 46.7,
-   "dew_point_c": 14.43,
-   "battery_percent": 100.0
-  },
   {
    "observed_at_utc": "2026-12-02T14:15:00+00:00",
    "temperature_c": 26.92,
@@ -2449,6 +2428,48 @@
    "humidity_percent": 42.2,
    "dew_point_c": 13.32,
    "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T13:56:00+00:00",
+   "temperature_c": 27.17,
+   "humidity_percent": 42.17,
+   "dew_point_c": 13.21,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T13:58:00+00:00",
+   "temperature_c": 27.41,
+   "humidity_percent": 42.32,
+   "dew_point_c": 13.48,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T14:00:00+00:00",
+   "temperature_c": 27.29,
+   "humidity_percent": 42.33,
+   "dew_point_c": 13.37,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T14:02:00+00:00",
+   "temperature_c": 27.16,
+   "humidity_percent": 42.4,
+   "dew_point_c": 13.28,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T14:06:00+00:00",
+   "temperature_c": 27.15,
+   "humidity_percent": 42.48,
+   "dew_point_c": 13.3,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-03T14:08:00+00:00",
+   "temperature_c": 27.17,
+   "humidity_percent": 42.5,
+   "dew_point_c": 13.32,
+   "battery_percent": 100.0
   }
  ],
  "hours": [
@@ -2874,18 +2895,33 @@
   },
   {
    "hour_utc": "2026-12-03T13:00:00+00:00",
-   "samples": 24,
+   "samples": 26,
    "temp_c": {
     "min": 27.15,
     "max": 27.41,
-    "mean": 27.27
+    "mean": 27.28
    },
    "humidity_pct": {
     "min": 40.83,
-    "max": 42.2,
-    "mean": 41.55
+    "max": 42.32,
+    "mean": 41.6
    },
-   "dew_point_c_mean": 13.07
+   "dew_point_c_mean": 13.09
+  },
+  {
+   "hour_utc": "2026-12-03T14:00:00+00:00",
+   "samples": 4,
+   "temp_c": {
+    "min": 27.15,
+    "max": 27.29,
+    "mean": 27.19
+   },
+   "humidity_pct": {
+    "min": 42.33,
+    "max": 42.5,
+    "mean": 42.43
+   },
+   "dew_point_c_mean": 13.32
   }
  ]
 }
