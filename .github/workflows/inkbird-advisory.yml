@@ -1,0 +1,20 @@
+name: Inkbird shared AntiSlop advisory
+on:
+  push:
+    paths:
+      - 'tools/inkbird/README.md'
+      - 'tools/inkbird/UPGRADE_PLAN.md'
+      - '.github/workflows/inkbird-advisory.yml'
+  pull_request:
+    paths:
+      - 'tools/inkbird/README.md'
+      - 'tools/inkbird/UPGRADE_PLAN.md'
+      - '.github/workflows/inkbird-advisory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation:
+    uses: Parris-Tech-Services/AntiSlop/.github/workflows/advisory.yml@07c436aaa523837584f8d20ebca6665a13acf106
+    with:
+      targets: '["tools/inkbird/README.md","tools/inkbird/UPGRADE_PLAN.md"]'
