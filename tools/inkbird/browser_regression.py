@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-HTML=(Path(__file__).resolve().parents[2]/"live/inkbird/dashboard.html").read_text()
+HTML=(Path(__file__).resolve().parents[2]/"live/inkbird/dashboard.html").read_text(encoding="utf-8")
 now=dt.datetime.now(dt.timezone.utc)
 stamp=lambda t:t.isoformat()
 def group(v): return {"min":v,"mean":v,"max":v}
@@ -12,6 +12,11 @@ hour=now.replace(minute=0,second=0,microsecond=0)
 hours=[{"hour_utc":stamp(hour-dt.timedelta(hours=i)),"samples":3,"temp_c":group(24+i%3),"humidity_pct":group(50)} for i in range(12, -1, -1)]
 recent=[{"observed_at_utc":stamp(now-dt.timedelta(minutes=i*5)),"temperature_c":25 if i<6 else 22,"humidity_percent":50} for i in range(12,-1,-1)]
 feed={"hours":hours,"recent":recent,"latest":{**recent[-1],"battery_percent":15},"published_at_utc":stamp(now)}
+backup_at=now-dt.timedelta(minutes=1)
+backup={"kind":"inkbird-collector","collector":{"role":"backup","version":"1.0.0","mode":"active","battery_percent":61,"on_ac":False,"rssi":-58,
+  "buffered_readings":2,"last_reading_at_utc":stamp(backup_at),"last_sync_at_utc":stamp(backup_at),"updated_at_utc":stamp(backup_at)},
+  "readings":[{"at":stamp(backup_at),"temperature_c":25.0,"humidity_percent":44.0,"battery_percent":15,"rssi":-58}],
+  "events":[{"at":stamp(now-dt.timedelta(minutes=40)),"type":"failover","detail":"primary silent 1300s"},{"at":stamp(now-dt.timedelta(minutes=5)),"type":"failback","detail":""}]}
 weather={"current":{"time":int(now.timestamp()),"temperature_2m":20,"relative_humidity_2m":45}}
 with sync_playwright() as p:
     browser=p.chromium.launch()
@@ -24,6 +29,7 @@ with sync_playwright() as p:
             if path.endswith("/feed.json"): body=feed
             elif path.endswith("/history.json"): body={"hours":hours}
             elif path.endswith("/outdoor.json"): body=weather
+            elif path.endswith("inkbird-collector-thinkpad.json"): body=backup
             elif path=="https://inkbird.test/":
                 return r.fulfill(status=200,content_type="text/html",body=HTML)
             else: return r.abort()
@@ -32,6 +38,13 @@ with sync_playwright() as p:
         page.goto("https://inkbird.test/")
         page.wait_for_function("document.querySelector('#battery').textContent.includes('15%')")
         page.wait_for_function("document.querySelector('#outtemp').textContent.includes('20.0')")
+        # Collectors panel: availability, battery, signal, version and failover history (headline switching is tested below).
+        page.wait_for_function("document.querySelector('#colRows').textContent.includes('ThinkPad')")
+        rows=page.locator("#colRows").inner_text()
+        assert "61% laptop" in rows and "on battery" in rows and "-58 dBm" in rows and "1.0.0" in rows, rows
+        assert "Handed back to iMac" in page.locator("#colEvents").inner_text()
+        assert "Took over" in page.locator("#colEvents").inner_text()
+        assert "iMac" in page.locator("#colActive").inner_text()  # both live: the primary stays the active collector
         assert "Low battery" in page.locator("#healthnote").inner_text()
         assert "Unusual change" in page.locator("#anomaly").inner_text()
         assert page.locator("#heatmap tr").count()>=2
@@ -67,4 +80,18 @@ with sync_playwright() as p:
         assert not errors,errors
         print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
         page.close()
+    # Takeover view: the iMac has been silent for two hours, so the ThinkPad must show as the active collector.
+    stale=now-dt.timedelta(hours=2)
+    old_recent=[{"observed_at_utc":stamp(stale-dt.timedelta(minutes=i*5)),"temperature_c":25,"humidity_percent":50} for i in range(6,-1,-1)]
+    feed={**feed,"recent":old_recent,"latest":{**old_recent[-1],"battery_percent":15},"published_at_utc":stamp(stale)}
+    page=browser.new_page(viewport={"width":1280,"height":900})
+    errors=[]
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    page.route("**/*",route)
+    page.goto("https://inkbird.test/")
+    page.wait_for_function("document.querySelector('#colActive').textContent.includes('ThinkPad')")
+    assert "Not reporting" in page.locator("#colRows tr").nth(0).inner_text()
+    assert "44.0" in page.locator("#rh").inner_text()
+    assert not errors,errors
+    print("Chromium takeover view (iMac silent, ThinkPad active): PASS")
     browser.close()

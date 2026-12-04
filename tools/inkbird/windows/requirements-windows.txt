@@ -1,0 +1,10 @@
+# Windows backup collector. Same BLE stack as the Mac collector (requirements.txt), plus Windows-only needs.
+# Versions verified on Windows 10 / Python 3.14 with a ThinkPad (Intel Wireless Bluetooth), 4 Dec 2026.
+bleak==3.1.0
+habluetooth==7.2.2
+inkbird-ble==1.7.1
+cryptography==48.0.1
+# Windows has no system time-zone database; collector.py needs Australia/Sydney.
+tzdata
+# Secrets live in Windows Credential Manager (DPAPI), never in config files or GitHub.
+keyring==25.7.0
