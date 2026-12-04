@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "project": "dadlan-inkbird",
+  "projectId": "prj_RCX4lPWTbOh9kZzYAok6bU97waTp",
+  "referenceDeployment": "dpl_4G9dacC3L8YvHE1KLsBMYau9vceW",
+  "sourceCommit": "43322f4b5ffdf19e23e9639b1a77a8f98fb01841",
+  "files": [
+    {
+      "file": "api/google-health/[action].js",
+      "sha": "e48f4f732875b7fed711987193fc703b5106aed6"
+    },
+    {
+      "file": "fitbit-connect.html",
+      "sha": "a8c307ca1910f8b760c04a2ca1b29eeaeca7e0ac"
+    },
+    {
+      "file": "fitbit-feed.html",
+      "sha": "dc091f64dbb7a0a5b41cfe5829520e5f0aff63d1"
+    },
+    {
+      "file": "fitbit-install.sh",
+      "sha": "5558eb32fd2672281985aa03bec9732a2da71533"
+    },
+    {
+      "file": "index.html",
+      "sha": "ebbe8aeaf52a479ebf2e725e1b39b2dc703f24cb"
+    },
+    {
+      "file": "install.sh",
+      "sha": "205e544185d3229ad45b1851457c6238fa73068a"
+    },
+    {
+      "file": "setup/index.html",
+      "sha": "1cab535747b78598f3fb3a3eb0832bccef92a73f"
+    },
+    {
+      "file": "vercel.json",
+      "sha": "47e1f8c410f54dc8fc1e6e4fea2d0cb2aae2ecd8"
+    }
+  ],
+  "notes": "Vercel source file UIDs are content references for reproducing this existing deployment with the same project and account. Do not include compiled out/ entries. No secrets or environment values. For future reviewed dashboard changes replace only index.html with the exact Git commit's dashboard.html; retain other file digests unless explicitly reviewed and changed."
+}
