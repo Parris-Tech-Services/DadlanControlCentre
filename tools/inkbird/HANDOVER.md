@@ -74,8 +74,8 @@ Updated 4 December 2026 (Australia/Sydney).
 
 ### Original Blitzortung discovery
 
-- Searched indexed code in the Parris-Tech-Services GitHub organization for `Blitzortung`, `lightning tracker`, `Blitzortung relay`, and `lightning ingestion endpoint`.
-- Results point to `JoshHub/docs/API_GATEWAY.md` (public map link), `JoshHub/src/features/dubbo-iot/regional-networks.ts` (catalogue status `PERMISSION_REQUIRED`, public map only, raw participant access/server required), and this handover/project-state documentation. No original relay URL, authenticated raw endpoint, or ingestion service was found in indexed organization code. Do not invent a websocket/API. Next search owner-accessible/private repos and existing deployment configuration when the original repo or relay is identified.
+- Searched indexed code in the Parris-Tech-Services GitHub organization and the owner's indexed JoshDashboard4/JoshMemory repositories for Blitzortung, lightning tracker, relay and ingestion endpoint terms.
+- Results point to `JoshHub/docs/API_GATEWAY.md` (public map link), `JoshHub/src/features/dubbo-iot/regional-networks.ts` (catalogue status `PERMISSION_REQUIRED`, public map only, raw participant access/server required), and existing handover records. No original relay URL, authenticated raw endpoint, or ingestion service was found in the indexed repositories checked. Do not invent a websocket/API. Next search additional owner-accessible repositories and existing deployments/configuration when the original tracker name or relay host is identified.
 
 ### Exact deployment and verification commands
 
