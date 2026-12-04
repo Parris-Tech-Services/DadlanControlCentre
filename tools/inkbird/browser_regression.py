@@ -13,7 +13,7 @@ hours=[{"hour_utc":stamp(hour-dt.timedelta(hours=i)),"samples":3,"temp_c":group(
 recent=[{"observed_at_utc":stamp(now-dt.timedelta(minutes=i*5)),"temperature_c":25 if i<6 else 22,"humidity_percent":50} for i in range(12,-1,-1)]
 feed={"hours":hours,"recent":recent,"latest":{**recent[-1],"battery_percent":15},"published_at_utc":stamp(now)}
 backup_at=now-dt.timedelta(minutes=1)
-backup={"kind":"inkbird-collector","collector":{"role":"backup","version":"1.0.0","mode":"active","battery_percent":61,"on_ac":False,"rssi":-58,
+backup={"kind":"inkbird-collector","collector":{"role":"backup","version":"1.0.0","mode":"standby","battery_percent":61,"on_ac":False,"rssi":-58,
   "buffered_readings":2,"last_reading_at_utc":stamp(backup_at),"last_sync_at_utc":stamp(backup_at),"updated_at_utc":stamp(backup_at)},
   "readings":[{"at":stamp(backup_at),"temperature_c":25.0,"humidity_percent":44.0,"battery_percent":15,"rssi":-58}],
   "events":[{"at":stamp(now-dt.timedelta(minutes=40)),"type":"failover","detail":"primary silent 1300s"},{"at":stamp(now-dt.timedelta(minutes=5)),"type":"failback","detail":""}]}
@@ -81,6 +81,7 @@ with sync_playwright() as p:
         print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
         page.close()
     # Takeover view: the iMac has been silent for two hours, so the ThinkPad must show as the active collector.
+    backup["collector"]["mode"]="active"
     stale=now-dt.timedelta(hours=2)
     old_recent=[{"observed_at_utc":stamp(stale-dt.timedelta(minutes=i*5)),"temperature_c":25,"humidity_percent":50} for i in range(6,-1,-1)]
     feed={**feed,"recent":old_recent,"latest":{**old_recent[-1],"battery_percent":15},"published_at_utc":stamp(stale)}

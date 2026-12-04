@@ -3,15 +3,15 @@
   One-step installer for the DadLAN Inkbird backup collector on Windows (per-user, no administrator needed).
 
 .EXAMPLE
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://parris-tech-services.github.io/DadlanControlCentre/inkbird/windows/install.ps1 | iex"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows/install.ps1 | iex"
 
   Parameters can be passed by saving the script first:
-    irm <url> -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1 -SensorId 49:26:07:24:02:DC
+    irm <url> -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1 -SensorId aa:bb:cc:dd:ee:ff
 #>
 param(
   [string]$SensorId,
   [string]$Token,                 # GitHub token with ONLY the 'gist' scope. Stored in Windows Credential Manager.
-  [string]$BaseUrl = 'https://parris-tech-services.github.io/DadlanControlCentre/inkbird/windows',
+  [string]$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows',
   [string]$Root = (Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdBackup'),
   [switch]$LidCloseDoNothing,     # keep running with the lid shut (changes the Windows power plan; undone by uninstall)
   [switch]$NoStart

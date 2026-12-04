@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urljoin
 
-MANIFEST_URL = "https://parris-tech-services.github.io/DadlanControlCentre/inkbird/windows/manifest.json"
+MANIFEST_URL = "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows/manifest.json"
 PROBATION_SECONDS = 1200
 HEALTHY_CYCLES = 2
 KEEP_VERSIONS = 2

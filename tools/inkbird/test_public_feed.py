@@ -1,3 +1,4 @@
+from contextlib import closing
 import datetime as dt
 import json
 import tempfile
@@ -11,7 +12,7 @@ class PublicFeedTests(unittest.TestCase):
     def test_public_feed_is_aggregate_only_and_opt_in(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            with collector.open_db(root) as c:
+            with closing(collector.open_db(root)) as c:
                 now=dt.datetime(2026,12,2,10,1,tzinfo=dt.timezone.utc)
                 collector.store_reading(c,int(now.timestamp())-60,29.95,39.71,100)
                 data=public_feed.payload(c,now,collector.ZONE)
@@ -23,7 +24,7 @@ class PublicFeedTests(unittest.TestCase):
     def test_public_publish_receipt(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            with collector.open_db(root) as c:
+            with closing(collector.open_db(root)) as c:
                 now=dt.datetime(2026,12,2,10,1,tzinfo=dt.timezone.utc)
                 collector.store_reading(c,int(now.timestamp())-60,20,40,100)
                 config={"public_gist":{"enabled":True,"token":"fake-test-token"}}
@@ -43,7 +44,7 @@ class LatestReadingFeedTests(unittest.TestCase):
         return url, request.call_count
 
     def test_feed_carries_latest_reading_for_agents(self):
-        with tempfile.TemporaryDirectory() as d, collector.open_db(Path(d)) as c:
+        with tempfile.TemporaryDirectory() as d, closing(collector.open_db(Path(d))) as c:
             now = dt.datetime(2026, 12, 2, 10, 1, tzinfo=dt.timezone.utc)
             collector.store_reading(c, int(now.timestamp()) - 60, 23.456, 51.0, 88)
             data = public_feed.payload(c, now, collector.ZONE)
@@ -54,7 +55,7 @@ class LatestReadingFeedTests(unittest.TestCase):
             self.assertEqual(data["recent"], [data["latest"]])
 
     def test_recent_keeps_only_the_last_24_hours(self):
-        with tempfile.TemporaryDirectory() as d, collector.open_db(Path(d)) as c:
+        with tempfile.TemporaryDirectory() as d, closing(collector.open_db(Path(d))) as c:
             now = dt.datetime(2026, 12, 2, 10, 1, tzinfo=dt.timezone.utc)
             collector.store_reading(c, int(now.timestamp()) - 86400 - 120, 20, 40)
             collector.store_reading(c, int(now.timestamp()) - 120, 21, 41)
@@ -64,7 +65,7 @@ class LatestReadingFeedTests(unittest.TestCase):
             self.assertIn("dew_point_c_mean", data["hours"][0])
 
     def test_republishes_new_readings_at_most_every_5_minutes(self):
-        with tempfile.TemporaryDirectory() as d, collector.open_db(Path(d)) as c:
+        with tempfile.TemporaryDirectory() as d, closing(collector.open_db(Path(d))) as c:
             root, config = Path(d), {"public_gist": {"enabled": True, "token": "fake"}}
             start = dt.datetime(2026, 12, 2, 10, 0, 30, tzinfo=dt.timezone.utc)
             collector.store_reading(c, int(start.timestamp()) - 30, 20, 40)

@@ -8,13 +8,14 @@ import asyncio
 import datetime as dt
 import importlib.util
 import json
+import os
 import plistlib
 import sqlite3
 import tempfile
 import unittest
 from contextlib import closing, redirect_stderr, redirect_stdout
 from io import StringIO
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from unittest import mock
 
 import collector
@@ -253,12 +254,30 @@ class ConfigTests(unittest.TestCase):
     VALID = {"sensor_id": MAC_UUID, "ai": {"api_key": "k"},
              "smtp": {"host": "smtp.gmail.com", "port": 465, "username": "u", "password": "p", "from": "a@x", "to": "b@x"}}
 
+    def setUp(self):
+        self.config_modes = {}
+        if os.name == "nt":
+            real_stat = Path.stat
+
+            def posix_fixture_stat(path, *args, **kwargs):
+                result = real_stat(path, *args, **kwargs)
+                if path in self.config_modes:
+                    return os.stat_result((self.config_modes[path], *result[1:]))
+                return result
+
+            patch = mock.patch.object(Path, "stat", posix_fixture_stat)
+            patch.start()
+            self.addCleanup(patch.stop)
+
     def write(self, config, mode=0o600):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         path = Path(tmp.name) / "config.json"
         path.write_text(config if isinstance(config, str) else json.dumps(config))
-        path.chmod(mode)
+        if os.name == "nt":
+            self.config_modes[path] = 0o100000 | mode
+        else:
+            path.chmod(mode)
         return Path(tmp.name)
 
     def test_valid_config_loads(self):
@@ -349,6 +368,7 @@ class LaunchAgentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.object(collector.Path, "home", return_value=Path(tmp)), \
                 mock.patch.object(collector, "_require_scanner_dependencies"), \
+                mock.patch.object(collector.os, "getuid", return_value=501, create=True), \
                 mock.patch.object(collector.subprocess, "run") as run, redirect_stdout(StringIO()):
             collector.install_launch_agent(Path(tmp) / "data")
             plist = Path(tmp) / "Library/LaunchAgents/au.dadlan.inkbird.plist"
@@ -358,7 +378,7 @@ class LaunchAgentTests(unittest.TestCase):
                 collector.install_launch_agent(Path(tmp) / "data")
 
     def test_launch_agent_runs_every_two_minutes_with_private_logs(self):
-        spec = collector.launch_agent_spec(Path("/data"), "/venv/bin/python", "/repo/collector.py")
+        spec = collector.launch_agent_spec(PurePosixPath("/data"), "/venv/bin/python", "/repo/collector.py")
         self.assertEqual(spec["ProgramArguments"], ["/venv/bin/python", "/repo/collector.py", "run", "--root", "/data"])
         self.assertEqual((spec["StartInterval"], spec["RunAtLoad"]), (120, True))
         self.assertEqual(spec["StandardErrorPath"], "/data/collector-error.log")
