@@ -1,6 +1,7 @@
-"""Real Chromium browser regression with synthetic feed responses. No private data."""
+"""Cross-browser regression with synthetic feed responses. No private data."""
 import datetime as dt
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -19,7 +20,10 @@ backup={"kind":"inkbird-collector","collector":{"role":"backup","version":"1.0.0
   "events":[{"at":stamp(now-dt.timedelta(minutes=40)),"type":"failover","detail":"primary silent 1300s"},{"at":stamp(now-dt.timedelta(minutes=5)),"type":"failback","detail":""}]}
 weather={"current":{"time":int(now.timestamp()),"temperature_2m":20,"relative_humidity_2m":45}}
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    engine=os.environ.get('INKBIRD_BROWSER','chromium')
+    if engine not in ('chromium','firefox','webkit'):
+        raise ValueError('Unsupported browser engine')
+    browser=getattr(p,engine).launch()
     for width in (390,1280):
         page=browser.new_page(viewport={"width":width,"height":900})
         errors=[]
@@ -92,7 +96,7 @@ with sync_playwright() as p:
         assert audit["states"].count("backup")==2
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
         assert not errors,errors
-        print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
+        print(f"{engine} synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
         page.close()
     # Takeover view: the iMac has been silent for two hours, so the ThinkPad must show as the active collector.
     backup["collector"]["mode"]="active"
@@ -108,5 +112,21 @@ with sync_playwright() as p:
     assert "Not reporting" in page.locator("#colRows tr").nth(0).inner_text()
     assert "44.0" in page.locator("#rh").inner_text()
     assert not errors,errors
-    print("Chromium takeover view (iMac silent, ThinkPad active): PASS")
+    print(f"{engine} takeover view (iMac silent, ThinkPad active): PASS")
+    page.close()
+    # No successful feed: neither failed endpoint may be presented as live observations.
+    page=browser.new_page(viewport={"width":390,"height":900})
+    errors=[]
+    page.on("pageerror",lambda error:errors.append(str(error)))
+    def unavailable(r):
+        if r.request.url.split("?",1)[0]=="https://inkbird.test/":
+            return r.fulfill(status=200,content_type="text/html",body=HTML)
+        return r.fulfill(status=503,content_type="text/plain",body="Synthetic unavailable")
+    page.route("**/*",unavailable)
+    page.goto("https://inkbird.test/")
+    page.wait_for_function("document.querySelector('#error').textContent.includes('Feed unavailable')")
+    assert "Unavailable" in page.locator("#state").inner_text()
+    assert page.locator("#continuityStrip span").count()==0
+    assert not errors,errors
+    print(f"{engine} both feeds unavailable: PASS")
     browser.close()
