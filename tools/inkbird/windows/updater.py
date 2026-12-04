@@ -7,7 +7,7 @@ Layout under the data root:
   current.json                      {"version", "previous", "state": "good"|"probation", "since", "bad": [...]}
 
 Trust model: a release is accepted only if its zip matches the SHA-256 in a manifest fetched over HTTPS from
-the project's GitHub Pages site (built by CI from main), its own self-test passes, and, after switching to it,
+the canonical repository's Windows release directory, its own self-test passes, and, after switching to it,
 it completes healthy scan cycles. Otherwise the previous version is restored and the bad version is never retried.
 """
 import hashlib
@@ -107,10 +107,13 @@ def stage_and_switch(root, python, state, version, blob, tester, clock):
                 state.setdefault("bad", []).append(version)
                 save_current(root, state)
                 return "selftest_failed"
+            shutil.rmtree(target, ignore_errors=True)
+            # On Windows a rename preserves the restricted ACL of the temporary
+            # directory. Copy into versions so the limited scheduled task inherits
+            # the same per-user permissions as every other installed release.
+            shutil.copytree(staging, target)
         except Exception:
             return "invalid_release"
-        shutil.rmtree(target, ignore_errors=True)
-        shutil.move(str(staging), str(target))
     save_current(root, {"version": version, "previous": state["version"], "state": "probation",
                         "since": int(clock()), "bad": state.get("bad", [])})
     return "switched"
