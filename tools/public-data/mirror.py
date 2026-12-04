@@ -99,16 +99,15 @@ def prefer_prior_hour(row, previous):
         previous.get("source") != "thinkpad" or previous["samples"] > row["samples"])
 
 
-def keep_recovery(row, prior):
-    """Preserve a derived supplement while the original primary summary is unchanged.
+def same_primary(row, prior):
+    return (row.get("source", "imac") == "imac"
+            and all(row.get(k) == prior.get(k) for k in ("samples", "temp_c", "humidity_pct")))
 
-    If the primary hour is later revised, its old overlap assessment is no
-    longer valid. Do not carry it into the revised hour.
-    """
+
+def keep_recovery(row, prior):
+    """Retain historical supplements only with unchanged primary statistics."""
     recovery = prior.get("recovery")
-    if not recovery or row.get("source", "imac") != "imac":
-        return row
-    if not all(row.get(k) == prior.get(k) for k in ("samples", "temp_c", "humidity_pct")):
+    if not recovery or not same_primary(row, prior):
         return row
     if row.get("recovery", {}).get("backup_samples", 0) >= recovery.get("backup_samples", 0):
         return row

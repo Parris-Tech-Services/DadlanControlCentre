@@ -83,50 +83,50 @@ def hourly_groups(rows):
     return result
 
 
-def primary_matches(hour, rows):
-    """All primary samples must be present in the rolling raw window.
+def close_number(actual, expected):
+    return finite_number(expected) and abs(actual-expected) <= .0100001
 
-    The feed rounds each reading and aggregate separately to two decimal
-    places; allow one hundredth of rounding difference.
-    """
-    if not rows or hour.get("samples") != len(rows):
-        return False
-    for field, key in (("temp_c", "temperature_c"), ("humidity_pct", "humidity_percent")):
-        actual = summary([r[key] for r in rows])
-        expected = hour.get(field, {})
-        if not all(finite_number(expected.get(k)) and abs(actual[k]-expected[k]) <= .0100001
-                   for k in ("min", "max", "mean")):
-            return False
-    return True
+
+def metric_matches(rows, key, expected):
+    actual = summary([r[key] for r in rows])
+    return all(close_number(actual[k], expected.get(k)) for k in ("min", "max", "mean"))
+
+
+def primary_matches(hour, rows):
+    """Match every primary sample and allow 0.01 independent rounding."""
+    return (bool(rows) and hour.get("samples") == len(rows)
+            and metric_matches(rows, "temperature_c", hour.get("temp_c", {}))
+            and metric_matches(rows, "humidity_percent", hour.get("humidity_pct", {})))
+
+
+def eligible_hour(hour, raw, at, end):
+    return (at + 3600 <= end and hour.get("source") == "imac"
+            and primary_matches(hour, raw))
+
+
+def recovery_summary(at, raw, backup):
+    supplement = aggregate(at, backup)
+    combined = aggregate(at, raw + backup)
+    return {
+        "method": "verified-primary-membership-and-empty-five-minute-slots",
+        "primary_samples": len(raw),
+        "backup_samples": len(backup),
+        "backup": {k: supplement[k] for k in ("temp_c", "humidity_pct")},
+        "combined": {k: combined[k] for k in ("samples", "temp_c", "humidity_pct")},
+    }
 
 
 def add_partial_recovery(hours, primary_rows, backup_rows, published_at):
-    """Attach separate backup and combined statistics, never replace primary.
-
-    Only completed hours with fully reconciled primary raw membership can
-    qualify. The caller already excluded backup samples in primary slots.
-    No new individual timestamps are stored in the permanent hourly archive.
-    """
+    """Separate recovery only for completed hours with verified raw membership."""
     end = timestamp(published_at)
     if end is None:
         return
     primary_groups = hourly_groups(primary_rows)
     for at, rows in hourly_groups(backup_rows).items():
-        if at + 3600 > end or at not in hours:
-            continue
-        hour = hours[at]
         raw = primary_groups.get(at, [])
-        if hour.get("source") != "imac" or not primary_matches(hour, raw):
-            continue
-        supplement = aggregate(at, rows)
-        combined = aggregate(at, raw + rows)
-        hour["recovery"] = {
-            "method": "verified-primary-membership-and-empty-five-minute-slots",
-            "primary_samples": len(raw),
-            "backup_samples": len(rows),
-            "backup": {k: supplement[k] for k in ("temp_c", "humidity_pct")},
-            "combined": {k: combined[k] for k in ("samples", "temp_c", "humidity_pct")},
-        }
+        hour = hours.get(at, {})
+        if eligible_hour(hour, raw, at, end):
+            hour["recovery"] = recovery_summary(at, raw, rows)
 
 
 def indexed_hours(rows):
