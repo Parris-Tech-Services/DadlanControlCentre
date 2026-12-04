@@ -1,11 +1,11 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-04T07:23:19+00:00",
+ "updated_from_feed_at_utc": "2026-12-04T07:30:23+00:00",
  "fields": {},
  "hours": [
   {
-   "hour_utc": "2026-12-02T09:00:00+00:00",
+   "hour_utc": "2026-12-02T09:00:00Z",
    "samples": 8,
    "temp_c": {
     "min": 27.14,
@@ -17,10 +17,11 @@
     "max": 37.32,
     "mean": 36.4
    },
-   "dew_point_c_mean": 11.33
+   "dew_point_c_mean": 11.33,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T10:00:00+00:00",
+   "hour_utc": "2026-12-02T10:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.72,
@@ -32,10 +33,11 @@
     "max": 37.98,
     "mean": 36.21
    },
-   "dew_point_c_mean": 10.64
+   "dew_point_c_mean": 10.64,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T11:00:00+00:00",
+   "hour_utc": "2026-12-02T11:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.72,
@@ -47,10 +49,11 @@
     "max": 42.08,
     "mean": 40.3
    },
-   "dew_point_c_mean": 12.28
+   "dew_point_c_mean": 12.28,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T12:00:00+00:00",
+   "hour_utc": "2026-12-02T12:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.79,
@@ -62,10 +65,11 @@
     "max": 45.1,
     "mean": 43.86
    },
-   "dew_point_c_mean": 13.61
+   "dew_point_c_mean": 13.61,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T13:00:00+00:00",
+   "hour_utc": "2026-12-02T13:00:00Z",
    "samples": 12,
    "temp_c": {
     "min": 26.78,
@@ -77,10 +81,11 @@
     "max": 46.55,
     "mean": 45.99
    },
-   "dew_point_c_mean": 14.31
+   "dew_point_c_mean": 14.31,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T14:00:00+00:00",
+   "hour_utc": "2026-12-02T14:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.72,
@@ -92,10 +97,11 @@
     "max": 47.34,
     "mean": 46.92
    },
-   "dew_point_c_mean": 14.57
+   "dew_point_c_mean": 14.57,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T15:00:00+00:00",
+   "hour_utc": "2026-12-02T15:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.6,
@@ -107,10 +113,11 @@
     "max": 47.64,
     "mean": 47.52
    },
-   "dew_point_c_mean": 14.62
+   "dew_point_c_mean": 14.62,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T16:00:00+00:00",
+   "hour_utc": "2026-12-02T16:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.41,
@@ -122,10 +129,11 @@
     "max": 47.82,
     "mean": 47.69
    },
-   "dew_point_c_mean": 14.57
+   "dew_point_c_mean": 14.57,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T17:00:00+00:00",
+   "hour_utc": "2026-12-02T17:00:00Z",
    "samples": 12,
    "temp_c": {
     "min": 26.12,
@@ -137,10 +145,11 @@
     "max": 47.88,
     "mean": 47.69
    },
-   "dew_point_c_mean": 14.41
+   "dew_point_c_mean": 14.41,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T18:00:00+00:00",
+   "hour_utc": "2026-12-02T18:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.04,
@@ -152,10 +161,11 @@
     "max": 48.34,
     "mean": 48.09
    },
-   "dew_point_c_mean": 14.33
+   "dew_point_c_mean": 14.33,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T19:00:00+00:00",
+   "hour_utc": "2026-12-02T19:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 25.91,
@@ -167,10 +177,11 @@
     "max": 48.76,
     "mean": 48.53
    },
-   "dew_point_c_mean": 14.34
+   "dew_point_c_mean": 14.34,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T20:00:00+00:00",
+   "hour_utc": "2026-12-02T20:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 25.92,
@@ -182,10 +193,11 @@
     "max": 48.93,
     "mean": 48.63
    },
-   "dew_point_c_mean": 14.4
+   "dew_point_c_mean": 14.4,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T21:00:00+00:00",
+   "hour_utc": "2026-12-02T21:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 25.91,
@@ -197,10 +209,11 @@
     "max": 49.68,
     "mean": 46.01
    },
-   "dew_point_c_mean": 13.65
+   "dew_point_c_mean": 13.65,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T22:00:00+00:00",
+   "hour_utc": "2026-12-02T22:00:00Z",
    "samples": 12,
    "temp_c": {
     "min": 26.22,
@@ -212,10 +225,11 @@
     "max": 44.92,
     "mean": 44.82
    },
-   "dew_point_c_mean": 13.62
+   "dew_point_c_mean": 13.62,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-02T23:00:00+00:00",
+   "hour_utc": "2026-12-02T23:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 26.92,
@@ -227,10 +241,11 @@
     "max": 45.14,
     "mean": 45.0
    },
-   "dew_point_c_mean": 14.29
+   "dew_point_c_mean": 14.29,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T00:00:00+00:00",
+   "hour_utc": "2026-12-03T00:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 27.67,
@@ -242,10 +257,11 @@
     "max": 45.31,
     "mean": 45.2
    },
-   "dew_point_c_mean": 15.0
+   "dew_point_c_mean": 15.0,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T01:00:00+00:00",
+   "hour_utc": "2026-12-03T01:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 28.3,
@@ -257,10 +273,11 @@
     "max": 45.29,
     "mean": 45.16
    },
-   "dew_point_c_mean": 15.5
+   "dew_point_c_mean": 15.5,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T02:00:00+00:00",
+   "hour_utc": "2026-12-03T02:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 28.93,
@@ -272,10 +289,11 @@
     "max": 45.36,
     "mean": 44.72
    },
-   "dew_point_c_mean": 15.92
+   "dew_point_c_mean": 15.92,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T03:00:00+00:00",
+   "hour_utc": "2026-12-03T03:00:00Z",
    "samples": 12,
    "temp_c": {
     "min": 29.43,
@@ -287,10 +305,11 @@
     "max": 44.36,
     "mean": 44.11
    },
-   "dew_point_c_mean": 16.28
+   "dew_point_c_mean": 16.28,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T04:00:00+00:00",
+   "hour_utc": "2026-12-03T04:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 29.3,
@@ -302,10 +321,11 @@
     "max": 43.63,
     "mean": 38.39
    },
-   "dew_point_c_mean": 14.02
+   "dew_point_c_mean": 14.02,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T05:00:00+00:00",
+   "hour_utc": "2026-12-03T05:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 29.69,
@@ -317,10 +337,11 @@
     "max": 37.6,
     "mean": 37.18
    },
-   "dew_point_c_mean": 13.81
+   "dew_point_c_mean": 13.81,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T06:00:00+00:00",
+   "hour_utc": "2026-12-03T06:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 30.0,
@@ -332,10 +353,11 @@
     "max": 37.25,
     "mean": 37.13
    },
-   "dew_point_c_mean": 13.87
+   "dew_point_c_mean": 13.87,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T07:00:00+00:00",
+   "hour_utc": "2026-12-03T07:00:00Z",
    "samples": 11,
    "temp_c": {
     "min": 28.95,
@@ -347,10 +369,11 @@
     "max": 35.36,
     "mean": 34.36
    },
-   "dew_point_c_mean": 12.02
+   "dew_point_c_mean": 12.02,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T08:00:00+00:00",
+   "hour_utc": "2026-12-03T08:00:00Z",
    "samples": 20,
    "temp_c": {
     "min": 27.73,
@@ -362,10 +385,11 @@
     "max": 35.39,
     "mean": 34.57
    },
-   "dew_point_c_mean": 11.22
+   "dew_point_c_mean": 11.22,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T09:00:00+00:00",
+   "hour_utc": "2026-12-03T09:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 27.45,
@@ -377,10 +401,11 @@
     "max": 36.84,
     "mean": 35.47
    },
-   "dew_point_c_mean": 11.03
+   "dew_point_c_mean": 11.03,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T10:00:00+00:00",
+   "hour_utc": "2026-12-03T10:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 27.48,
@@ -392,10 +417,11 @@
     "max": 37.26,
     "mean": 36.92
    },
-   "dew_point_c_mean": 11.63
+   "dew_point_c_mean": 11.63,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T11:00:00+00:00",
+   "hour_utc": "2026-12-03T11:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 27.36,
@@ -407,10 +433,11 @@
     "max": 38.66,
     "mean": 37.6
    },
-   "dew_point_c_mean": 11.77
+   "dew_point_c_mean": 11.77,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T12:00:00+00:00",
+   "hour_utc": "2026-12-03T12:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 27.29,
@@ -422,10 +449,11 @@
     "max": 40.87,
     "mean": 39.73
    },
-   "dew_point_c_mean": 12.52
+   "dew_point_c_mean": 12.52,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T13:00:00+00:00",
+   "hour_utc": "2026-12-03T13:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 27.15,
@@ -437,10 +465,11 @@
     "max": 42.32,
     "mean": 41.6
    },
-   "dew_point_c_mean": 13.09
+   "dew_point_c_mean": 13.09,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T14:00:00+00:00",
+   "hour_utc": "2026-12-03T14:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 27.04,
@@ -452,10 +481,11 @@
     "max": 43.32,
     "mean": 42.84
    },
-   "dew_point_c_mean": 13.43
+   "dew_point_c_mean": 13.43,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T15:00:00+00:00",
+   "hour_utc": "2026-12-03T15:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 26.92,
@@ -467,10 +497,11 @@
     "max": 44.43,
     "mean": 43.85
    },
-   "dew_point_c_mean": 13.71
+   "dew_point_c_mean": 13.71,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T16:00:00+00:00",
+   "hour_utc": "2026-12-03T16:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 26.78,
@@ -482,10 +513,11 @@
     "max": 45.36,
     "mean": 44.92
    },
-   "dew_point_c_mean": 13.95
+   "dew_point_c_mean": 13.95,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T17:00:00+00:00",
+   "hour_utc": "2026-12-03T17:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 26.6,
@@ -497,10 +529,11 @@
     "max": 46.66,
     "mean": 46.0
    },
-   "dew_point_c_mean": 14.17
+   "dew_point_c_mean": 14.17,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T18:00:00+00:00",
+   "hour_utc": "2026-12-03T18:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 26.41,
@@ -512,10 +545,11 @@
     "max": 47.58,
     "mean": 47.1
    },
-   "dew_point_c_mean": 14.4
+   "dew_point_c_mean": 14.4,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T19:00:00+00:00",
+   "hour_utc": "2026-12-03T19:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 26.32,
@@ -527,10 +561,11 @@
     "max": 48.65,
     "mean": 47.89
    },
-   "dew_point_c_mean": 14.48
+   "dew_point_c_mean": 14.48,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T20:00:00+00:00",
+   "hour_utc": "2026-12-03T20:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 26.28,
@@ -542,10 +577,11 @@
     "max": 49.21,
     "mean": 48.75
    },
-   "dew_point_c_mean": 14.8
+   "dew_point_c_mean": 14.8,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T21:00:00+00:00",
+   "hour_utc": "2026-12-03T21:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 26.41,
@@ -557,10 +593,11 @@
     "max": 49.68,
     "mean": 47.69
    },
-   "dew_point_c_mean": 14.57
+   "dew_point_c_mean": 14.57,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T22:00:00+00:00",
+   "hour_utc": "2026-12-03T22:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 26.66,
@@ -572,10 +609,11 @@
     "max": 46.92,
     "mean": 45.94
    },
-   "dew_point_c_mean": 14.32
+   "dew_point_c_mean": 14.32,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-03T23:00:00+00:00",
+   "hour_utc": "2026-12-03T23:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 27.17,
@@ -587,10 +625,11 @@
     "max": 47.77,
     "mean": 47.49
    },
-   "dew_point_c_mean": 15.26
+   "dew_point_c_mean": 15.26,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T00:00:00+00:00",
+   "hour_utc": "2026-12-04T00:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 27.66,
@@ -602,10 +641,11 @@
     "max": 48.02,
     "mean": 47.72
    },
-   "dew_point_c_mean": 15.81
+   "dew_point_c_mean": 15.81,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T01:00:00+00:00",
+   "hour_utc": "2026-12-04T01:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 28.18,
@@ -617,10 +657,11 @@
     "max": 48.09,
     "mean": 46.99
    },
-   "dew_point_c_mean": 16.06
+   "dew_point_c_mean": 16.06,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T02:00:00+00:00",
+   "hour_utc": "2026-12-04T02:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 28.44,
@@ -632,10 +673,11 @@
     "max": 45.21,
     "mean": 44.35
    },
-   "dew_point_c_mean": 15.46
+   "dew_point_c_mean": 15.46,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T03:00:00+00:00",
+   "hour_utc": "2026-12-04T03:00:00Z",
    "samples": 25,
    "temp_c": {
     "min": 28.93,
@@ -647,10 +689,11 @@
     "max": 45.08,
     "mean": 44.97
    },
-   "dew_point_c_mean": 16.06
+   "dew_point_c_mean": 16.06,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T04:00:00+00:00",
+   "hour_utc": "2026-12-04T04:00:00Z",
    "samples": 26,
    "temp_c": {
     "min": 29.3,
@@ -662,10 +705,11 @@
     "max": 45.23,
     "mean": 44.65
    },
-   "dew_point_c_mean": 16.22
+   "dew_point_c_mean": 16.22,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T05:00:00+00:00",
+   "hour_utc": "2026-12-04T05:00:00Z",
    "samples": 13,
    "temp_c": {
     "min": 29.19,
@@ -677,10 +721,11 @@
     "max": 43.24,
     "mean": 41.98
    },
-   "dew_point_c_mean": 15.13
+   "dew_point_c_mean": 15.13,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T06:00:00+00:00",
+   "hour_utc": "2026-12-04T06:00:00Z",
    "samples": 15,
    "temp_c": {
     "min": 27.39,
@@ -692,22 +737,24 @@
     "max": 41.47,
     "mean": 38.6
    },
-   "dew_point_c_mean": 12.2
+   "dew_point_c_mean": 12.2,
+   "source": "imac"
   },
   {
-   "hour_utc": "2026-12-04T07:00:00+00:00",
-   "samples": 10,
+   "hour_utc": "2026-12-04T07:00:00Z",
+   "samples": 13,
    "temp_c": {
     "min": 27.14,
     "max": 27.41,
-    "mean": 27.28
+    "mean": 27.27
    },
    "humidity_pct": {
-    "min": 35.39,
+    "min": 35.36,
     "max": 36.48,
-    "mean": 35.92
+    "mean": 35.81
    },
-   "dew_point_c_mean": 10.86
+   "dew_point_c_mean": 10.81,
+   "source": "imac"
   }
  ]
 }
