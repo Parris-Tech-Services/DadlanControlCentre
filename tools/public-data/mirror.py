@@ -99,11 +99,27 @@ def prefer_prior_hour(row, previous):
         previous.get("source") != "thinkpad" or previous["samples"] > row["samples"])
 
 
+def keep_recovery(row, prior):
+    """Preserve a derived supplement while the original primary summary is unchanged.
+
+    If the primary hour is later revised, its old overlap assessment is no
+    longer valid. Do not carry it into the revised hour.
+    """
+    recovery = prior.get("recovery")
+    if not recovery or row.get("source", "imac") != "imac":
+        return row
+    if not all(row.get(k) == prior.get(k) for k in ("samples", "temp_c", "humidity_pct")):
+        return row
+    if row.get("recovery", {}).get("backup_samples", 0) >= recovery.get("backup_samples", 0):
+        return row
+    return {**row, "recovery": recovery}
+
+
 def reconcile_hours(hours, previous):
     result = []
     for at, row in hours.items():
         prior = previous.get(at, row)
-        result.append(prior if prefer_prior_hour(row, prior) else row)
+        result.append(prior if prefer_prior_hour(row, prior) else keep_recovery(row, prior))
     return result
 
 

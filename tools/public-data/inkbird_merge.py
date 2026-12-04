@@ -76,6 +76,59 @@ def aggregate(hour, rows):
     }
 
 
+def hourly_groups(rows):
+    result = defaultdict(list)
+    for at, row in rows.items():
+        result[at // 3600 * 3600].append(row)
+    return result
+
+
+def primary_matches(hour, rows):
+    """All primary samples must be present in the rolling raw window.
+
+    The feed rounds each reading and aggregate separately to two decimal
+    places; allow one hundredth of rounding difference.
+    """
+    if not rows or hour.get("samples") != len(rows):
+        return False
+    for field, key in (("temp_c", "temperature_c"), ("humidity_pct", "humidity_percent")):
+        actual = summary([r[key] for r in rows])
+        expected = hour.get(field, {})
+        if not all(finite_number(expected.get(k)) and abs(actual[k]-expected[k]) <= .0100001
+                   for k in ("min", "max", "mean")):
+            return False
+    return True
+
+
+def add_partial_recovery(hours, primary_rows, backup_rows, published_at):
+    """Attach separate backup and combined statistics, never replace primary.
+
+    Only completed hours with fully reconciled primary raw membership can
+    qualify. The caller already excluded backup samples in primary slots.
+    No new individual timestamps are stored in the permanent hourly archive.
+    """
+    end = timestamp(published_at)
+    if end is None:
+        return
+    primary_groups = hourly_groups(primary_rows)
+    for at, rows in hourly_groups(backup_rows).items():
+        if at + 3600 > end or at not in hours:
+            continue
+        hour = hours[at]
+        raw = primary_groups.get(at, [])
+        if hour.get("source") != "imac" or not primary_matches(hour, raw):
+            continue
+        supplement = aggregate(at, rows)
+        combined = aggregate(at, raw + rows)
+        hour["recovery"] = {
+            "method": "verified-primary-membership-and-empty-five-minute-slots",
+            "primary_samples": len(raw),
+            "backup_samples": len(rows),
+            "backup": {k: supplement[k] for k in ("temp_c", "humidity_pct")},
+            "combined": {k: combined[k] for k in ("samples", "temp_c", "humidity_pct")},
+        }
+
+
 def indexed_hours(rows):
     return {at: {**row, "hour_utc": iso(at)}
             for row in rows if (at := timestamp(row.get("hour_utc"))) is not None}
@@ -89,8 +142,9 @@ def recent_samples(observed):
 def merge(primary, backup):
     """Prefer primary observations in overlapping slots and keep primary hourly aggregates.
 
-    Historical primary aggregates lack raw membership, so backup aggregates fill
-    uncovered hours without inflating counts for hours when both devices ran.
+    When primary raw membership is verifiable, separate recovery summaries
+    preserve backup observations in partial hours; primary statistics stay intact.
+    Otherwise backup aggregates only fill uncovered hours.
     """
     primary_rows = samples(primary.get("recent", []), "observed_at_utc", "imac")
     primary_rows.update(samples([primary.get("latest")], "observed_at_utc", "imac"))
@@ -98,6 +152,7 @@ def merge(primary, backup):
     hours = indexed_hours(primary.get("hours", []))
     for row in hours.values():
         row["source"] = "imac"
+    add_partial_recovery(hours, primary_rows, backup_rows, primary.get('published_at_utc'))
     hours.update(backup_hours(backup_rows, hours))
     recent = recent_samples(backup_rows | primary_rows)
     return {**primary, "latest": next(iter(reversed(recent)), None), "recent": recent,
