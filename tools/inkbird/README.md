@@ -142,7 +142,7 @@ it never fights the Mac for a Bluetooth connection. Source: [`windows/`](windows
 **Install (Windows 10/11, no administrator needed):**
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://parris-tech-services.github.io/DadlanControlCentre/inkbird/windows/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows/install.ps1 | iex"
 ```
 
 The installer verifies the release's SHA-256, builds a private Python environment with pinned packages, runs the
@@ -311,3 +311,5 @@ done
 An accepted receipt indicates the remote upload responded successfully; verify
 the corresponding **public** channel/sensor page separately before calling the
 integration live. Disable the relevant enabled flag to stop further submissions.
+
+Operational continuity and recovery are recorded in [HANDOVER.md](HANDOVER.md).

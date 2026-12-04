@@ -136,7 +136,9 @@ def power_status():
         return {"percent": None, "on_ac": None}
     percent = status.percent if status.percent <= 100 else None
     on_ac = {0: False, 1: True}.get(status.ac)
-    return {"percent": percent, "on_ac": on_ac}
+    charging = bool(status.flag & 8) if status.flag != 255 and percent is not None else None
+    runtime = status.life if status.life != 0xFFFFFFFF and on_ac is False else None
+    return {"percent": percent, "on_ac": on_ac, "charging": charging, "runtime_seconds": runtime}
 
 
 def battery_phase(power, halted):
@@ -320,6 +322,7 @@ def build_payload(db, cfg, now, rows, power, mode, primary_state, last_rssi):
         "collector": {"id": cfg["collector_id"], "role": "backup", "version": VERSION, "mode": mode,
                       "sensor_id_hash": cfg["sensor_hash"], "battery_percent": power["percent"], "on_ac": power["on_ac"],
                       "rssi": last_rssi, "primary_state": primary_state,
+                      "charging": power.get("charging"), "runtime_seconds": power.get("runtime_seconds"),
                       "last_reading_at_utc": iso(last) if last else None,
                       "last_sync_at_utc": iso(get_state(db, "last_sync_ok", 0)) if get_state(db, "last_sync_ok") else None,
                       "buffered_readings": buffered_count(db), "updated_at_utc": iso(now)},
@@ -483,7 +486,8 @@ def write_status(ctx, now, power, phase, mode, outcome, sync_result):
     last = ctx.db.execute("SELECT MAX(ts) FROM readings").fetchone()[0]
     status = {"version": VERSION, "pid": os.getpid(), "started_at": ctx.started, "cycle_at": now,
               "cycles_ok": ctx.cycles_ok, "mode": mode, "battery_phase": phase, "battery_percent": power["percent"],
-              "on_ac": power["on_ac"], "last_scan": outcome, "last_sync": sync_result, "primary_state": ctx.primary_state,
+              "on_ac": power["on_ac"], "charging": power.get("charging"), "runtime_seconds": power.get("runtime_seconds"),
+              "last_scan": outcome, "last_sync": sync_result, "primary_state": ctx.primary_state,
               "buffered": buffered_count(ctx.db), "last_reading_at": last, "rssi": ctx.last_rssi}
     tmp = ctx.root / "status.json.tmp"
     tmp.write_text(json.dumps(status, indent=1))

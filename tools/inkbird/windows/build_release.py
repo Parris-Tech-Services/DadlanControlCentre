@@ -27,14 +27,14 @@ def build(out):
     version = lf((HERE / "VERSION").read_bytes()).decode().strip()
     name = f"Inkbird-Windows-{version}.zip"
     members = [(f, HERE / f) for f in OWN] + [(f, HERE.parent / f) for f in SHARED]
-    with zipfile.ZipFile(out / name, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(out / name, "w", zipfile.ZIP_STORED) as z:
         for arcname, path in sorted(members):
             info = zipfile.ZipInfo(arcname, (2026, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o644 << 16
             z.writestr(info, lf(path.read_bytes()))
     digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
-    (out / "manifest.json").write_text(json.dumps({"version": version, "zip": name, "sha256": digest}, indent=1) + "\n")
+    (out / "manifest.json").write_text(json.dumps({"version": version, "zip": name, "sha256": digest}, indent=1) + "\n", encoding="utf-8", newline="\n")
     for script in ("install.ps1", "uninstall.ps1"):
         (out / script).write_bytes(lf((HERE / script).read_bytes()))
     return version, digest
