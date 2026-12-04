@@ -118,6 +118,26 @@ class Refusals(Fixture):
         self.publish("1.0.1", blob=release("1.0.9"))
         self.assertEqual(self.check(), "version_mismatch")
 
+    def test_production_requires_independent_approval(self):
+        def forbidden_fetch(*args):
+            self.fail("Network accessed before local approval")
+        self.assertEqual(updater.check_for_update(self.root,"python",fetcher=forbidden_fetch),"approval_required")
+
+    def test_pinned_production_manifest_and_digest(self):
+        blob=release("1.0.2")
+        digest=hashlib.sha256(blob).hexdigest()
+        approval={"commit":"a"*40,"version":"1.0.2","sha256":digest}
+        (self.root/updater.APPROVAL_FILE).write_text(json.dumps(approval))
+        base=updater.RELEASE_ROOT+"/"+approval["commit"]+"/live/inkbird/windows/"
+        manifest={"version":"1.0.2","zip":"Inkbird-Windows-1.0.2.zip","sha256":"0"*64}
+        self.files[base+"manifest.json"]=json.dumps(manifest).encode()
+        self.assertEqual(updater.check_for_update(self.root,"python",fetcher=self.fetch),"approval_mismatch")
+        manifest["sha256"]=digest
+        self.files[base+"manifest.json"]=json.dumps(manifest).encode()
+        self.files[base+manifest["zip"]]=blob
+        self.assertEqual(updater.check_for_update(self.root,"python",fetcher=self.fetch,tester=lambda p,f:True,clock=lambda:1000),"switched")
+        self.assertEqual(updater.load_current(self.root)["previous"],"1.0.0")
+
 
 if __name__ == "__main__":
     unittest.main()

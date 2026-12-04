@@ -27,12 +27,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Syntax-check Mac updater
+        run: bash -n update.sh approved-update.sh
       - name: Standard-library tests (BLE decoder tests skip)
         run: python collector.py self-test
       - name: Install pinned BLE dependencies
         run: python -m pip install -r requirements.txt
       - name: Full tests including real-advertisement decoding
         run: python collector.py self-test
+      - name: Windows supervisor synthetic tests
+        run: python -m unittest discover -s windows -p test_updater.py
       - name: CRAP gate for the collector (every function below 30, i.e. cyclomatic complexity 4 or less)
         if: runner.os == 'Linux'
         run: |
