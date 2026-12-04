@@ -12,3 +12,6 @@ Only explicitly reviewed commit SHAs remain eligible. The updater now locks befo
 
 ## Scope
 No Windows installed supervisor change, physical shutdown, credential change or new public data. Existing installation remains operational until the owner approves a tested immutable release.
+
+## Windows release trust (item 20)
+The next stable supervisor source requires an owner-controlled approved-windows-release.json in the private collector root containing commit (40 lowercase hex), version (x.y.z) and sha256 (64 lowercase hex) obtained independently from the reviewed release. Without this file, production checks return approval_required and leave the running release alone. The immutable manifest must match all three approval fields and the exact archive filename before download; existing checksum, self-test, probation and rollback remain in force. Tests use synthetic archives. The installed 1.0.2 supervisor is unchanged; installing this supervisor requires an approved local maintenance window and tested installer, and must retain the known-good rollback version and rejected version history. Do not publish a new Windows ZIP using the old version number.

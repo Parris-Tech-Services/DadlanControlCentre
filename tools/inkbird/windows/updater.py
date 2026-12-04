@@ -6,12 +6,13 @@ Layout under the data root:
   versions/<x.y.z>/                 one folder per installed release (the last two are kept)
   current.json                      {"version", "previous", "state": "good"|"probation", "since", "bad": [...]}
 
-Trust model: a release is accepted only if its zip matches the SHA-256 in a manifest fetched over HTTPS from
-the canonical repository's Windows release directory, its own self-test passes, and, after switching to it,
+Trust model: production updates require a locally approved immutable commit, version and independent ZIP SHA-256.
+The manifest must agree with that approval. The candidate must also pass its own self-test, and, after switching to it,
 it completes healthy scan cycles. Otherwise the previous version is restored and the bad version is never retried.
 """
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -22,7 +23,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urljoin
 
-MANIFEST_URL = "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows/manifest.json"
+RELEASE_ROOT = "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre"
+APPROVAL_FILE = "approved-windows-release.json"
 PROBATION_SECONDS = 1200
 HEALTHY_CYCLES = 2
 KEEP_VERSIONS = 2
@@ -67,12 +69,43 @@ def self_test(python, folder):
     return result.returncode == 0
 
 
-def check_for_update(root, python, manifest_url=MANIFEST_URL, fetcher=fetch, tester=self_test, clock=time.time):
+def approved_release(root):
+    """Owner-approved immutable release; never acquire approval from the mutable manifest."""
+    approval = json.loads((root / APPROVAL_FILE).read_text(encoding="utf-8"))
+    commit = approval["commit"]
+    version = approval["version"]
+    digest = approval["sha256"]
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Invalid approved commit")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Invalid approved version")
+    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("Invalid approved SHA-256")
+    return approval, f"{RELEASE_ROOT}/{commit}/live/inkbird/windows/manifest.json"
+
+
+def matches_approval(manifest, approval):
+    return (manifest.get("version") == approval["version"]
+            and manifest.get("sha256") == approval["sha256"]
+            and manifest.get("zip") == f"Inkbird-Windows-{approval['version']}.zip")
+
+
+def check_for_update(root, python, manifest_url=None, fetcher=fetch, tester=self_test, clock=time.time):
     """Returns a short outcome string. Never raises for ordinary failures (offline, bad download)."""
     state = load_current(root)
+    approval = None
+    if manifest_url is None:
+        try:
+            approval, manifest_url = approved_release(root)
+        except (OSError, ValueError, KeyError, TypeError):
+            return "approval_required"
     try:
         manifest = json.loads(fetcher(manifest_url, 100_000))
+        if approval is not None and not matches_approval(manifest, approval):
+            return "approval_mismatch"
         version = manifest["version"]
+        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+            return "invalid_version"
         wanted = parse_version(version)
     except Exception:
         return "manifest_unavailable"

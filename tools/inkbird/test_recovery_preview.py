@@ -1,4 +1,5 @@
 import csv
+from contextlib import closing
 import hashlib
 import sqlite3
 import tempfile
@@ -12,7 +13,7 @@ class RecoveryPreviewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
             db=root/"source.sqlite3"
-            with sqlite3.connect(db) as c:
+            with closing(sqlite3.connect(db)) as c, c:
                 c.execute("create table readings(ts integer primary key,temp real,humidity real,battery real)")
                 c.executemany("insert into readings values(?,?,?,?)",[(0,20,50,100),(120,22,50,100)])
             before=hashlib.sha256(db.read_bytes()).hexdigest()

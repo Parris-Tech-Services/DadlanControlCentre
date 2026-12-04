@@ -15,6 +15,7 @@ mkdir "$LOCK" || { echo "Another update is running or requires manual recovery; 
 STAGE=""
 SAVE=""
 PAUSED=0
+ACTIVATION_ATTEMPTED=0
 DONE=0
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 DOMAIN="gui/$(id -u)"
@@ -24,7 +25,7 @@ cleanup() {
   set +e
   if [[ "$PAUSED" = 1 && "$DONE" != 1 ]]; then
     echo "Upgrade failed; recovering previous collector." >&2
-    if launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; then
+    if [[ "$ACTIVATION_ATTEMPTED" = 1 ]]; then
       if ! launchctl bootout "$DOMAIN/$LABEL"; then
         echo "Cannot unload replacement. Recovery files and lock retained at $LOCK." >&2
         exit 1
@@ -75,6 +76,7 @@ PY
 START=$(date +%s)
 mv "$APP" "$SAVE"
 mv "$STAGE/replacement" "$APP"
+ACTIVATION_ATTEMPTED=1
 launchctl bootstrap "$DOMAIN" "$PLIST"
 launchctl print "$DOMAIN/$LABEL" >/dev/null
 "$PY" - "$ROOT" "$BASELINE" "$START" <<'PY'
