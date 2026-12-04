@@ -1,8 +1,6 @@
-﻿param(
-  [string]$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows',
-  [string]$AppRoot = (Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdTray'),
-  [string]$CollectorRoot = (Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdBackup')
-)
+﻿$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows'
+$AppRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdTray'
+$CollectorRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdBackup'
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $TaskName = 'DadLAN Inkbird Tray'
