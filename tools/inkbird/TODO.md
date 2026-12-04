@@ -1,0 +1,94 @@
+# Inkbird — canonical numbered outstanding backlog
+
+Audit date: 4 December 2026 (Australia/Sydney). **55 outstanding or unverified items.** Owner: DadLAN Control Centre for Inkbird; JoshHub for storm/UI; JoshHealth for private health; existing AntiSlop/AutoPatch/ForgeGrid for quality, updates and operations. This is the consolidated work queue, not another dashboard or deployment.
+
+Status meanings: TODO = implementation or remediation; VERIFY = implemented/configured but missing acceptance evidence; BLOCKED = dependency or permissions; OPTIONAL = conditional on owner choice. Priority is an audit decision, not a new spending or hardware authorisation. Keep numbers stable; mark completed items with evidence/commit rather than renumbering. Do not count fixture success as physical-device proof. No purchase, private data publication, credential changes, physical shutdown or new paid service is authorised by this list.
+
+## P0 — Recover storm readings and prove continuity
+
+1. [ ] **BLOCKED: export** — Export the IBS-TH2 Plus history from the vendor app; retain the original privately, confirm time zone, units, cadence and active probe. *(Sources: R, U, T.)*
+2. [ ] **BLOCKED: export** — Normalize and validate the CSV with history_import.py, resolve duplicate/conflicting timestamps, back up local storage, and reconcile actual missing measurements for 4 December 16:32–17:24 AEDT. Verify against both collector records; publish nothing new without permission. *(Sources: R, U, H; storm audit.)*
+3. [ ] **BLOCKED: protocol evidence** — Research and validate the exact model-specific GATT history-read protocol before enabling automatic on-device backfill. Do not use BirdMenu's different-model commands or guessed writes. *(Sources: R, U, T.)*
+4. [ ] **VERIFY** — Check actual ThinkPad observations against today's 56-minute iMac gap; count recovered five-minute slots and remaining gaps, distinguishing primary missing slots from measurements unavailable from either device. *(Sources: H, U; continuity deployment.)*
+5. [ ] **VERIFY** — Prove that a real primary outage results in a current ThinkPad upload and that the source-labelled archive retains it. Existing fixture coverage is not physical proof. *(Sources: H.)*
+6. [ ] **VERIFY** — Prove physical failback after iMac recovery, including the two primary-fresh checks and no duplicate samples. *(Sources: H.)*
+7. [ ] **VERIFY** — Test temporary internet loss and recovery: local SQLite buffer survives, queued observations upload idempotently and archive matches. *(Sources: H, R.)*
+8. [ ] **VERIFY** — Test actual Bluetooth interruption and recovery on the ThinkPad, including radio restart and sensor-unreachable/recovered events. *(Sources: H, R.)*
+9. [ ] **VERIFY** — Test low-battery warning, critical-battery halt, final upload/checkpoint and recovery on mains or sufficient charge; avoid intentionally damaging battery health. *(Sources: H, R.)*
+10. [ ] **VERIFY** — Test real Windows reboot and subsequent user logon: task starts, BLE capture resumes, queue and installed version survive. *(Sources: H, R.)*
+11. [ ] **BLOCKED: device access** — Investigate unattended before-logon Windows collection with a suitable least-privileged startup principal; demonstrate BLE and credential access before replacing the existing logon task. Do not enable automatic sign-in as a shortcut. *(Sources: H, R.)*
+12. [ ] **VERIFY** — Verify actual screen-off collection through a full five-minute ThinkPad cycle; verify a newer SQLite row and cycle timestamp, not merely a power request. *(Sources: H.)*
+13. [ ] **VERIFY** — Verify lid-closed operation if needed, safe cooling/ventilation and sleep-policy restoration; separately verify Mac screen-off and restart/login collection. *(Sources: R, H; derived acceptance detail.)*
+14. [ ] **VERIFY** — Complete the owner-side Mac checklist: compare active probe/values with vendor app, record two consecutive scheduled captures and check logs; installation and previous live publishing already verified. *(Sources: R, T, J.)*
+15. [ ] **VERIFY** — Perform a non-destructive restore rehearsal from a real private backup (both collectors where applicable), compare restored rows and establish ongoing backup/retention coverage; never overwrite the only live copy. *(Sources: R, H; derived acceptance detail.)*
+
+## P1 — Reliability, credentials and release engineering
+
+16. [ ] **BLOCKED: owner credential** — Create a dedicated least-privilege Gist read/write credential for the backup collector, store via interactive set-token, verify a real Gist revision and retire only the superseded collector credential. Preserve GitHub CLI credentials; Gist access is account-wide. *(Sources: H.)*
+17. [ ] **BLOCKED: remote access** — Verify authenticated DadLAN/Action1/ForgeGrid access to the personal Mac and ThinkPad; establish a trusted read-only diagnostics path before any remote execution. *(Sources: H, U, J.)*
+18. [ ] **TODO** — Integrate allowlisted collector status, queue, version, battery and freshness with existing authenticated DadLAN/JoshHub operations; expose narrowly authorised restart with audit and confirmation. No public remote-control endpoint. *(Sources: R, U; prior work.)*
+19. [ ] **TODO** — Finish signed or independently pinned release-manifest policy and automated release promotion for Mac approved updates; prove real-device update and rollback acceptance. Existing approved updater is installed. *(Sources: U.)*
+20. [ ] **TODO** — Align Windows automatic manifest/update trust with AutoPatch policy; keep known-good 1.0.0 rollback and rejected 1.0.1 records, verify real rollback and release authenticity independent of a mutable main branch. *(Sources: H, R, U; derived acceptance detail.)*
+21. [ ] **TODO** — Reduce extensions.py complexity (should_publish, publish_ha), add targeted regression tests and satisfy declared quality gate without weakening it. *(Sources: R.)*
+22. [ ] **TODO** — Re-enable and verify JoshHub hosted CI after billing/spending-limit issue is resolved; maintain passing tests, lint, types/build and AntiSlop checks. *(Sources: H, J.)*
+23. [ ] **TODO** — Make the existing production dashboard deployment reproducible from reviewed source with preserved routes/config; reconcile legacy claude-inkbird alias/history 404 and stale short-link instructions without creating another portal. *(Sources: S, H.)*
+24. [ ] **VERIFY** — Verify full Firefox and WebKit coverage of Inkbird-related JoshHub flows and existing Chromium desktop/mobile controls; check failed/stale feed, backup takeover and privacy behavior. *(Sources: J.)*
+25. [ ] **TODO** — Resolve stale documentation: current canonical URL, two-minute Mac capture/five-minute publishing, actual feed fields/privacy, correct merge module path, existing dashboard features, actual install/verification status and Windows credential guidance. *(Sources: R, S, H, U; derived from conflicts.)*
+
+## P1 — Alerts, reporting and data integrations
+
+26. [ ] **VERIFY** — Exercise an actual outage notification, deduplication, and recovery notification through the existing JoshHub monitoring task; distinguish failed fetch from absent samples. *(Sources: U; prior scheduled-task work.)*
+27. [ ] **VERIFY** — Verify real local daily (8 pm) and weekly (Sunday 6 pm) report generation against SQLite, including coverage, DST and missing observations. *(Sources: R.)*
+28. [ ] **VERIFY / OPTIONAL** — If local AI commentary is desired, test actual DeepSeek or owner-controlled local Ollama replies; keep measured statistics authoritative and avoid sending private raw records. *(Sources: R, U.)*
+29. [ ] **VERIFY / OPTIONAL** — If Gmail delivery is desired, configure it privately and verify actual daily/weekly delivery, retry receipts and duplicate handling. Do not assume SMTP is enabled. *(Sources: R.)*
+30. [ ] **VERIFY** — Verify delivery and accuracy of the existing scheduled daily/weekly/monthly/seasonal/annual reports and hourly collector checks, including live source freshness and alert behavior. *(Sources: U; prior scheduled-task work.)*
+31. [ ] **VERIFY / OPTIONAL** — Verify repeated real ThingSpeak uploads and correct public indoor metadata/temperature/humidity fields; dedupe against the canonical feed and do not expose private location. *(Sources: R, J.)*
+32. [ ] **VERIFY / OPTIONAL** — Verify openSenseMap registration, authenticated repeated uploads and correct indoor box metadata; keep household box out of public Dubbo maps. *(Sources: R, J.)*
+33. [ ] **BLOCKED / OPTIONAL** — Obtain Sensor.Community operator confirmation of genuine IBS-TH2 Plus indoor mapping before enabling; verify actual readings and attribution, or leave disabled. *(Sources: R.)*
+34. [ ] **VERIFY / OPTIONAL** — Verify actual Home Assistant HTTPS delivery, rate gating, correct entities and error receipts; no HA installation assumed. *(Sources: R, T.)*
+35. [ ] **VERIFY** — Prove end-to-end private Supabase Inkbird relay attribution and repeated capture-to-row continuity, distinguish actual collector observations from mirror activity; retain existing privacy boundary. *(Sources: J.)*
+36. [ ] **TODO** — Complete repeated live Josh Monitor/JoshHub private source publication and deduplication checks across DadLAN, ThingSpeak/openSenseMap and the relay; do not copy household data to the public station directory. *(Sources: J.)*
+
+## P2 — HealthLens and historical analysis dependencies
+
+37. [ ] **BLOCKED: paired observations** — Accumulate and validate sufficient completed date-matched office climate/health observations (minimum 14 comparable dates for descriptive correlations); use source provenance and do not infer bedroom exposure or causality. *(Sources: U; prior private health work.)*
+38. [ ] **TODO** — Locate remaining original Fitbit/Health Connect exports, reconcile and deduplicate the private longitudinal archive, verify per-metric coverage and distinguish estimates from measured values; health history alone cannot repair Inkbird gaps. *(Sources: Prior health archive audit; U.)*
+39. [ ] **BLOCKED: quality gates** — Finish HealthLens PR #13 release: repair Earlier Sleep mobile overflow and existing CRAP4all SQLite-worker complexity failures, rerun full gates and authenticated browser checks, then merge/deploy private calendar, journal, weekly comparisons, CSV and persistent climate incident history. *(Sources: HL.)*
+40. [ ] **VERIFY** — After HealthLens release, verify real private quarter-hour incident persistence, recovery history, journal access control and calendar/export accuracy; missing checks remain unknown. *(Sources: HL.)*
+41. [ ] **BLOCKED: local machine / consent** — Test opt-in local-only Ollama health summaries on an owner-controlled host with an installed model, no cloud forwarding, and synthetic checks first. *(Sources: HL.)*
+42. [ ] **BLOCKED: provider consent** — Additional wearable/workout providers (existing Strava/Withings) require authorised connections and genuine sessions if exercise/recovery comparisons are desired; do not invent training scores. *(Sources: HL; prior health integration work.)*
+
+## P2 — Storm-awareness dependencies in JoshHub (not a safety guarantee)
+
+43. [ ] **BLOCKED: licensed source** — Obtain authorised continuous lightning coverage / approved Blitzortung relay or equivalent; establish coverage and latency before any reduced-risk guidance. Current warehouse gaps cannot establish safety. *(Sources: H, J.)*
+44. [ ] **TODO** — Add evidence-based approaching-storm detection and check machine-readable BOM warning integration with permitted usage; keep unknown coverage grey. *(Sources: H, J.)*
+45. [ ] **BLOCKED: owner browser** — Configure home coordinates locally in the owner's browser; verify persistence and no coordinate-bearing network requests. Keep exact coordinates private. *(Sources: H, J.)*
+46. [ ] **TODO** — Complete Android notification delivery and verify desktop/mobile alert receipt, permission, manual reset and reload behavior; browser desktop notifications require an open page. *(Sources: H, J.)*
+47. [ ] **VERIFY** — Verify storm guidance against continuous real source observations, stale/failed fetch, quiet-window reset and manual observations; keep electrical disconnection/reconnection a manual decision. *(Sources: H, J.)*
+
+## P3 — Optional hardware and further engineering
+
+48. [ ] **BLOCKED: hardware** — Confirm and fit compatible external IBS-TH2 Plus probe, verify placement and distinguish probe from ambient room measurement. *(Sources: U, T.)*
+49. [ ] **BLOCKED: hardware / host** — Evaluate existing low-power Linux host or ESP32 BLE proxy with Home Assistant; validate sensor identity, both measurements, battery/RSSI, network reconnect and 48-hour overlap before considering retirement of current collector. *(Sources: U.)*
+50. [ ] **BLOCKED: hardware** — Add a distinct measured NDIR CO₂ sensor (e.g. SCD40/SCD41), verify calibration and ventilation response; no inferred eCO₂. *(Sources: U.)*
+51. [ ] **BLOCKED: hardware** — Add measured PM2.5 sensor (e.g. PMS5003), verify wiring, measurement quality and units; never infer particulates from humidity. *(Sources: U.)*
+52. [ ] **BLOCKED: hardware** — Add second room sensor for continuous multi-room/bedroom measurements; verify identity, placement, overlap, deduplication and recovery. Existing private multi-file comparison is already deployed. *(Sources: U.)*
+53. [ ] **OPTIONAL** — Package and sign/notarise Mac installer/menu companion if distributing it; verify clean install and login persistence without weakening Gatekeeper. *(Sources: R, T.)*
+54. [ ] **OPTIONAL** — Support other Inkbird models requiring active connections only with verified protocol/model-specific tests; current IBS-TH2 Plus passive collector remains unchanged. *(Sources: R, T.)*
+55. [ ] **OPTIONAL / DERIVED** — Evaluate historical partial-hour merge improvement: retain genuine source-labelled backup samples in partially covered primary hours without double-counting or silently replacing authoritative aggregates; preserve original observations and test real overlapping archive recovery. *(Sources: H, U; derived from documented archive limitation.)*
+
+## Completed — do not reimplement
+
+- Mac installation, scheduled readings, two-minute sampling, menu bar, approved-release updater, tested backup path and live feed. Physical restart/recovery acceptance still open above.
+- Windows 1.0.2 installed and validated on battery with genuine upload, existing 20-minute failover / two-check failback logic, buffering, software restart and rollback; real physical acceptance remains open.
+- Public archive, outdoor model comparison, dew point, humidity, heatmaps, calendar/seasonal/annual comparisons, thresholds, basic trends/anomaly screening, private multi-room CSV comparison and five-minute continuity view. PR #17 merged, four workflows passed and production verified; 4 Dec 19:04 AEDT primary observation and 47 archive hours were observed at audit. Rolling feed is not permanent full-resolution storage.
+- JoshHub storm deployment completed in the later HANDOVER checkpoint; do not repeat the earlier CLI authorisation/deployment task. Manual observations, home-local coordinates, guidance state and browser notification scaffolding exist; continuous licensed coverage and real delivery remain open.
+- Private health baseline deployed; HealthLens PR #13 is open and not released. Existing private connector status is ready, not proof of matched sensor relay or all source data.
+
+## Source register and limits
+
+- R: [collector README](README.md); U: [upgrade plan](UPGRADE_PLAN.md); T: [third-party/model notes](THIRD_PARTY.md); H: [operational handover](HANDOVER.md); S: [short-link README](short-link/README.md).
+- J: JoshHub [Dubbo IoT](https://github.com/Parris-Tech-Services/JoshHub/blob/main/docs/DUBBO_IOT.md), [handoff](https://github.com/Parris-Tech-Services/JoshHub/blob/main/docs/DUBBO_IOT_HANDOFF.md), [project state](https://github.com/Parris-Tech-Services/JoshHub/blob/main/docs/PROJECT_STATE.md).
+- HL: [JoshHealth PR #13](https://github.com/Parris-Tech-Services/JoshHealth/pull/13) and prior private health release verification. Do not copy private data or notes into this repository.
+- [Continuity PR #17](https://github.com/Parris-Tech-Services/DadlanControlCentre/pull/17), [existing production dashboard](https://dadlan-inkbird.vercel.app/#continuity). Prior conversation acceptance evidence and derived acceptance details are explicitly labelled rather than claimed as existing source requirements.
+- Reviewed dedicated Inkbird docs, relevant DadLAN/HealthLens and JoshHub project/task/monitoring handoff docs, and open Inkbird issue search in accessible repositories. No matching open issues were returned in DadLAN, JoshHub, JoshHealth or AntiSlop. Full portfolio-wide document sweep hit connector call limits; private JoshMemory handover record and AutoPatch issue search were inaccessible/unconfirmed. This is the consolidated list of **identified** items, not a claim that every historical file or private branch was exhaustively inspected. Keep this backlog current when new evidence becomes available.

@@ -49,3 +49,8 @@ The existing dashboard now accepts up to eight normalized history CSVs entirely 
 
 ### Storm continuity audit (4 December 2026)
 The dashboard retains the raw primary feed separately from its combined display, counts occupied complete five-minute buckets, and identifies primary gaps of at least ten minutes with genuine backup observations and longest residual inter-observation interval. Two-minute missed-slot estimates are only shown when boundary timestamps align; no fabricated sensor readings. Feed-fetch failures yield unknown rather than certainty. Existing Windows failover policy, archive merge, sensor hardware and storm safety logic are unchanged.
+
+
+## Current outstanding work
+
+The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older implementation snapshots below may contain superseded status notes.

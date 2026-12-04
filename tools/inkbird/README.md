@@ -313,3 +313,8 @@ the corresponding **public** channel/sensor page separately before calling the
 integration live. Disable the relevant enabled flag to stop further submissions.
 
 Operational continuity and recovery are recorded in [HANDOVER.md](HANDOVER.md).
+
+
+## Current outstanding work
+
+The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older implementation snapshots below may contain superseded status notes.
