@@ -477,8 +477,9 @@ $script:timer = New-Object Windows.Forms.Timer
 $script:timer.Interval = 30000
 $script:timer.Add_Tick({ try { Refresh-Data } catch { } })
 $script:timer.Start()
-Refresh-Data
-
+$script:form.Add_Shown({
+  try { $script:form.BeginInvoke([Action]{ try { Refresh-Data } catch { } }) | Out-Null } catch {}
+})
 if ($script:firstRun) {
   $script:firstRun = $false; Save-Settings
   $script:form.Show()

@@ -1,7 +1,7 @@
 {
  "version": "1.0.0",
  "files": {
-  "tray_app.ps1": "8e4c19d6c7a8d9f324b467a2690574f2a43e6e68948438c632a2548ae57e0a02",
+  "tray_app.ps1": "24a0f56e40e3188e55041044c14baa23771161e42900d4b5203d250b9fe0c60c",
   "tray_snapshot.py": "b9ff15f8f1bf1c13effba5f59d89fc91a82b77ca6b445bf746c11754c9a53d9a",
   "uninstall_tray.ps1": "546927f39e77df6b10d4a3c829746283f08a888cd915e8a5325a00801befa326"
  }
