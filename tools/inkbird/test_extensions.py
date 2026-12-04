@@ -44,3 +44,38 @@ class ExtensionTests(unittest.TestCase):
                 self.assertFalse(ext.publish_ha(root,cfg,s))
                 self.assertEqual(send.call_count,3)
             self.assertFalse(ext.publish_ha(root,cfg,{**s,"scan_ok":False}))
+
+    def test_rate_gate_boundaries_and_optional_measurements(self):
+        last={"time":100,"temp_c":20,"humidity":50,"battery":90}
+        self.assertTrue(ext.should_publish({},20,50,90,100))
+        self.assertFalse(ext.should_publish(last,20,51,90,129))
+        self.assertTrue(ext.should_publish(last,20,51,90,130))
+        self.assertTrue(ext.should_publish(last,20,50,89,130))
+        self.assertFalse(ext.should_publish(last,20,None,None,130))
+        self.assertTrue(ext.should_publish(last,20,None,None,220))
+
+    def test_failed_bridge_does_not_advance_receipt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            status={"scan_ok":True,"latest":{"stale":False,"temperature_c":20,"humidity_percent":40,"battery_percent":None}}
+            cfg={"home_assistant":{"url":"https://example.invalid","token":"synthetic"}}
+            with patch("extensions.urllib.request.urlopen") as send:
+                send.return_value.__enter__.return_value.status=500
+                with self.assertRaises(OSError):
+                    ext.publish_ha(root,cfg,status)
+                self.assertFalse((root/"ha-receipt.json").exists())
+                send.return_value.__enter__.return_value.status=201
+                self.assertTrue(ext.publish_ha(root,cfg,status))
+                self.assertEqual(send.call_count,3)
+                self.assertTrue((root/"ha-receipt.json").exists())
+
+    def test_bridge_rejects_invalid_destination_and_stale_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            status={"scan_ok":True,"latest":{"stale":False,"temperature_c":20,"humidity_percent":40,"battery_percent":90}}
+            with patch("extensions.urllib.request.urlopen") as send:
+                for ha in ({"url":"http://example.invalid","token":"fake"},{"url":"https://example.invalid","token":"fake","entity_prefix":"bad/id"}):
+                    with self.assertRaises(ValueError):
+                        ext.publish_ha(root,{"home_assistant":ha},status)
+                self.assertFalse(ext.publish_ha(root,{"home_assistant":{"url":"https://example.invalid","token":"fake"}},{**status,"latest":{**status["latest"],"stale":True}}))
+                send.assert_not_called()

@@ -37,7 +37,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           python -m pip install 'lizard>=1.24.0,<2'
-          python -m lizard collector.py test_collector.py --CCN 4 --warnings_only
+          python -m lizard collector.py test_collector.py extensions.py --CCN 4 --warnings_only
       - name: Compile native Intel macOS menu companion
         if: runner.os == 'macOS'
         run: swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o /tmp/dadlan-inkbird-menu
