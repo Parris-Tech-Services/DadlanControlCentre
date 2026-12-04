@@ -1,4 +1,4 @@
-﻿$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/main/live/inkbird/windows'
+$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/5e45549bd2dc94faf62a7ff7eb8be719fe520497/live/inkbird/windows'
 $AppRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdTray'
 $CollectorRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdBackup'
 $ErrorActionPreference = 'Stop'
