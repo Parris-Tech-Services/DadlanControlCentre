@@ -92,3 +92,20 @@ Status meanings: TODO = implementation or remediation; VERIFY = implemented/conf
 - HL: [JoshHealth PR #13](https://github.com/Parris-Tech-Services/JoshHealth/pull/13) and prior private health release verification. Do not copy private data or notes into this repository.
 - [Continuity PR #17](https://github.com/Parris-Tech-Services/DadlanControlCentre/pull/17), [existing production dashboard](https://dadlan-inkbird.vercel.app/#continuity). Prior conversation acceptance evidence and derived acceptance details are explicitly labelled rather than claimed as existing source requirements.
 - Reviewed dedicated Inkbird docs, relevant DadLAN/HealthLens and JoshHub project/task/monitoring handoff docs, and open Inkbird issue search in accessible repositories. No matching open issues were returned in DadLAN, JoshHub, JoshHealth or AntiSlop. Full portfolio-wide document sweep hit connector call limits; private JoshMemory handover record and AutoPatch issue search were inaccessible/unconfirmed. This is the consolidated list of **identified** items, not a claim that every historical file or private branch was exhaustively inspected. Keep this backlog current when new evidence becomes available.
+
+## Owner's 12-item acceptance list (4 December 2026)
+
+This scoreboard preserves the owner's exact remaining milestone order. The more detailed 55-item engineering backlog above remains authoritative for collector scope and evidence. Do not start physical interruption tests without an approved maintenance window.
+
+1. [ ] Verify physical iMac shutdown and real ThinkPad takeover.
+2. [ ] Verify automatic failback after iMac recovery.
+3. [ ] Verify a real ThinkPad collection cycle with the display actually off.
+4. [ ] Verify Windows restart/logon recovery and queue continuity.
+5. [ ] **PARTIAL — implementation added locally:** native Windows Forms monitor, colored notification-area icon, separate limited logon task installer, local status/SQLite view, and safe stale/unknown lightning/BOM states. Install and confirm the real ThinkPad window/tray behavior before marking complete.
+6. [ ] **PARTIAL — implementation added locally:** one-shot deduplicated low-battery, collector-stale, sync-pending and nearby-observation notification paths. Verify receipt/Focus Assist interaction on the real Windows desktop.
+7. [ ] Verify Android background notifications on a real phone; the current page-open browser service worker is not background push.
+8. [ ] Recover/establish an authorized reliable Blitzortung feed; indexed Parris-Tech-Services, JoshDashboard4 and JoshMemory searches found no relay endpoint.
+9. [ ] Improve lightning coverage continuity; keep protection GREY while feed or home-radius coverage is insufficient.
+10. [ ] Rotate to a dedicated short-expiry Gist read/write collector credential and verify a genuine upload.
+11. [ ] Resolve account billing before hosted GitHub Actions can run; use local checks without paid usage until then.
+12. [ ] Determine whether BLE and the per-user credential work before Windows user logon; do not replace the present logon task until proven.
