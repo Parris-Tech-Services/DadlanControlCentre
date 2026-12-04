@@ -2,15 +2,15 @@
  "schema": 2,
  "about": "Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every 2 minutes on a Mac and published about every 5 minutes. Times are UTC. 'recent' holds every individual reading from the last 24 hours; 'hours' holds 30 days of hourly aggregates. Dew point (°C) is calculated from temperature and humidity. If latest.observed_at_utc is more than 15 minutes old, the collector is offline and the reading is stale.",
  "model": "IBS-TH2 Plus",
- "summary": "Latest: 28.44 °C, 47.81 % RH at 2026-12-04T01:24:00+00:00.",
+ "summary": "Latest: 28.55 °C, 47.4 % RH at 2026-12-04T01:32:00+00:00.",
  "latest": {
-  "observed_at_utc": "2026-12-04T01:24:00+00:00",
-  "temperature_c": 28.44,
-  "humidity_percent": 47.81,
-  "dew_point_c": 16.3,
+  "observed_at_utc": "2026-12-04T01:32:00+00:00",
+  "temperature_c": 28.55,
+  "humidity_percent": 47.4,
+  "dew_point_c": 16.27,
   "battery_percent": 100.0
  },
- "published_at_utc": "2026-12-04T01:25:48+00:00",
+ "published_at_utc": "2026-12-04T01:32:51+00:00",
  "interval": "hourly aggregates",
  "updated_hour_utc": "2026-12-04T01:00:00+00:00",
  "recent": [
@@ -3597,6 +3597,27 @@
    "humidity_percent": 47.81,
    "dew_point_c": 16.3,
    "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-04T01:26:00+00:00",
+   "temperature_c": 28.43,
+   "humidity_percent": 47.72,
+   "dew_point_c": 16.27,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-04T01:30:00+00:00",
+   "temperature_c": 28.49,
+   "humidity_percent": 47.72,
+   "dew_point_c": 16.32,
+   "battery_percent": 100.0
+  },
+  {
+   "observed_at_utc": "2026-12-04T01:32:00+00:00",
+   "temperature_c": 28.55,
+   "humidity_percent": 47.4,
+   "dew_point_c": 16.27,
+   "battery_percent": 100.0
   }
  ],
  "hours": [
@@ -4202,18 +4223,18 @@
   },
   {
    "hour_utc": "2026-12-04T01:00:00+00:00",
-   "samples": 11,
+   "samples": 14,
    "temp_c": {
     "min": 28.18,
-    "max": 28.48,
-    "mean": 28.33
+    "max": 28.55,
+    "mean": 28.37
    },
    "humidity_pct": {
-    "min": 47.7,
+    "min": 47.4,
     "max": 48.09,
-    "mean": 47.88
+    "mean": 47.82
    },
-   "dew_point_c_mean": 16.23
+   "dew_point_c_mean": 16.24
   }
  ]
 }
