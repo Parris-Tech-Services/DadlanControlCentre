@@ -84,6 +84,37 @@ class InkbirdMergeTests(unittest.TestCase):
         self.assertEqual(result["hours"][1]["temp_c"]["mean"], 25)
         self.assertEqual(result["latest"]["temperature_c"], 26)
 
+    def test_partial_hour_recovers_only_nonoverlapping_samples(self):
+        primary_rows=[reading("observed_at_utc","08:00:00",20),reading("observed_at_utc","08:02:00",22)]
+        primary_hour={"hour_utc":"2026-12-04T08:00:00Z","samples":2,
+                      "temp_c":{"min":20,"max":22,"mean":21},
+                      "humidity_pct":{"min":45,"max":45,"mean":45}}
+        backup={"readings":[reading("at","08:04:00",99),reading("at","08:10:00",24),
+                            reading("at","08:11:00",26)]}
+        primary={"recent":primary_rows,"latest":primary_rows[-1],"hours":[primary_hour],
+                 "published_at_utc":"2026-12-04T09:00:00Z"}
+        result=merge(primary,backup)["hours"][0]
+        self.assertEqual(result["samples"],2)
+        self.assertEqual(result["temp_c"],primary_hour["temp_c"])
+        self.assertEqual(result["recovery"]["backup_samples"],1)
+        self.assertEqual(result["recovery"]["combined"]["samples"],3)
+        self.assertEqual(result["recovery"]["combined"]["temp_c"]["mean"],22.67)
+        incomplete={**primary,"recent":primary_rows[1:]}
+        self.assertNotIn("recovery",merge(incomplete,backup)["hours"][0])
+        current={**primary,"published_at_utc":"2026-12-04T08:30:00Z"}
+        self.assertNotIn("recovery",merge(current,backup)["hours"][0])
+        mismatch={**primary,"hours":[{**primary_hour,"temp_c":{"min":20,"max":22,"mean":22}}]}
+        self.assertNotIn("recovery",merge(mismatch,backup)["hours"][0])
+
+    def test_recovery_retained_on_rollover_but_not_after_primary_revision(self):
+        row={"hour_utc":"2026-12-04T08:00:00Z","source":"imac","samples":2,
+             "temp_c":{"min":20,"max":22,"mean":21},"humidity_pct":{"min":45,"max":45,"mean":45}}
+        prior={**row,"recovery":{"backup_samples":1,"primary_samples":2}}
+        self.assertEqual(mirror.keep_recovery(row,prior),prior)
+        revised={**row,"samples":3}
+        self.assertNotIn("recovery",mirror.keep_recovery(revised,prior))
+        self.assertNotIn("recovery",mirror.keep_recovery({**row,"source":"thinkpad"},prior))
+
 
 if __name__ == "__main__":
     unittest.main()

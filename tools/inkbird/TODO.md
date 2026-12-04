@@ -75,7 +75,7 @@ Status meanings: TODO = implementation or remediation; VERIFY = implemented/conf
 52. [ ] **BLOCKED: hardware** — Add second room sensor for continuous multi-room/bedroom measurements; verify identity, placement, overlap, deduplication and recovery. Existing private multi-file comparison is already deployed. *(Sources: U.)*
 53. [ ] **OPTIONAL** — Package and sign/notarise Mac installer/menu companion if distributing it; verify clean install and login persistence without weakening Gatekeeper. *(Sources: R, T.)*
 54. [ ] **OPTIONAL** — Support other Inkbird models requiring active connections only with verified protocol/model-specific tests; current IBS-TH2 Plus passive collector remains unchanged. *(Sources: R, T.)*
-55. [ ] **OPTIONAL / DERIVED** — Evaluate historical partial-hour merge improvement: retain genuine source-labelled backup samples in partially covered primary hours without double-counting or silently replacing authoritative aggregates; preserve original observations and test real overlapping archive recovery. *(Sources: H, U; derived from documented archive limitation.)*
+55. [ ] **PARTIAL** — Existing combined data-branch observations confirm 13 iMac + 1 ThinkPad in 16:00–17:00 AEDT and 15 iMac + 4 ThinkPad in 17:00–18:00 AEDT, with zero shared five-minute slots. Added separate recovery summaries gated by complete primary membership and aggregate agreement. Original hourly stats unchanged; historical rollover retains compatible supplements. CI and real mirror deployment verification required.
 
 ## Completed — do not reimplement
 

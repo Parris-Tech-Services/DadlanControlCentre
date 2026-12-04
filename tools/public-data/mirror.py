@@ -99,11 +99,26 @@ def prefer_prior_hour(row, previous):
         previous.get("source") != "thinkpad" or previous["samples"] > row["samples"])
 
 
+def same_primary(row, prior):
+    return (row.get("source", "imac") == "imac"
+            and all(row.get(k) == prior.get(k) for k in ("samples", "temp_c", "humidity_pct")))
+
+
+def keep_recovery(row, prior):
+    """Retain historical supplements only with unchanged primary statistics."""
+    recovery = prior.get("recovery")
+    if not recovery or not same_primary(row, prior):
+        return row
+    if row.get("recovery", {}).get("backup_samples", 0) >= recovery.get("backup_samples", 0):
+        return row
+    return {**row, "recovery": recovery}
+
+
 def reconcile_hours(hours, previous):
     result = []
     for at, row in hours.items():
         prior = previous.get(at, row)
-        result.append(prior if prefer_prior_hour(row, prior) else row)
+        result.append(prior if prefer_prior_hour(row, prior) else keep_recovery(row, prior))
     return result
 
 
