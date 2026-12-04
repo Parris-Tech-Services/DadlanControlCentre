@@ -15,7 +15,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from inkbird_merge import iso, timestamp
+from inkbird_merge import indexed_hours
 from inkbird_merge import merge as merge_inkbird
 
 BACKUP_FILE = "inkbird-collector-thinkpad.json"
@@ -94,22 +94,28 @@ def history_doc(name: str, feed: dict, old_rows: list) -> dict:
             rows_key: merge_rows(old_rows, feed.get(rows_key, []), key)}
 
 
+def prefer_prior_hour(row, previous):
+    return row.get("source") == "thinkpad" and (
+        previous.get("source") != "thinkpad" or previous["samples"] > row["samples"])
+
+
+def reconcile_hours(hours, previous):
+    result = []
+    for at, row in hours.items():
+        prior = previous.get(at, row)
+        result.append(prior if prefer_prior_hour(row, prior) else row)
+    return result
+
+
 def mirror_feed(out: Path, name: str, feed: dict) -> bool:
     folder, rows_key, _, _ = FEEDS[name]
     history_path = out / folder / "history.json"
     old = json.loads(history_path.read_text()).get(rows_key, []) if history_path.exists() else []
     if name == "inkbird.json":
-        old = [{**row, "hour_utc": iso(at)} for row in old
-               if (at := timestamp(row.get("hour_utc"))) is not None]
-        previous = {row["hour_utc"]: row for row in old}
-        hours = [{**row, "hour_utc": iso(at)} for row in feed.get("hours", [])
-                 if (at := timestamp(row.get("hour_utc"))) is not None]
-        for row in hours:
-            existing = previous.get(row["hour_utc"], row)
-            if row.get("source") == "thinkpad" and (
-                    existing.get("source") != "thinkpad" or existing["samples"] > row["samples"]):
-                row.update(existing)
-        feed = {**feed, "hours": hours}
+        previous = indexed_hours(old)
+        hours = indexed_hours(feed.get("hours", []))
+        feed = {**feed, "hours": reconcile_hours(hours, previous)}
+        old = list(previous.values())
     changed = write_json(out / folder / "latest.json", feed)
     return write_json(history_path, history_doc(name, feed, old)) or changed
 
@@ -124,23 +130,31 @@ def readme(found: dict) -> str:
     return "\n".join(lines)
 
 
+def configured_backup(backup):
+    collector = backup.get("collector", {})
+    return (backup.get("kind") == "inkbird-collector"
+            and collector.get("id") == "thinkpad" and collector.get("role") == "backup")
+
+
+def read_backup(url, fetch):
+    if not url:
+        return {}
+    try:
+        backup = fetch(url, None)
+    except (OSError, ValueError):
+        return {}
+    return backup if configured_backup(backup) else {}
+
+
+def combined_feed(name, feed, backup):
+    return merge_inkbird(feed, backup) if name == "inkbird.json" and backup else feed
+
+
 def run(out: Path, user: str, token: str | None, fetch=get_json) -> list:
     found = newest_files(list_gists(user, token, fetch), (*FEEDS, BACKUP_FILE))
-    backup_url = found.pop(BACKUP_FILE, None)
-    changed = []
-    for name, url in sorted(found.items()):
-        feed = fetch(url, None)
-        if name == "inkbird.json" and backup_url:
-            try:
-                backup = fetch(backup_url, None)
-            except (OSError, ValueError):
-                backup = {}
-            collector = backup.get("collector", {})
-            if (backup.get("kind") == "inkbird-collector"
-                    and collector.get("id") == "thinkpad" and collector.get("role") == "backup"):
-                feed = merge_inkbird(feed, backup)
-        if mirror_feed(out, name, feed):
-            changed.append(name)
+    backup = read_backup(found.pop(BACKUP_FILE, None), fetch)
+    changed = [name for name, url in sorted(found.items())
+               if mirror_feed(out, name, combined_feed(name, fetch(url, None), backup))]
     write_text(out / "README.md", readme(found))
     return changed
 
