@@ -134,6 +134,44 @@ All commands accept `--root DIR`. The default is `~/Library/Application Support/
 - After sleep or an outage, only the latest daily and weekly periods are considered. Reports for periods before the first reading are skipped.
 - Local-only reports also get a receipt. Turning on SMTP later doesn't email old reports.
 
+## Windows backup collector (battery-powered laptop)
+
+A second, independent collector for storms, power cuts and Mac failures. It listens to the **same sensor passively**, so
+it never fights the Mac for a Bluetooth connection. Source: [`windows/`](windows/); merge logic: `merge_collectors.py`.
+
+**Install (Windows 10/11, no administrator needed):**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://parris-tech-services.github.io/DadlanControlCentre/inkbird/windows/install.ps1 | iex"
+```
+
+The installer verifies the release's SHA-256, builds a private Python environment with pinned packages, runs the
+self-test, turns Bluetooth on, finds the sensor, registers a logon task that runs on battery, and waits for a live
+reading. To keep running with the lid shut, save the script and run it with `-File ... -LidCloseDoNothing` (undone on
+uninstall). Uninstall: `powershell -File "%LOCALAPPDATA%\DadLAN\InkbirdBackup\uninstall.ps1"` (keeps unsent readings
+unless `-RemoveData -Force`). Store the upload token with `backup_collector.py set-token`.
+
+| Behaviour | How |
+| --- | --- |
+| Readings | One real reading per 5-minute slot (temperature, humidity, sensor battery, signal strength) into a crash-safe SQLite buffer (WAL, `synchronous=FULL`). A missed slot stays empty. |
+| Failover / failback | Watches the Mac's public feed. Silent for more than 20 min -> takes over publishing. Mac fresh (under 10 min) for two checks -> hands back. An unreachable GitHub is never treated as "Mac down". |
+| Gap filling | Uploads every reading the Mac's feed does not already contain, so even a short Mac outage is filled afterwards. |
+| Offline | Buffers locally and uploads everything unsent when the connection returns. Upload is idempotent. |
+| Deduplication | The mirror keeps one source per 5-minute slot, the Mac preferred, so both collectors running is harmless. |
+| Power | Scans stop about 1 s after the first reading; below-normal priority plus EcoQoS; heartbeat halves on battery. `SetThreadExecutionState` stops idle sleep while the screen may switch off. |
+| Low battery | At 20% an event is logged. At 10% on battery: final upload, database checkpoint, then no scanning until mains returns or charge reaches 25%. |
+| Bluetooth | Scan errors trigger a radio restart (`bt_radio.ps1`); an unreachable sensor and its recovery are logged as events. |
+| Credentials | The token lives in Windows Credential Manager (DPAPI), never in a file or GitHub. Prefer a classic token with only the `gist` scope. |
+| Updates | The supervisor checks a CI-built manifest every 6 h, verifies its SHA-256, self-tests the release, runs it on probation, and rolls back (never retrying that version) unless it completes two healthy cycles. Unlike the Mac updater, this follows `main` through CI rather than a locally approved commit. |
+
+**Published:** a public gist `inkbird-collector-thinkpad.json` with readings, failover events and a heartbeat (laptop
+battery %, mains or battery, signal strength, buffered count, version) and a hash of the sensor address. Anyone can read it.
+
+**Not verified or not implemented:**
+
+- Unattended restart while sitting at the Windows sign-in screen: the task starts at user logon, so enable automatic sign-in if you want that.
+- Recovery of history stored in the sensor: the IBS-TH2 Plus exposes a proprietary GATT service (`5833ff01-...`) whose history protocol is undocumented, and guessing writes to the device is unsafe. Gaps can still be filled from an Inkbird app CSV export with `history_import.py`.
+
 ## Menu bar and Home Assistant (optional)
 
 Each `run` rewrites `status.json` in the data folder. It's derived from the database and never authoritative. It holds the latest reading with freshness, battery, signal strength, dew point and vapour pressure deficit.
