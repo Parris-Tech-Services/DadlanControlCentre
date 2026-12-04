@@ -77,6 +77,20 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('Conflicting duplicate')")
         page.locator("#clearRooms").click()
         assert page.locator("#roomRows tr").count()==0
+        page.wait_for_function("document.querySelector('#continuityState').textContent.includes('ThinkPad feed fetched')")
+        assert page.locator("#continuityStrip span").count()==288
+        # Deterministic storm gap: 16:30 to 17:26, two actual backup observations.
+        audit=page.evaluate("""() => {
+          const a=Date.parse('2026-12-04T05:30:00Z'), z=a+56*60000;
+          const r=t=>({observed_at_utc:new Date(t).toISOString(),temperature_c:29,humidity_percent:40});
+          const b=t=>({at:new Date(t).toISOString(),temperature_c:28,humidity_percent:41});
+          return continuityAudit({recent:[r(a),r(z)]},{readings:[b(a+20*60000),b(a+40*60000)]},z+600000,true,true);
+        }""")
+        gap=audit["gaps"][0]
+        assert gap["duration"]==56*60000 and gap["missed"]==27
+        assert gap["recovered"]==2 and gap["longest"]==20*60000
+        assert audit["states"].count("backup")==2
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
         assert not errors,errors
         print(f"Chromium synthetic feed, heatmap, seasonal, surface input, warning and overflow checks: {width}px PASS")
         page.close()

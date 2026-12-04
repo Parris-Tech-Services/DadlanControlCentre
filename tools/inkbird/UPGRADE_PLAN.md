@@ -46,3 +46,6 @@ Implemented in existing dashboard: selected period percentile bands, sample-weig
 
 ### Private multi-room comparison
 The existing dashboard now accepts up to eight normalized history CSVs entirely in memory. It compares only common completed hourly buckets, preserves separate file labels and rejects conflicting duplicates or timezone-free timestamps. Clear files removes in-memory records. No public publishing or automatic device enrolment. Actual continuous multi-room collection still requires additional physical sensors and identity/placement validation. The vendor history protocol is not established; use the official export and the existing normalization tool.
+
+### Storm continuity audit (4 December 2026)
+The dashboard retains the raw primary feed separately from its combined display, counts occupied complete five-minute buckets, and identifies primary gaps of at least ten minutes with genuine backup observations and longest residual inter-observation interval. Two-minute missed-slot estimates are only shown when boundary timestamps align; no fabricated sensor readings. Feed-fetch failures yield unknown rather than certainty. Existing Windows failover policy, archive merge, sensor hardware and storm safety logic are unchanged.
