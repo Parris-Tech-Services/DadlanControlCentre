@@ -1,4 +1,4 @@
-$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/5e45549bd2dc94faf62a7ff7eb8be719fe520497/live/inkbird/windows'
+﻿$BaseUrl = 'https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/5e45549bd2dc94faf62a7ff7eb8be719fe520497/live/inkbird/windows'
 $AppRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdTray'
 $CollectorRoot = Join-Path $env:LOCALAPPDATA 'DadLAN\InkbirdBackup'
 $ErrorActionPreference = 'Stop'
@@ -34,8 +34,8 @@ try {
 Set-Content -Path (Join-Path $AppRoot 'tray-version.txt') -Value $manifest.version -NoNewline -Encoding ascii
 
 # Keep saved local coordinates and notification history private to this Windows account.
-$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-& icacls.exe $AppRoot /inheritance:r /grant:r "$($sid):(OI)(CI)F" 'SYSTEM:(OI)(CI)F' | Out-Null
+$account = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+& icacls.exe $AppRoot /inheritance:r /grant:r "$($account):(OI)(CI)F" 'SYSTEM:(OI)(CI)F' | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Could not set the tray app private directory permissions.' }
 
 $pwsh = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
