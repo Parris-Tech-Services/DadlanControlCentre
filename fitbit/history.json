@@ -1,7 +1,7 @@
 {
  "about": "Fitbit daily summaries via the Google Health API, from the Mac. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json",
- "updated_from_feed_at_utc": "2026-12-04T02:04:26+00:00",
+ "updated_from_feed_at_utc": "2026-12-04T03:04:56+00:00",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
   "steps": "steps that day",
@@ -540,8 +540,8 @@
   },
   {
    "date": "2026-12-04",
-   "steps": 2852.0,
-   "distance_m": 1920.53,
+   "steps": 2918.0,
+   "distance_m": 1965.08,
    "heart_rate_mean_bpm": 63.65,
    "heart_rate_min_bpm": 46.0,
    "heart_rate_max_bpm": 109.0,
