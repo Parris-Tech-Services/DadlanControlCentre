@@ -1,6 +1,6 @@
 # Inkbird — canonical numbered outstanding backlog
 
-Audit date: 4 December 2026 (Australia/Sydney). **55 outstanding or unverified items.** Owner: DadLAN Control Centre for Inkbird; JoshHub for storm/UI; JoshHealth for private health; existing AntiSlop/AutoPatch/ForgeGrid for quality, updates and operations. This is the consolidated work queue, not another dashboard or deployment.
+Audit date: 4 December 2026 (Australia/Sydney). **55 stable task IDs (see checkbox status).** Owner: DadLAN Control Centre for Inkbird; JoshHub for storm/UI; JoshHealth for private health; existing AntiSlop/AutoPatch/ForgeGrid for quality, updates and operations. This is the consolidated work queue, not another dashboard or deployment.
 
 Status meanings: TODO = implementation or remediation; VERIFY = implemented/configured but missing acceptance evidence; BLOCKED = dependency or permissions; OPTIONAL = conditional on owner choice. Priority is an audit decision, not a new spending or hardware authorisation. Keep numbers stable; mark completed items with evidence/commit rather than renumbering. Do not count fixture success as physical-device proof. No purchase, private data publication, credential changes, physical shutdown or new paid service is authorised by this list.
 
@@ -9,7 +9,7 @@ Status meanings: TODO = implementation or remediation; VERIFY = implemented/conf
 1. [ ] **BLOCKED: export** — Export the IBS-TH2 Plus history from the vendor app; retain the original privately, confirm time zone, units, cadence and active probe. *(Sources: R, U, T.)*
 2. [ ] **BLOCKED: export** — Normalize and validate the CSV with history_import.py, resolve duplicate/conflicting timestamps, back up local storage, and reconcile actual missing measurements for 4 December 16:32–17:24 AEDT. Verify against both collector records; publish nothing new without permission. *(Sources: R, U, H; storm audit.)*
 3. [ ] **BLOCKED: protocol evidence** — Research and validate the exact model-specific GATT history-read protocol before enabling automatic on-device backfill. Do not use BirdMenu's different-model commands or guessed writes. *(Sources: R, U, T.)*
-4. [ ] **VERIFY** — Check actual ThinkPad observations against today's 56-minute iMac gap; count recovered five-minute slots and remaining gaps, distinguishing primary missing slots from measurements unavailable from either device. *(Sources: H, U; continuity deployment.)*
+4. [x] **VERIFIED COMPLETE** — Read the combined data-branch archive: five source-labelled ThinkPad measurements within the primary gap (16:59:56, 17:05:05, 17:10:05, 17:15:05, 17:20:05 AEDT); longest received-observation interval 29m56s, not 56m. This does not replace the 27 original two-minute iMac slots or prove all local readings were uploaded. Evidence: data branch inkbird/latest.json, inspected 4 Dec.
 5. [ ] **VERIFY** — Prove that a real primary outage results in a current ThinkPad upload and that the source-labelled archive retains it. Existing fixture coverage is not physical proof. *(Sources: H.)*
 6. [ ] **VERIFY** — Prove physical failback after iMac recovery, including the two primary-fresh checks and no duplicate samples. *(Sources: H.)*
 7. [ ] **VERIFY** — Test temporary internet loss and recovery: local SQLite buffer survives, queued observations upload idempotently and archive matches. *(Sources: H, R.)*
@@ -61,9 +61,9 @@ Status meanings: TODO = implementation or remediation; VERIFY = implemented/conf
 ## P2 — Storm-awareness dependencies in JoshHub (not a safety guarantee)
 
 43. [ ] **BLOCKED: licensed source** — Obtain authorised continuous lightning coverage / approved Blitzortung relay or equivalent; establish coverage and latency before any reduced-risk guidance. Current warehouse gaps cannot establish safety. *(Sources: H, J.)*
-44. [ ] **TODO** — Add evidence-based approaching-storm detection and check machine-readable BOM warning integration with permitted usage; keep unknown coverage grey. *(Sources: H, J.)*
+44. [ ] **PARTIAL** — Machine-readable official BOM NSW/ACT warning feed deployed and verified in JoshHub PR #101 per HANDOVER.md; approaching-storm detection and continuous source coverage remain outstanding. Keep unknown coverage grey. *(Sources: H, J.)*
 45. [ ] **BLOCKED: owner browser** — Configure home coordinates locally in the owner's browser; verify persistence and no coordinate-bearing network requests. Keep exact coordinates private. *(Sources: H, J.)*
-46. [ ] **TODO** — Complete Android notification delivery and verify desktop/mobile alert receipt, permission, manual reset and reload behavior; browser desktop notifications require an open page. *(Sources: H, J.)*
+46. [ ] **PARTIAL** — Android Chromium emulation verified service worker registration and simulated notification/history (JoshHub PR #101). Real Android handset delivery and background push remain outstanding; open page required. *(Sources: H, J.)*
 47. [ ] **VERIFY** — Verify storm guidance against continuous real source observations, stale/failed fetch, quiet-window reset and manual observations; keep electrical disconnection/reconnection a manual decision. *(Sources: H, J.)*
 
 ## P3 — Optional hardware and further engineering

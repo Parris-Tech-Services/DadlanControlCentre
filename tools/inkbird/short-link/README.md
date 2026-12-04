@@ -1,16 +1,7 @@
-# claude-inkbird.vercel.app
+# Inkbird production and legacy addresses
 
-Short address for the Mac installer: open https://claude-inkbird.vercel.app on the Mac, or run
-`curl -fsSL https://claude-inkbird.vercel.app/install.sh | bash`.
+Canonical device dashboard and installer: https://dadlan-inkbird.vercel.app/ and https://dadlan-inkbird.vercel.app/setup. DadLAN Control Centre owns the source at live/inkbird/dashboard.html and live/inkbird/install.sh. JoshHub remains the canonical super-app.
 
-The Vercel project `claude-inkbird` (team joshualparris-projects) deploys only `vercel.json` from this folder.
-It proxies `/` and `/install.sh` to `live/inkbird/` on the `main` branch via raw.githubusercontent.com. `install.sh`
-then downloads `tools/inkbird` from GitHub's tarball of `main`. Nothing is copied to Vercel, so the link always
-serves the current version. It deliberately doesn't use GitHub Pages: while the repo's Pages source is
-"Deploy from a branch", the branch build and the Actions deploy overwrite each other.
+The existing dadlan-inkbird Vercel project uses reviewed source uploads and preserves its Fitbit/API routes and configuration. The older claude-inkbird Vercel project was a raw-main proxy configured here. It is a legacy address; its history route previously returned 404. Do not create another project or replace the production configuration with this legacy proxy. Reconciliation and a reproducible deployment are tracked in TODO.md item 23.
 
-Redeploy only after changing `vercel.json` (Vercel MCP `create_deployment` with this file, target `production`,
-or `vercel deploy --prod` from this folder).
-
-`dadlan-inkbird.vercel.app` is a separate project another agent created with a hand-uploaded ZIP. It is not
-built from this repo.
+Install or update only through the documented reviewed-release process. See [collector README](../README.md) and [handover](../HANDOVER.md).

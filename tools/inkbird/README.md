@@ -6,7 +6,7 @@ Assurance tier: 2 (keeps a household readings history someone would care about l
 Canonical repository: https://github.com/Parris-Tech-Services/DadlanControlCentre (tools/inkbird)
 ```
 
-Local-first temperature and humidity logging on a Mac from a passive-advertising Inkbird sensor, with daily and weekly reports. There's no hub and there are no open network ports. Publishing public hourly aggregates is opt-in and off by default.
+Local-first temperature and humidity logging from a passive-advertising Inkbird sensor, with an iMac primary and a ThinkPad backup. Daily and weekly reports are supported. No inbound collector network ports are required. JoshHub remains the canonical super-app. Publishing is opt-in; the existing authorised public feed includes recent individual readings and hourly aggregates. See the privacy section below.
 
 The target sensor is an **IBS-TH2 Plus**. It advertises as `sps`, so inkbird-ble labels it `IBS-TH`, and that label is expected. See [THIRD_PARTY.md](THIRD_PARTY.md) for the model evidence and reused open-source work.
 
@@ -17,17 +17,17 @@ The target sensor is an **IBS-TH2 Plus**. It advertises as `sps`, so inkbird-ble
 | Storage, aggregation, DST-aware periods, report retry/backoff, config checks, schema upgrade, backup restore | `python collector.py self-test`, which runs in CI on every change |
 | Decoding | Real `sps`-family (IBS-TH / TH2 Plus), ITH-13-B and temperature-only `tps` advertisement captures from the inkbird-ble project go through the same code path the Mac uses |
 | Platforms | CI runs on Ubuntu and **Intel macOS** (Python 3.12), and compiles `Menu.swift` on macOS. This is still not a Bluetooth test |
-| Code complexity | CI CRAP gate on `collector.py` and its tests: cyclomatic complexity ≤ 4. `extensions.py` doesn't pass yet (`should_publish` 9, `publish_ha` 12) |
-| **Not yet verified** | macOS install, a live reading from your sensor, launchd Bluetooth permission, a real DeepSeek reply, real Gmail delivery |
+| Code complexity | CI complexity gate: cyclomatic complexity ≤ 4 for collector.py, test_collector.py and extensions.py. See the latest workflow results. |
+| **Not yet verified** | Actual device reboot/failover/failback and recovery acceptance, real optional DeepSeek reply and Gmail delivery; see TODO.md. Mac installation and scheduled publishing have already been observed. |
 
-Synthetic tests are not hardware verification. Treat the collector as unproven until the checklist at the bottom passes on the Mac.
+Synthetic tests are not hardware verification. Installed collectors are operational; remaining physical acceptance checks are in TODO.md.
 
 ## Easiest setup: one line
 
-On the Mac, go to **https://claude-inkbird.vercel.app**. Or open Terminal and paste:
+On the Mac, go to **https://dadlan-inkbird.vercel.app**. Or open Terminal and paste:
 
 ```sh
-curl -fsSL https://claude-inkbird.vercel.app/install.sh | bash
+curl -fsSL https://dadlan-inkbird.vercel.app/install.sh | bash
 ```
 
 That downloads `tools/inkbird` from the `main` branch (GitHub's own tarball, about 300 KB) and runs `Install Inkbird.command`, which:
@@ -36,7 +36,7 @@ That downloads `tools/inkbird` from the `main` branch (GitHub's own tarball, abo
 2. Runs the full self-test on the Mac.
 3. Scans for the sensor and asks you to pick the reading that matches the Inkbird app.
 4. Offers the public feed. Pressing Return means yes.
-5. Takes a first reading and installs the five-minute LaunchAgent.
+5. Takes a first reading and installs the two-minute LaunchAgent.
 6. **Checks that the background job itself can read Bluetooth**, and tells you if macOS blocked it.
 
 It doesn't set up AI or email; add those to `config.json` afterwards.
@@ -115,7 +115,7 @@ Keep the Mac awake, logged in and within Bluetooth range. Display sleep is fine.
 | Command | Purpose |
 | --- | --- |
 | `discover` | 30 s scan; lists decodable sensors and explains any that can't be logged |
-| `run` | One 20 s scan, stores the reading in its 5-minute slot, sends due reports |
+| `run` | One 20 s scan, stores the reading in its 2-minute slot, sends due reports |
 | `status` | JSON computed when you run it: latest reading and its age, 24 h coverage, last scan outcome (with model and signal strength), recent and undelivered reports |
 | `export` | Writes the full history to `history.csv`, with dew point and vapour pressure deficit |
 | `backup` | Consistent, integrity-checked copy of the database into `backups/` |
@@ -137,7 +137,7 @@ All commands accept `--root DIR`. The default is `~/Library/Application Support/
 ## Windows backup collector (battery-powered laptop)
 
 A second, independent collector for storms, power cuts and Mac failures. It listens to the **same sensor passively**, so
-it never fights the Mac for a Bluetooth connection. Source: [`windows/`](windows/); merge logic: `merge_collectors.py`.
+it never fights the Mac for a Bluetooth connection. Source: [`windows/`](windows/); merge logic: [inkbird_merge.py](../public-data/inkbird_merge.py).
 
 **Install (Windows 10/11, no administrator needed):**
 
@@ -161,7 +161,7 @@ unless `-RemoveData -Force`). Store the upload token with `backup_collector.py s
 | Power | Scans stop about 1 s after the first reading; below-normal priority plus EcoQoS; heartbeat halves on battery. `SetThreadExecutionState` stops idle sleep while the screen may switch off. |
 | Low battery | At 20% an event is logged. At 10% on battery: final upload, database checkpoint, then no scanning until mains returns or charge reaches 25%. |
 | Bluetooth | Scan errors trigger a radio restart (`bt_radio.ps1`); an unreachable sensor and its recovery are logged as events. |
-| Credentials | The token lives in Windows Credential Manager (DPAPI), never in a file or GitHub. Prefer a classic token with only the `gist` scope. |
+| Credentials | The token lives in Windows Credential Manager (DPAPI), never in a file or GitHub. Prefer a dedicated short-expiry Gist read/write credential, without repository access. Gist permissions are account-wide; see HANDOVER.md. |
 | Updates | The supervisor checks a CI-built manifest every 6 h, verifies its SHA-256, self-tests the release, runs it on probation, and rolls back (never retrying that version) unless it completes two healthy cycles. Unlike the Mac updater, this follows `main` through CI rather than a locally approved commit. |
 
 **Published:** a public gist `inkbird-collector-thinkpad.json` with readings, failover events and a heartbeat (laptop
@@ -169,7 +169,7 @@ battery %, mains or battery, signal strength, buffered count, version) and a has
 
 **Not verified or not implemented:**
 
-- Unattended restart while sitting at the Windows sign-in screen: the task starts at user logon, so enable automatic sign-in if you want that.
+- Unattended restart before Windows sign-in is unverified: the current task starts at user logon. Validate a least-privileged startup principal and credential/BLE access before replacing it. Do not weaken login security.
 - Recovery of history stored in the sensor: the IBS-TH2 Plus exposes a proprietary GATT service (`5833ff01-...`) whose history protocol is undocumented, and guessing writes to the device is unsafe. Gaps can still be filled from an Inkbird app CSV export with `history_import.py`.
 
 ## Menu bar and Home Assistant (optional)
@@ -190,12 +190,13 @@ The collector then keeps a public Gist (`inkbird.json`) linked to your GitHub ac
 
 - `about`: what the data is, its units, and when to treat it as stale.
 - `summary`: one line.
-- `latest`: the newest temperature and humidity, with its 5-minute time slot in UTC.
+- `latest`: the newest temperature, humidity and sensor battery, with its observed UTC timestamp.
+- `recent`: the rolling 24-hour window of individual readings.
 - `hours`: 30 days of hourly min, max and mean.
 
-The Gist updates when there's a new reading, at most every 15 minutes. It publishes no battery level, location, device IDs or credentials.
+The primary Gist publishes when there is a new reading, at most about every five minutes. It includes a 24-hour individual-reading window and 30 days of hourly aggregates, UTC timestamps, temperature, humidity, derived dew point and sensor battery. It does not publish precise household coordinates, credentials or raw device identifiers. The separately authorised backup Gist includes operational status and a hashed sensor identifier as described above.
 
-Anyone can read and copy that data. Gist revision history keeps about a 15-minute timeline. To stop, revoke the token and delete the Gist. Copies others have made may remain.
+Anyone can read and copy that data. Gist revision history can retain previously published data. To stop, revoke the token and delete the Gist. Copies others have made may remain.
 
 ## Data and recovery
 
@@ -216,11 +217,11 @@ The test suite checks that a backup restores the same rows.
 3. Two scheduled runs in a row show `stored` in `status`, and `collector-error.log` is quiet.
 4. A real daily report arrives (8 pm), then a weekly one (Sunday 6 pm), and their figures match `readings.sqlite3`.
 
-## Not implemented
+## Current integration status
 
-- Outdoor weather comparison.
-- JoshHub integration. JoshHub stays the canonical UI. A future authenticated, read-only bridge could expose allowlisted aggregates and freshness, with `status.json` as the starting point. The opt-in Gist is the only public output. GitHub Pages carries the installer, never household data.
-- Models that need an active Bluetooth connection.
+- Outdoor weather model comparison and the Inkbird dashboard are deployed. The outdoor values are Dubbo model estimates, not a physical outdoor sensor.
+- JoshHub links to the existing private monitor and storm guidance; authenticated device diagnostics and relay attribution still need acceptance. Household data must not enter the public Dubbo directory.
+- Models that need active Bluetooth connections and automatic vendor history retrieval remain unsupported without verified protocols. See TODO.md.
 
 Uninstalling the scheduler keeps all data:
 
@@ -317,4 +318,4 @@ Operational continuity and recovery are recorded in [HANDOVER.md](HANDOVER.md).
 
 ## Current outstanding work
 
-The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older implementation snapshots below may contain superseded status notes.
+The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older handover snapshots may contain superseded status notes.

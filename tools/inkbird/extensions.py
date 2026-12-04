@@ -45,6 +45,20 @@ def export_csv(c, path, zone):
         for ts,t,h,b in c.execute("SELECT ts,temp,humidity,battery FROM readings ORDER BY ts"):
             writer.writerow([dt.datetime.fromtimestamp(ts,zone).isoformat(),t,h,b,dew_point(t,h),vpd(t,h)])
 
+def _humidity_changed(humidity, previous, threshold):
+    if humidity is None or previous is None:
+        return False
+    return abs(humidity-previous) >= threshold
+
+
+def _measurement_changed(last, temp_c, hum, bat, temp_delta, hum_delta):
+    if abs(temp_c-last["temp_c"]) >= temp_delta:
+        return True
+    if _humidity_changed(hum, last.get("humidity"), hum_delta):
+        return True
+    return bat is not None and bat != last.get("battery")
+
+
 def should_publish(last, temp_c, hum, bat, now, min_update_sec=30, force_update_sec=120, temp_delta_thresh=.1, hum_delta_thresh=.5):
     # Adapted from InkbirdBridge._should_update, Max Infeld, MIT.
     if not last:
@@ -54,38 +68,60 @@ def should_publish(last, temp_c, hum, bat, now, min_update_sec=30, force_update_
         return True
     if elapsed < min_update_sec:
         return False
-    if abs(temp_c-last["temp_c"]) >= temp_delta_thresh:
-        return True
-    if hum is not None and last.get("humidity") is not None:
-        if abs(hum-last["humidity"]) >= hum_delta_thresh:
-            return True
-    return bat is not None and bat != last.get("battery")
+    return _measurement_changed(last,temp_c,hum,bat,temp_delta_thresh,hum_delta_thresh)
 
-def publish_ha(root, config, status):
-    """Optional authenticated HTTPS REST bridge; only fresh successful scans."""
-    ha=config.get("home_assistant")
+
+def _eligible_row(status):
     row=status.get("latest")
-    if not ha or not status["scan_ok"] or not row or row["stale"]:
-        return False
+    if not status["scan_ok"] or not row or row["stale"]:
+        return None
+    return row
+
+
+def _ha_destination(ha):
     prefix=ha.get("entity_prefix","sensor.dadlan_inkbird")
     if not re.fullmatch(r"sensor\.[a-z0-9_]+",prefix):
         raise ValueError("Invalid Home Assistant entity prefix")
     url=ha["url"].rstrip("/")
     if not url.startswith("https://"):
         raise ValueError("Home Assistant bridge requires HTTPS")
+    return url,prefix
+
+
+def _send_state(url, prefix, token, suffix, value, unit, klass):
+    payload={"state":str(value),"attributes":{"unit_of_measurement":unit,"device_class":klass,"state_class":"measurement"}}
+    req=urllib.request.Request(url+"/api/states/"+prefix+"_"+suffix,data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=5) as response:
+        if response.status not in (200,201):
+            raise OSError("Home Assistant rejected state")
+
+
+def _send_measurements(ha, destination, t, h, b):
+    url,prefix=destination
+    for suffix,value,unit,klass in [("temperature",t,"°C","temperature"),("humidity",h,"%","humidity"),("battery",b,"%","battery")]:
+        if value is not None:
+            _send_state(url,prefix,ha["token"],suffix,value,unit,klass)
+
+
+def publish_ha(root, config, status):
+    """Optional authenticated HTTPS REST bridge; only fresh successful scans."""
+    ha=config.get("home_assistant")
+    if not ha:
+        return False
+    row=_eligible_row(status)
+    if not row:
+        return False
+    return _publish_eligible(root,ha,row)
+
+
+def _publish_eligible(root, ha, row):
+    destination=_ha_destination(ha)
     receipt=root/"ha-receipt.json"
     last=json.loads(receipt.read_text()) if receipt.exists() else {}
     t,h,b=row["temperature_c"],row["humidity_percent"],row["battery_percent"]
     now=time.time()
     if not should_publish(last,t,h,b,now):
         return False
-    for suffix,value,unit,klass in [("temperature",t,"°C","temperature"),("humidity",h,"%","humidity"),("battery",b,"%","battery")]:
-        if value is None:
-            continue
-        payload={"state":str(value),"attributes":{"unit_of_measurement":unit,"device_class":klass,"state_class":"measurement"}}
-        req=urllib.request.Request(url+"/api/states/"+prefix+"_"+suffix,data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+ha["token"],"Content-Type":"application/json"})
-        with urllib.request.urlopen(req,timeout=5) as response:
-            if response.status not in (200,201):
-                raise OSError("Home Assistant rejected state")
+    _send_measurements(ha,destination,t,h,b)
     atomic_json(receipt,{"time":now,"temp_c":t,"humidity":h,"battery":b})
     return True
