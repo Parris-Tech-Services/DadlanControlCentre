@@ -26,7 +26,7 @@ class TrialTests(unittest.TestCase):
         for key in ("public_gist", "public_iot", "home_assistant", "smtp", "ai"):
             self.config('{"sensor_id":"TEST","'+key+'":{}}')
             with patch.object(trial.collector, "open_db") as db:
-                with self.assertRaises(ValueError):
+                with self.assertRaises((ValueError, trial.collector.ConfigError)):
                     trial.capture(self.root)
                 db.assert_not_called()
 
