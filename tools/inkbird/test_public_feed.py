@@ -101,7 +101,8 @@ class PublicIoTTests(unittest.TestCase):
             self.assertEqual(send.call_count, 3)
             osem, thing, community = [call.args for call in send.call_args_list]
             self.assertEqual(osem[0], "https://api.opensensemap.org/boxes/" + "a"*24 + "/data")
-            self.assertEqual(osem[1], [{"sensor":"b"*24,"value":"22.25"},{"sensor":"c"*24,"value":"48.5"}])
+            self.assertEqual(osem[1], [{"sensor":"b"*24,"value":"22.25","createdAt":"2026-12-02T10:00:00+00:00"},
+                                       {"sensor":"c"*24,"value":"48.5","createdAt":"2026-12-02T10:00:00+00:00"}])
             self.assertEqual(osem[2], {"Authorization":"test-secret"})
             self.assertEqual(set(thing[1]), {"api_key","field1","field2","created_at"})
             self.assertEqual(community[1]["sensordatavalues"], [
