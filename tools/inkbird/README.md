@@ -198,6 +198,12 @@ The primary Gist publishes when there is a new reading, at most about every five
 
 Anyone can read and copy that data. Gist revision history can retain previously published data. To stop, revoke the token and delete the Gist. Copies others have made may remain.
 
+## Local alerts and optional missed-run heartbeat
+
+On an approved installed Mac release, the collector can show notifications for a missing/stale reading (over 15 minutes), sensor battery at or below 20%, and optional high/low temperature or high humidity thresholds. Six-hour reminders, hysteresis and one recovery message per incident are retained in a private local receipt. A missing battery reading is unknown, not a recovery. Failed notifications are retried without recording success.
+
+Optional private config.json settings: alerts.notify (false to disable), alerts.repeat_hours, alerts.stale_minutes, alerts.low_battery_percent, alerts.high_temp_c, alerts.low_temp_c, alerts.high_humidity_percent, alerts.hysteresis. An optional heartbeat object accepts an existing owner-authorised HTTPS url and optional fail_url; successful captures ping it, failed captures use fail_url if configured. Never share heartbeat URLs. No heartbeat is provisioned by default. Real desktop notification permission and receipt remain to be verified. A stopped computer cannot send its own missing-run notification.
+
 ## Data and recovery
 
 Everything lives in the private data folder (mode 700). That includes `readings.sqlite3` (schema v2, upgraded from v1 automatically without rewriting data), the report `.txt` files, `collector.log` and `collector-error.log`. Logs contain no credentials.
