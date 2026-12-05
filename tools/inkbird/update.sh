@@ -51,7 +51,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 mkdir -p "$ROOT/backups"
 STAGE="$(mktemp -d "$ROOT/.update.XXXXXX")"
-files=(collector.py extensions.py public_feed.py setup_mac.py test_collector.py test_extensions.py test_public_feed.py test_setup_mac.py test_th2_plus.py test_upgrade_coverage.py history_import.py test_history_import.py Menu.swift mac-maintenance.sh approved-update.sh recovery_preview.py test_recovery_preview.py test_mac_update.py update.sh)
+files=(collector.py extensions.py public_feed.py setup_mac.py test_collector.py test_extensions.py test_public_feed.py test_setup_mac.py test_th2_plus.py test_upgrade_coverage.py history_import.py test_history_import.py Menu.swift mac-maintenance.sh approved-update.sh recovery_preview.py test_recovery_preview.py test_mac_update.py acceptance_evidence.py test_acceptance_evidence.py test_packaging.py update.sh)
 mkdir "$STAGE/replacement"
 cp -R "$APP/." "$STAGE/replacement/"
 for name in "${files[@]}"; do
