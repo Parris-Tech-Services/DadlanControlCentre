@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-05T01:01:35+00:00",
+ "updated_from_feed_at_utc": "2026-12-05T05:20:24+00:00",
  "fields": {},
  "hours": [
   {
@@ -1090,18 +1090,82 @@
   },
   {
    "hour_utc": "2026-12-05T01:00:00Z",
-   "samples": 1,
+   "samples": 22,
    "temp_c": {
-    "min": 27.55,
-    "max": 27.55,
-    "mean": 27.55
+    "min": 27.29,
+    "max": 27.79,
+    "mean": 27.64
    },
    "humidity_pct": {
-    "min": 38.95,
-    "max": 38.95,
-    "mean": 38.95
+    "min": 36.04,
+    "max": 39.34,
+    "mean": 37.43
    },
-   "dew_point_c_mean": 12.33,
+   "dew_point_c_mean": 11.8,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-05T02:00:00Z",
+   "samples": 26,
+   "temp_c": {
+    "min": 27.56,
+    "max": 28.38,
+    "mean": 27.92
+   },
+   "humidity_pct": {
+    "min": 34.61,
+    "max": 37.01,
+    "mean": 35.97
+   },
+   "dew_point_c_mean": 11.46,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-05T03:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 28.04,
+    "max": 28.55,
+    "mean": 28.34
+   },
+   "humidity_pct": {
+    "min": 32.65,
+    "max": 34.57,
+    "mean": 33.46
+   },
+   "dew_point_c_mean": 10.73,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-05T04:00:00Z",
+   "samples": 26,
+   "temp_c": {
+    "min": 28.4,
+    "max": 28.67,
+    "mean": 28.54
+   },
+   "humidity_pct": {
+    "min": 31.96,
+    "max": 33.21,
+    "mean": 32.55
+   },
+   "dew_point_c_mean": 10.48,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-05T05:00:00Z",
+   "samples": 9,
+   "temp_c": {
+    "min": 28.55,
+    "max": 28.94,
+    "mean": 28.75
+   },
+   "humidity_pct": {
+    "min": 31.92,
+    "max": 32.81,
+    "mean": 32.43
+   },
+   "dew_point_c_mean": 10.61,
    "source": "imac"
   }
  ]
