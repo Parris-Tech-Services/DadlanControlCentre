@@ -1,0 +1,10 @@
+[Unit]
+Description=Sample Inkbird every two minutes for private overlap trial
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=120s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

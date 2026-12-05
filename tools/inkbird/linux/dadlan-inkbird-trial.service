@@ -1,0 +1,9 @@
+[Unit]
+Description=DadLAN private Inkbird Linux overlap sample
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=true
+ExecStart=%h/.local/share/dadlan-inkbird-trial/venv/bin/python %h/.local/share/dadlan-inkbird-trial/code/tools/inkbird/linux/trial.py --root %h/.local/share/dadlan-inkbird-trial
+TimeoutStartSec=90
