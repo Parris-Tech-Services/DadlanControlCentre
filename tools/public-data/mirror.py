@@ -74,15 +74,27 @@ def merge_rows(old: list, new: list, key: str) -> list:
 
 def write_text(path: Path, text: str) -> bool:
     """Write only when the content changed, so unchanged hours make no commit."""
-    if path.exists() and path.read_text() == text:
+    encoded = text.encode("utf-8")
+    if path.exists() and path.read_bytes() == encoded:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_bytes(encoded)
     return True
 
 
 def write_json(path: Path, obj) -> bool:
     return write_text(path, json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+
+
+def read_history(path: Path) -> dict:
+    """Migrate legacy Windows-1252 JSON losslessly for supported characters."""
+    data = path.read_bytes()
+    try:
+        return json.loads(data)
+    except UnicodeDecodeError:
+        # An old Windows writer used the local code page, e.g. 0xb0 for °.
+        # Parse strictly; malformed JSON is never replaced with an empty history.
+        return json.loads(data.decode("cp1252"))
 
 
 def history_doc(name: str, feed: dict, old_rows: list) -> dict:
@@ -125,7 +137,7 @@ def reconcile_hours(hours, previous):
 def mirror_feed(out: Path, name: str, feed: dict) -> bool:
     folder, rows_key, _, _ = FEEDS[name]
     history_path = out / folder / "history.json"
-    old = json.loads(history_path.read_text()).get(rows_key, []) if history_path.exists() else []
+    old = read_history(history_path).get(rows_key, []) if history_path.exists() else []
     if name == "inkbird.json":
         previous = indexed_hours(old)
         hours = indexed_hours(feed.get("hours", []))
