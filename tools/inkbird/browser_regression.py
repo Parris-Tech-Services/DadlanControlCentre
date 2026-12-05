@@ -2,8 +2,9 @@
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 HTML=(Path(__file__).resolve().parents[2]/"live/inkbird/dashboard.html").read_text(encoding="utf-8")
 now=dt.datetime.now(dt.timezone.utc)
@@ -130,3 +131,35 @@ with sync_playwright() as p:
     assert not errors,errors
     print(f"{engine} both feeds unavailable: PASS")
     browser.close()
+
+# A real production check, separate from the deterministic fixture checks above.
+# No login, permissions, private coordinates, screenshots or data writes.
+if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
+    with sync_playwright() as p:
+        engine = os.environ.get("INKBIRD_BROWSER", "chromium")
+        browser = getattr(p, engine).launch()
+        for width in (390, 1280):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            errors = []
+            page.on("pageerror", lambda error: errors.append(type(error).__name__))
+            response = page.goto("https://dadlan-inkbird.vercel.app/", wait_until="domcontentloaded", timeout=45000)
+            assert response and response.ok, "Inkbird production route unavailable"
+            page.get_by_role("heading", name="Office climate").wait_for(timeout=15000)
+            expect(page.locator("#temp")).to_have_text(re.compile(r"\d.*°C"), timeout=45000)
+            expect(page.locator("#continuityStrip span")).to_have_count(288, timeout=45000)
+            assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Inkbird production overflow"
+            assert not errors, "Inkbird production page error"
+            print(f"{engine} live Inkbird readings and continuity: {width}px PASS")
+            page.close()
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            errors = []
+            page.on("pageerror", lambda error: errors.append(type(error).__name__))
+            response = page.goto("https://joshhub-gold.vercel.app/monitoring/dubbo-iot", wait_until="domcontentloaded", timeout=45000)
+            assert response and response.ok, "JoshHub production route unavailable"
+            page.get_by_role("heading", name="Dubbo IoT", exact=True).wait_for(timeout=30000)
+            page.get_by_role("group", name="Time range").wait_for(timeout=30000)
+            assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "JoshHub production overflow"
+            assert not errors, "JoshHub production page error"
+            print(f"{engine} live JoshHub Dubbo IoT heading and time range: {width}px PASS")
+            page.close()
+        browser.close()

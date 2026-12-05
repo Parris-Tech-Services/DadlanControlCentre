@@ -31,3 +31,4 @@ jobs:
       - run: python tools/inkbird/browser_regression.py
         env:
           INKBIRD_BROWSER: ${{ matrix.engine }}
+          INKBIRD_LIVE_CHECK: '1'
