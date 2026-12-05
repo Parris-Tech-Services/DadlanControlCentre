@@ -58,6 +58,32 @@ class MirrorTests(unittest.TestCase):
         self.assertIn("fitbit/latest.json", (self.out / "README.md").read_text())
         self.assertEqual(mirror.run(self.out, "josh", None, fake), [])
 
+    def test_legacy_windows_encoded_snapshot_and_history_are_recovered(self):
+        folder = self.out / "inkbird"
+        folder.mkdir()
+        previous = {"about": "Indoor °C", "hours": [
+            {"hour_utc": "2026-12-02T09:00:00Z", "samples": 4}]}
+        for name in ("latest.json", "history.json"):
+            (folder / name).write_bytes(json.dumps(previous, ensure_ascii=False).encode("cp1252"))
+        feed = {"about": "Indoor °C", "hours": [
+            {"hour_utc": "2026-12-02T10:00:00Z", "samples": 3}]}
+        self.assertTrue(mirror.mirror_feed(self.out, "inkbird.json", feed))
+        self.assertEqual(json.loads((folder / "latest.json").read_text(encoding="utf-8")), feed)
+        history = json.loads((folder / "history.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(history["hours"]), 2)
+        self.assertFalse(mirror.mirror_feed(self.out, "inkbird.json", feed))
+
+    def test_malformed_history_is_not_erased(self):
+        folder = self.out / "inkbird"
+        folder.mkdir()
+        path = folder / "history.json"
+        original = b'{"hours": invalid}'
+        path.write_bytes(original)
+        with self.assertRaises(ValueError):
+            mirror.mirror_feed(self.out, "inkbird.json", {"hours": []})
+        self.assertEqual(path.read_bytes(), original)
+        self.assertFalse((folder / "latest.json").exists())
+
     def test_history_grows_across_runs(self):
         first = {"hours": [{"hour_utc": "2026-12-02T09:00:00Z", "samples": 4}]}
         second = {"hours": [{"hour_utc": "2026-12-02T10:00:00Z", "samples": 3}]}
