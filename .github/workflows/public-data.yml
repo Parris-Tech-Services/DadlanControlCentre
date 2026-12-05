@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: public-data
-  cancel-in-progress: false
+  # Retire any old long-running mirror on the next trigger; git pushes remain atomic.
+  cancel-in-progress: true
 
 jobs:
   mirror:
