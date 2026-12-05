@@ -16,12 +16,20 @@ def valid_id(value):
     return isinstance(value,str) and bool(re.fullmatch(r"[a-f0-9]{24}",value))
 
 
+def humidity_sensor(title,unit):
+    return ("humid" in title or "feucht" in title) and unit in ("%","%rh","% rh")
+
+
+def temperature_sensor(title,unit):
+    return "temp" in title and unit in ("°c","degc","c","℃")
+
+
 def sensor_kind(sensor):
     title = str(sensor.get("title","")).lower()
     unit = str(sensor.get("unit","")).strip().lower()
-    if "temp" in title and unit in ("°c","degc","c","℃"):
+    if temperature_sensor(title,unit):
         return "temperature"
-    if ("humid" in title or "feucht" in title) and unit in ("%","%rh","% rh"):
+    if humidity_sensor(title,unit):
         return "humidity"
     return None
 
@@ -45,12 +53,17 @@ def single_pair(sensors):
     return len(sensors["temperature"]) == 1 and len(sensors["humidity"]) == 1
 
 
+def measured_pair(row):
+    at,val = instant(row.get("createdAt")),number(row.get("value"))
+    return (at,round(val,2)) if at is not None and val is not None else None
+
+
 def indexed_values(data):
     result,conflicts = {},set()
     for row in data:
-        at,val = instant(row.get("createdAt")),number(row.get("value"))
-        if at is not None and val is not None:
-            keep_value(result,conflicts,at,round(val,2))
+        pair = measured_pair(row)
+        if pair is not None:
+            keep_value(result,conflicts,*pair)
     for at in conflicts:
         result.pop(at,None)
     return result
@@ -80,18 +93,33 @@ def compare_box(box, sensors, primary, now, fetch):
             "latest_age_seconds":now-max(paired) if paired else None}
 
 
+def qualified_pairs(indoor):
+    candidates=[(box,qualified_sensors(box)) for box in indoor]
+    return [(box,sensors) for box,sensors in candidates if single_pair(sensors)]
+
+
+def sum_entries(results):
+    return sum(r["valid_paired_entries"] for r in results)
+
+
+def count_matches(results):
+    return sum(r["exact_measurement_matches"]>0 for r in results)
+
+
+def summarise_matches(indoor,qualified,results):
+    return {"status":"readable","indoor_boxes":len(indoor),"qualified_boxes":len(qualified),
+            "any_measurements":sum_entries(results),"matching_boxes":count_matches(results),
+            "best_match":max(results,key=lambda r:r["exact_measurement_matches"],default=None)}
+
+
 def report(boxes, canonical, now, fetch):
     primary=index(canonical.get("recent",[]),("observed_at_utc","temperature_c","humidity_percent"))
     indoor=list(eligible_boxes(boxes))
-    candidates=[(box,qualified_sensors(box)) for box in indoor]
-    qualified=[(box,sensors) for box,sensors in candidates if single_pair(sensors)]
+    qualified=qualified_pairs(indoor)
     if len(qualified)>10:
         return {"status":"ambiguous","indoor_boxes":len(indoor),"qualified_boxes":len(qualified)}
     results=[compare_box(box,sensors,primary,now,fetch) for box,sensors in qualified]
-    return {"status":"readable","indoor_boxes":len(indoor),"qualified_boxes":len(qualified),
-            "any_measurements":sum(r["valid_paired_entries"] for r in results),
-            "matching_boxes":sum(r["exact_measurement_matches"]>0 for r in results),
-            "best_match":max(results,key=lambda r:r["exact_measurement_matches"],default=None)}
+    return summarise_matches(indoor,qualified,results)
 
 
 def main():
