@@ -17,6 +17,7 @@ from pathlib import Path
 
 from inkbird_merge import indexed_hours
 from inkbird_merge import merge as merge_inkbird
+from inkbird_reports import reports
 
 BACKUP_FILE = "inkbird-collector-thinkpad.json"
 
@@ -144,7 +145,11 @@ def mirror_feed(out: Path, name: str, feed: dict) -> bool:
         feed = {**feed, "hours": reconcile_hours(hours, previous)}
         old = list(previous.values())
     changed = write_json(out / folder / "latest.json", feed)
-    return write_json(history_path, history_doc(name, feed, old)) or changed
+    history = history_doc(name, feed, old)
+    changed = write_json(history_path, history) or changed
+    if name == 'inkbird.json':
+        changed = write_json(out / folder / 'reports.json', reports(history)) or changed
+    return changed
 
 
 def readme(found: dict) -> str:
