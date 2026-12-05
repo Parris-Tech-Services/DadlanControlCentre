@@ -38,13 +38,17 @@ def number(value):
         return None
 
 
+def valid_values(t,h):
+    return -50 <= t <= 100 and 0 <= h <= 100
+
+
 def pair(row, timestamp, temperature, humidity):
     at = instant(row.get(timestamp))
     t = number(row.get(temperature))
     h = number(row.get(humidity))
     if any(v is None for v in (at,t,h)):
         return None
-    if not (-50 <= t <= 100 and 0 <= h <= 100):
+    if not valid_values(t,h):
         return None
     return at,round(t,2),round(h,2)
 
