@@ -1,16 +1,19 @@
 name: Public data mirror
 
-# Copies Josh's public gists (Inkbird, Fitbit) into the `data` branch, keeping full history.
-# GitHub's hourly cron is often delayed or skipped, so each run keeps itself alive: it mirrors every
-# 10 minutes for about 5.5 hours, then starts the next run itself. The cron is only a backup restart.
+# Archive genuine published observations, independently of live dashboard polling.
+# One bounded run per hour: no sleeping runners or self-dispatch chain.
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    - cron: "23 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/public-data.yml"
+      - "tools/public-data/**"
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: public-data
@@ -18,44 +21,36 @@ concurrency:
 
 jobs:
   mirror:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           path: src
           sparse-checkout: tools/public-data
-      - name: Mirror every 10 minutes
+      - name: Mirror genuine observations
         env:
           REPO: ${{ github.repository }}
           TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           url="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          end=$(( $(date +%s) + 330 * 60 ))
-          while :; do
-            rm -rf data
-            if git ls-remote --exit-code --heads "$url" data >/dev/null; then
-              git clone --quiet --depth 1 --branch data "$url" data
-            else
-              git init --quiet -b data data && git -C data remote add origin "$url"
-            fi
-            # Unauthenticated on purpose: the Actions token is refused for listing a user's gists (403).
-            if python3 src/tools/public-data/mirror.py --out data; then
-              git -C data add -A
-              if ! git -C data diff --cached --quiet; then
-                git -C data commit --quiet -m "Public data $(date -u +%Y-%m-%dT%H:%MZ)"
-                git -C data push --quiet origin data || echo "Push failed; will retry next round."
-              fi
-            else
-              echo "Mirror failed this round; will retry."
-            fi
-            [ "$(date +%s)" -lt "$end" ] || break
-            sleep 600
-          done
-      - name: Start the next run
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run public-data.yml --ref main -R "${{ github.repository }}"
+          # Do not treat a network/authentication error as a missing data branch.
+          if git ls-remote --exit-code --heads "$url" data >/dev/null; then
+            git clone --quiet --depth 1 --branch data "$url" data
+          else
+            rc=$?
+            [ "$rc" -eq 2 ] || exit "$rc"
+            git init --quiet -b data data
+            git -C data remote add origin "$url"
+          fi
+          # Preserve existing feed visibility, selection and reconciliation rules.
+          python3 src/tools/public-data/mirror.py --out data
+          git -C data add -A
+          if ! git -C data diff --cached --quiet; then
+            git -C data commit --quiet -m "Public data $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C data push --quiet origin data
+          fi
