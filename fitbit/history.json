@@ -1,7 +1,7 @@
 {
  "about": "Fitbit daily summaries via the Google Health API, from the Mac. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json",
- "updated_from_feed_at_utc": "2026-12-04T07:22:50+00:00",
+ "updated_from_feed_at_utc": "2026-12-05T00:31:01+00:00",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
   "steps": "steps that day",
@@ -540,19 +540,36 @@
   },
   {
    "date": "2026-12-04",
-   "steps": 4333.0,
-   "distance_m": 2920.2,
-   "heart_rate_mean_bpm": 63.65,
+   "steps": 8764.0,
+   "distance_m": 5847.68,
+   "heart_rate_mean_bpm": 67.87,
    "heart_rate_min_bpm": 46.0,
-   "heart_rate_max_bpm": 109.0,
+   "heart_rate_max_bpm": 115.0,
    "resting_hr_bpm": 62.0,
    "hrv_rmssd_ms": 42.6,
+   "spo2_percent": 95.9,
    "sleep_minutes": 432.0,
    "sleep_session_minutes": 440.0,
    "sleep_awake_minutes": 16.0,
    "sleep_light_minutes": 290.0,
    "sleep_deep_minutes": 59.0,
    "sleep_rem_minutes": 83.0
+  },
+  {
+   "date": "2026-12-05",
+   "steps": 9143.0,
+   "distance_m": 7626.1,
+   "heart_rate_mean_bpm": 73.51,
+   "heart_rate_min_bpm": 48.0,
+   "heart_rate_max_bpm": 184.0,
+   "resting_hr_bpm": 62.0,
+   "hrv_rmssd_ms": 45.9,
+   "sleep_minutes": 421.0,
+   "sleep_session_minutes": 474.0,
+   "sleep_awake_minutes": 106.0,
+   "sleep_light_minutes": 310.0,
+   "sleep_deep_minutes": 37.0,
+   "sleep_rem_minutes": 74.0
   }
  ]
 }
