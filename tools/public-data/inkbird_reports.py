@@ -60,10 +60,14 @@ def positive_count(value):
     return type(value) is int and value > 0
 
 
+def metrics_valid(row):
+    return all(valid_metric(row.get(k)) for k in METRICS)
+
+
 def valid_row(row):
     if not isinstance(row,dict) or not positive_count(row.get("samples")):
         return False
-    if not all(valid_metric(row.get(k)) for k in METRICS):
+    if not metrics_valid(row):
         return False
     return 0 <= row["humidity_pct"]["min"] <= row["humidity_pct"]["max"] <= 100
 
@@ -84,20 +88,28 @@ def with_recovery(row):
     combined = recovery.get("combined")
     return combined if recovery_matches(row,recovery,combined) else row
 
+def weighted_mean(rows,metric,count):
+    return round(sum(r[metric]["mean"]*r["samples"] for r in rows)/count,2)
+
+
 def metric_summary(rows,metric,count):
     if not count:
         return None
     return {"min":min(r[metric]["min"] for r in rows),
             "max":max(r[metric]["max"] for r in rows),
-            "mean":round(sum(r[metric]["mean"]*r["samples"] for r in rows)/count,2)}
+            "mean":weighted_mean(rows,metric,count)}
 
 
 def aggregate(rows):
     count = sum(r["samples"] for r in rows)
     return {"samples":count, **{k:metric_summary(rows,k,count) for k in METRICS}}
 
+def supported_row(row):
+    return valid_row(row) and row.get("source","imac") in ("imac","thinkpad")
+
+
 def hour_key(row):
-    if not valid_row(row) or row.get("source","imac") not in ("imac","thinkpad"):
+    if not supported_row(row):
         return None
     at = timestamp(row.get("hour_utc"))
     if at is not None and at % 3600 == 0:
