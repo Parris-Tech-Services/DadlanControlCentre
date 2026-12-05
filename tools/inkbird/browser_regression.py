@@ -2,8 +2,9 @@
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 HTML=(Path(__file__).resolve().parents[2]/"live/inkbird/dashboard.html").read_text(encoding="utf-8")
 now=dt.datetime.now(dt.timezone.utc)
@@ -144,9 +145,9 @@ if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
             response = page.goto("https://dadlan-inkbird.vercel.app/", wait_until="domcontentloaded", timeout=45000)
             assert response and response.ok, "Inkbird production route unavailable"
             page.get_by_role("heading", name="Office climate").wait_for(timeout=15000)
-            page.wait_for_function("document.querySelector('#temp')?.textContent.includes('°C')", timeout=45000)
-            page.wait_for_function("document.querySelectorAll('#continuityStrip span').length===288", timeout=45000)
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Inkbird production overflow"
+            expect(page.locator("#temp")).to_have_text(re.compile(r"\d.*°C"), timeout=45000)
+            expect(page.locator("#continuityStrip span")).to_have_count(288, timeout=45000)
+            assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Inkbird production overflow"
             assert not errors, "Inkbird production page error"
             print(f"{engine} live Inkbird readings and continuity: {width}px PASS")
             page.close()
@@ -157,7 +158,7 @@ if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
             assert response and response.ok, "JoshHub production route unavailable"
             page.get_by_role("heading", name="Dubbo IoT", exact=True).wait_for(timeout=30000)
             page.get_by_role("group", name="Time range").wait_for(timeout=30000)
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "JoshHub production overflow"
+            assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "JoshHub production overflow"
             assert not errors, "JoshHub production page error"
             print(f"{engine} live JoshHub Dubbo IoT heading and time range: {width}px PASS")
             page.close()
