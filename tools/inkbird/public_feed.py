@@ -136,7 +136,8 @@ def _send_osem(cfg, ts, temp, hum):
         raise ValueError("Sensor IDs must differ")
     token = _required(cfg, "token")
     _network_post("https://api.opensensemap.org/boxes/" + box + "/data",
-                  [{"sensor": temp_id, "value": str(temp)}, {"sensor": hum_id, "value": str(hum)}],
+                  [{"sensor": temp_id, "value": str(temp), "createdAt": _utc(ts)},
+                   {"sensor": hum_id, "value": str(hum), "createdAt": _utc(ts)}],
                   {"Authorization": token})
 
 

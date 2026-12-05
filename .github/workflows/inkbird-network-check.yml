@@ -1,0 +1,24 @@
+name: Inkbird external readback
+on:
+  pull_request:
+    paths:
+      - 'tools/public-data/inkbird_network_check.py'
+      - 'tools/public-data/test_inkbird_network_check.py'
+      - '.github/workflows/inkbird-network-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/public-data -p test_inkbird_network_check.py
+      - name: Read existing public channel (aggregate evidence only)
+        run: python tools/public-data/inkbird_network_check.py --channel 3607572
