@@ -4,6 +4,15 @@ Audit date: 4 December 2026 (Australia/Sydney). **55 stable task IDs (see checkb
 
 Status meanings: TODO = implementation or remediation; VERIFY = implemented/configured but missing acceptance evidence; BLOCKED = dependency or permissions; OPTIONAL = conditional on owner choice. Priority is an audit decision, not a new spending or hardware authorisation. Keep numbers stable; mark completed items with evidence/commit rather than renumbering. Do not count fixture success as physical-device proof. No purchase, private data publication, credential changes, physical shutdown or new paid service is authorised by this list.
 
+
+## 5 December follow-up — release packaging and archive scheduler
+
+- PR #23 merged as 2be51f148009efb9de4d5d58cf11f6a9dc8d4c90. Fresh Mac archive and installer now ship runtime/recovery modules and updater scripts. Packaged self-test runs before publishing. Hosted Linux/Intel Mac checks, consolidation and Pages deployment succeeded. Real owner-device installation is still unverified.
+- PR #24 merged as 17611353a3d400ebc0ec7037f2e6fafd63956341. Replace long-running/self-dispatching mirror with bounded hourly runs and a refresh on relevant main changes. Six local synthetic shell cases passed, including transport, mirror and push failures. Public mirror run 47457233031 pending at follow-up; the data branch still lacked recovery fields. Task #55 remains partial. The cadence change affects archive refresh, not device sampling.
+- PR #25 proposes shipping acceptance diagnostics and a manifest regression test in the pinned Mac updater. Do not mark #18 or #19 complete until actual approved device release and acceptance evidence exist.
+- Read-only private warehouse check confirmed continuing genuine observation timestamps despite stale public archive. Keep private measurements out of this repository. Full-resolution and backup-aware ingestion still need acceptance.
+- Existing private Mac recovery workflow was cancelled; no remote device access or physical acceptance established. Do not change live collector configuration, credentials or device power state without a verified owner-device path and appropriate approval.
+
 ## P0 — Recover storm readings and prove continuity
 
 1. [ ] **BLOCKED: export** — Export the IBS-TH2 Plus history from the vendor app; retain the original privately, confirm time zone, units, cadence and active probe. *(Sources: R, U, T.)*
