@@ -135,20 +135,27 @@ def reconcile_hours(hours, previous):
     return result
 
 
+def existing_rows(path, key):
+    return read_history(path).get(key, []) if path.exists() else []
+
+
 def mirror_feed(out: Path, name: str, feed: dict) -> bool:
     folder, rows_key, _, _ = FEEDS[name]
     history_path = out / folder / "history.json"
-    old = read_history(history_path).get(rows_key, []) if history_path.exists() else []
+    old = existing_rows(history_path, rows_key)
     if name == "inkbird.json":
         previous = indexed_hours(old)
         hours = indexed_hours(feed.get("hours", []))
         feed = {**feed, "hours": reconcile_hours(hours, previous)}
         old = list(previous.values())
     changed = write_json(out / folder / "latest.json", feed)
-    history = history_doc(name, feed, old)
-    changed = write_json(history_path, history) or changed
-    if name == 'inkbird.json':
-        changed = write_json(out / folder / 'reports.json', reports(history)) or changed
+    return write_history_and_reports(history_path, name, history_doc(name, feed, old)) or changed
+
+
+def write_history_and_reports(path, name, history):
+    changed = write_json(path, history)
+    if name == "inkbird.json":
+        return write_json(path.parent / "reports.json", reports(history)) or changed
     return changed
 
 

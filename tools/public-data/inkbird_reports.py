@@ -20,25 +20,33 @@ def month_start(day, delta):
     return date(index // 12, index % 12 + 1, 1)
 
 
+def daily_bounds(now):
+    end = local_day(now.date(),20)
+    if now < end:
+        end -= timedelta(days=1)
+    return end-timedelta(days=1),end,end+timedelta(days=1)
+
+
+def weekly_bounds(now):
+    day = now.date()
+    end = local_day(day-timedelta(days=(day.weekday()+1)%7),18)
+    if now < end:
+        end -= timedelta(days=7)
+    return end-timedelta(days=7),end,end+timedelta(days=7)
+
+
+def month_bounds(day, step):
+    return tuple(local_day(month_start(day, offset)) for offset in (-step,0,step))
+
+
 def boundaries(now):
     day = now.date()
-    daily = local_day(day, 20)
-    if now < daily:
-        daily -= timedelta(days=1)
-    weekly = local_day(day - timedelta(days=(day.weekday()+1) % 7), 18)
-    if now < weekly:
-        weekly -= timedelta(days=7)
-    month = month_start(day, 0)
-    season = month_start(day, -(day.month % 3))
-    year = date(day.year, 1, 1)
-    return {
-        "daily": (daily-timedelta(days=1), daily, daily+timedelta(days=1)),
-        "weekly": (weekly-timedelta(days=7), weekly, weekly+timedelta(days=7)),
-        "monthly": tuple(local_day(month_start(month, offset)) for offset in (-1,0,1)),
-        "seasonal": tuple(local_day(month_start(season, offset)) for offset in (-3,0,3)),
-        "annual": tuple(local_day(date(year.year+offset,1,1)) for offset in (-1,0,1)),
-    }
-
+    month = month_start(day,0)
+    season = month_start(day,-(day.month%3))
+    year = date(day.year,1,1)
+    return {"daily":daily_bounds(now), "weekly":weekly_bounds(now),
+            "monthly":month_bounds(month,1), "seasonal":month_bounds(season,3),
+            "annual":month_bounds(year,12)}
 
 def valid_metric(metric):
     if not isinstance(metric, dict):
@@ -48,72 +56,99 @@ def valid_metric(metric):
     return metric["min"] <= metric["mean"] <= metric["max"]
 
 
+def positive_count(value):
+    return type(value) is int and value > 0
+
+
 def valid_row(row):
-    return (isinstance(row,dict) and type(row.get("samples")) is int
-            and row["samples"] > 0
-            and all(valid_metric(row.get(k)) for k in METRICS)
-            and 0 <= row["humidity_pct"]["min"] <= row["humidity_pct"]["max"] <= 100)
+    if not isinstance(row,dict) or not positive_count(row.get("samples")):
+        return False
+    if not all(valid_metric(row.get(k)) for k in METRICS):
+        return False
+    return 0 <= row["humidity_pct"]["min"] <= row["humidity_pct"]["max"] <= 100
+
+def recovery_matches(row,recovery,combined):
+    backup = recovery.get("backup_samples")
+    if not positive_count(backup) or not valid_row(combined):
+        return False
+    return all((row.get("source","imac") == "imac",
+                recovery.get("method") == "verified-primary-membership-and-empty-five-minute-slots",
+                recovery.get("primary_samples") == row["samples"],
+                combined["samples"] == row["samples"]+backup))
 
 
 def with_recovery(row):
     recovery = row.get("recovery", {})
-    if not isinstance(recovery, dict):
+    if not isinstance(recovery,dict):
         return row
     combined = recovery.get("combined")
-    backup_count = recovery.get("backup_samples")
-    if (row.get("source","imac") == "imac"
-            and recovery.get("method") == "verified-primary-membership-and-empty-five-minute-slots"
-            and recovery.get("primary_samples") == row["samples"]
-            and type(backup_count) is int and backup_count > 0
-            and valid_row(combined) and combined["samples"] == row["samples"]+backup_count):
-        return combined
-    return row
+    return combined if recovery_matches(row,recovery,combined) else row
+
+def metric_summary(rows,metric,count):
+    if not count:
+        return None
+    return {"min":min(r[metric]["min"] for r in rows),
+            "max":max(r[metric]["max"] for r in rows),
+            "mean":round(sum(r[metric]["mean"]*r["samples"] for r in rows)/count,2)}
 
 
 def aggregate(rows):
     count = sum(r["samples"] for r in rows)
-    result = {"samples": count}
-    for metric in METRICS:
-        result[metric] = ({
-            "min": min(r[metric]["min"] for r in rows),
-            "max": max(r[metric]["max"] for r in rows),
-            "mean": round(sum(r[metric]["mean"]*r["samples"] for r in rows)/count, 2),
-        } if count else None)
-    return result
+    return {"samples":count, **{k:metric_summary(rows,k,count) for k in METRICS}}
+
+def hour_key(row):
+    if not valid_row(row) or row.get("source","imac") not in ("imac","thinkpad"):
+        return None
+    at = timestamp(row.get("hour_utc"))
+    if at is not None and at % 3600 == 0:
+        return at
+    return None
+
+
+def remember(result,conflicts,at,row):
+    if at in result and result[at] != row:
+        conflicts.add(at)
+    result[at] = row
 
 
 def indexed(rows):
-    result = {}
-    conflicts = set()
+    result,conflicts = {},set()
     for row in rows:
-        if not valid_row(row):
-            continue
-        at = timestamp(row.get("hour_utc"))
-        if at is None or at % 3600:
-            continue
-        if at in result and result[at] != row:
-            conflicts.add(at)
-        result[at] = row
-    return {at: row for at,row in result.items() if at not in conflicts}
+        at = hour_key(row)
+        if at is not None:
+            remember(result,conflicts,at,row)
+    for at in conflicts:
+        result.pop(at,None)
+    return result
+
+def coverage(expected,observed):
+    return {"expected_elapsed_hours":expected,"observed_hours":observed,
+            "hour_coverage_percent":round(100*observed/expected,1) if expected else None,
+            "missing_elapsed_hours":expected-observed}
 
 
-def window(rows, start, end, cutoff):
-    lo, hi = int(start.timestamp()), int(end.timestamp())
-    limit = min(hi, cutoff)
-    expected = max(0, (limit-lo)//3600)
-    selected = [row for at,row in rows.items() if lo <= at and at+3600 <= limit]
-    primary = [r for r in selected if r.get("source","imac") == "imac"]
-    combined = [with_recovery(r) for r in selected]
-    return {
-        "start_local":start.isoformat(), "end_local":end.isoformat(),
-        "complete_window": cutoff >= hi,
-        "expected_elapsed_hours": expected, "observed_hours":len(selected),
-        "hour_coverage_percent":round(100*len(selected)/expected,1) if expected else None,
-        "missing_elapsed_hours":expected-len(selected),
-        "primary":aggregate(primary), "combined":aggregate(combined),
-        "backup_supplement_samples":sum(r["samples"] for r in combined)-sum(r["samples"] for r in primary),
-    }
+def selected_rows(rows,lo,limit):
+    return [row for at,row in rows.items() if lo <= at and at+3600 <= limit]
 
+
+def primary_only(rows):
+    return [r for r in rows if r.get("source","imac") == "imac"]
+
+
+def measures(selected):
+    primary = aggregate(primary_only(selected))
+    combined = aggregate([with_recovery(r) for r in selected])
+    return {"primary":primary,"combined":combined,
+            "backup_supplement_samples":combined["samples"]-primary["samples"]}
+
+
+def window(rows,start,end,cutoff):
+    lo,hi = int(start.timestamp()),int(end.timestamp())
+    limit = min(hi,cutoff)
+    expected = max(0,(limit-lo)//3600)
+    selected = selected_rows(rows,lo,limit)
+    return {"start_local":start.isoformat(),"end_local":end.isoformat(),
+            "complete_window":cutoff >= hi,**coverage(expected,len(selected)),**measures(selected)}
 
 def reports(history):
     published = timestamp(history.get("updated_from_feed_at_utc"))
