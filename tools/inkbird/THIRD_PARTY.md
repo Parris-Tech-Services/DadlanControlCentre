@@ -23,3 +23,13 @@ This viewer is a separate read-only process, not a signed app bundle or login it
 Confirmed by the product purchase description; no personal order identifiers are retained. Manufacturer: https://au.inkbird.com/collections/12/products/ibs-th2-plus
 
 The model-specific Homebridge implementation at https://github.com/steidld/homebridge-inkbird-bt-thsensor/blob/HEAD/InkbirdBtTHSensorAccessory.js lists IBS-TH2-Plus as a nine-byte manufacturer advertisement with local name sps, service FFF0, and internal/external probe support. The upstream inkbird-ble parser represents this sps family as IBS-TH, so a generic parser label is not evidence of a different physical model. Do not force the tps-only IBS_TH2 enum solely from the retail model name. A real-decoder test uses the public upstream sps-family example (not a capture from the owner's device). The model has historical export via the official app, but a verified model-specific GATT history retrieval procedure is not established; BirdMenu's ITH-11-B commands must not be applied. Confirm the active internal/external probe and live reading against the phone before relying on automated reports.
+
+## Opt-in active polling trial (task 54)
+
+Pinned inkbird-ble v1.7.1 documents and tests live GATT reads for IBS-TH and ITH-11-B. The separate active_poll.py trial uses the upstream public Model, poll_needed and async_poll interfaces; it sends no custom GATT writes, does not retrieve historical memory, never runs automatically and does not publish or alter any collector database. The operator must confirm the exact model and target device identity. A contradictory detected model or absent expected service refuses the connection. The existing passive collector remains the default. Tests use upstream MIT public test vectors (tests/test_parser.py at v1.7.1) and mocked BLE connection, not a physical device capture. Run once locally only for a confirmed compatible sensor:
+
+```sh
+python active_poll.py --model ITH-11-B --sensor-id YOUR_CONFIRMED_DEVICE_ID
+```
+
+The command outputs a passive reading if available; otherwise it makes a bounded upstream live-read attempt for a verified target. Missing humidity is not fabricated. Physical comparison against the vendor app and battery impact must be accepted before any periodic polling or active-model production enrolment. Temperature-only and notification-only models are deliberately not treated as room hygrometers.
