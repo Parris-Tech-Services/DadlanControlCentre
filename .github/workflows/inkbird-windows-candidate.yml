@@ -1,0 +1,67 @@
+name: Inkbird Windows candidate qualification
+on:
+  pull_request:
+    paths:
+      - "tools/inkbird/**"
+      - ".github/workflows/inkbird-windows-candidate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/inkbird/**"
+      - ".github/workflows/inkbird-windows-candidate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Candidate packaging tests
+        run: python -m unittest discover -s tools/inkbird/windows -p test_release.py -v
+      - name: Build candidate only
+        run: python tools/inkbird/windows/build_release.py candidate --version 1.0.3
+      - name: Test extracted candidate
+        run: |
+          python -m zipfile -e candidate/Inkbird-Windows-1.0.3.zip extracted
+          python extracted/backup_collector.py self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inkbird-candidate-${{ runner.os }}
+          path: candidate
+          if-no-files-found: error
+          retention-days: 30
+  compare:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: inkbird-candidate-*
+          path: candidates
+      - name: Independent cross-platform byte and hash verification
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path("candidates")
+          a,b=(root/f"inkbird-candidate-{os}" for os in ("Linux","Windows"))
+          assert {p.name for p in a.iterdir()}=={p.name for p in b.iterdir()}
+          for path in sorted(a.iterdir()):
+              assert path.read_bytes()==(b/path.name).read_bytes(), path.name
+          manifest=json.loads((a/"manifest.json").read_text())
+          assert manifest["version"]=="1.0.3"
+          digest=hashlib.sha256((a/manifest["zip"]).read_bytes()).hexdigest()
+          assert digest==manifest["sha256"]
+          print("Independent matching candidate SHA256:",digest)
+          PY
