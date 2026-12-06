@@ -78,10 +78,10 @@ def ram_percent():
     return round(100.0 * (active + wired) / total, 1)
 
 
-def uptime_seconds():
+def uptime_hours():
     out = sh("sysctl -n kern.boottime")
     try:
-        return round(time.time() - float(out.split("sec = ")[1].split(",")[0]))
+        return round((time.time() - float(out.split("sec = ")[1].split(",")[0])) / 3600.0, 2)
     except Exception:
         return None
 
@@ -90,12 +90,12 @@ def sample():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     cfg_vals = smc_read()
     samples = [
-        ("cpu_temp_c", cfg_vals.get("TC0P"), "C"),
-        ("gpu_temp_c", cfg_vals.get("TG0D"), "C"),
+        ("cpu_temp_c", cfg_vals.get("TC0P"), "°C"),
+        ("gpu_temp_c", cfg_vals.get("TG0D"), "°C"),
         ("fan_rpm", cfg_vals.get("F0Ac"), "rpm"),
-        ("cpu_util_pct", cpu_percent(), "pct"),
-        ("ram_util_pct", ram_percent(), "pct"),
-        ("uptime_s", uptime_seconds(), "s"),
+        ("cpu_util_pct", cpu_percent(), "%"),
+        ("ram_util_pct", ram_percent(), "%"),
+        ("uptime_h", uptime_hours(), "h"),
     ]
     return build_readings(samples, now)
 

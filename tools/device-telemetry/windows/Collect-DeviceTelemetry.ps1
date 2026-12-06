@@ -12,6 +12,8 @@ $Root  = Join-Path $env:ProgramData 'DadLAN'
 $Cfg   = Join-Path $Root 'telemetry.json'
 $Spool = Join-Path $Root 'telemetry-spool.jsonl'
 $MinC = 15.0; $MaxC = 115.0
+# Built from a code point so the file stays ASCII-safe; `[char]0x00B0 + 'C'` collapsed to just the degree sign.
+$DegC = [string]([char]0x00B0) + 'C'
 
 function Get-Plausible([double]$v) { if ($v -ge $MinC -and $v -le $MaxC) { [math]::Round($v,2) } else { $null } }
 
@@ -81,13 +83,13 @@ function Get-Sample {
   $up  = if ($os.LastBootUpTime) { [math]::Round(((Get-Date) - $os.LastBootUpTime).TotalSeconds, 0) } else { $null }
 
   $map = [ordered]@{
-    cpu_temp_c   = @($lhm['cpu_temp_c'], 'C')
-    gpu_temp_c   = @($lhm['gpu_temp_c'], 'C')
-    ssd_temp_c   = @($ssd, 'C')
+    cpu_temp_c   = @($lhm['cpu_temp_c'], $DegC)
+    gpu_temp_c   = @($lhm['gpu_temp_c'], $DegC)
+    ssd_temp_c   = @($ssd, $DegC)
     fan_rpm      = @($lhm['fan_rpm'], 'rpm')
-    cpu_util_pct = @($cpu, 'pct')
-    ram_util_pct = @($ram, 'pct')
-    uptime_s     = @($up, 's')
+    cpu_util_pct = @($cpu, '%')
+    ram_util_pct = @($ram, '%')
+    uptime_h     = @($(if ($null -ne $up) { [math]::Round($up / 3600.0, 2) } else { $null }), 'h')
   }
   $out = @()
   foreach ($k in $map.Keys) {
