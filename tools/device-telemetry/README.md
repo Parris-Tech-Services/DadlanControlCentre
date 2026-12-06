@@ -8,7 +8,7 @@ Sends household machine sensors to the JoshHub API warehouse
 | Platform | Source | Notes |
 |---|---|---|
 | macOS (Intel iMac) | AppleSMC (`TC0P`, `TG0D`, `F0Ac`) | No root, no installs; `powermetrics` needs sudo and is unusable here |
-| Windows | LibreHardwareMonitor (CPU/GPU/fan) + `Get-StorageReliabilityCounter` (SSD) + WMI | ACPI thermal zones are **never** used |
+| Windows | LibreHardwareMonitor via `LibreHardwareMonitorLib.dll` (CPU/GPU/fan) + `Get-StorageReliabilityCounter` (SSD) + WMI | ACPI thermal zones are **never** used; no GUI or web server needed |
 | Android (Termux) | `termux-battery-status`, `/proc/stat`, cpufreq | Runs from Termux's JobScheduler, independent of any agent |
 
 ## Configuration
@@ -53,3 +53,22 @@ powershell -File windows/Install-DeviceTelemetry.ps1     # boot-started, every 2
 ```sh
 cd lib && python3 -m unittest test_validate -v
 ```
+
+## Windows: LibreHardwareMonitor
+
+The collector loads `LibreHardwareMonitorLib.dll` directly, so neither the GUI nor
+the port-8085 web server has to run. Copy the release DLL to:
+
+```
+%ProgramData%\DadLAN\LibreHardwareMonitor\LibreHardwareMonitorLib.dll
+```
+
+Verified source: `LibreHardwareMonitor/LibreHardwareMonitor` tag **v0.9.6**, asset
+`LibreHardwareMonitor.zip` (6,632,626 bytes, SHA-256
+`086D9F1B5A99E643EDC2CFAAAC16051685B551E4C5AC0B32A57C58C0E529C001`).
+
+On a machine with a working sensor backend this yields, for example:
+`CPU Total`, `CPU Core #1..#6`, `GPU Core`, `GPU Hot Spot`, `GPU Fan`,
+`Storage/Composite Temperature`. Threshold pseudo-sensors such as
+`Warning Temperature` and `Critical Temperature` are static limits and are
+excluded, as are implausible values.

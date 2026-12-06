@@ -16,23 +16,49 @@ $MinC = 15.0; $MaxC = 115.0
 function Get-Plausible([double]$v) { if ($v -ge $MinC -and $v -le $MaxC) { [math]::Round($v,2) } else { $null } }
 
 function Get-LhmReadings {
-  param([string]$Url = 'http://localhost:8085/data.json')
+  <#
+    Reads LibreHardwareMonitor directly through LibreHardwareMonitorLib.dll, so no
+    GUI or web server has to be running. Threshold pseudo-sensors ("Warning
+    Temperature", "Critical Temperature") are static limits, not measurements, and
+    are excluded.
+  #>
+  param([string]$Dll = (Join-Path $Root 'LibreHardwareMonitor\LibreHardwareMonitorLib.dll'))
   $result = @{}
-  try { $doc = Invoke-RestMethod -Uri $Url -TimeoutSec 5 } catch { return $result }
-  function Walk($node) {
-    if ($null -eq $node) { return }
-    $text = [string]$node.Text
-    $val  = [string]$node.Value
-    if ($val -match '^[\d\.]+$') {
-      $n = [double]$val
-      if ($text -match '(?i)^(CPU Package|Core Average|CPU Core #1)$') { if (-not $result.ContainsKey('cpu_temp_c')) { $result['cpu_temp_c'] = Get-Plausible $n } }
-      elseif ($text -match '(?i)^GPU Core$') { $result['gpu_temp_c'] = Get-Plausible $n }
-      elseif ($text -match '(?i)Fan #?\d*$' -and $n -gt 0) { if (-not $result.ContainsKey('fan_rpm')) { $result['fan_rpm'] = [math]::Round($n,0) } }
-      elseif ($text -match '(?i)Used Space') { $result['ram_util_pct'] = [math]::Round($n,1) }
+  if (-not (Test-Path $Dll)) { return $result }
+  try { Add-Type -Path $Dll -ErrorAction Stop } catch { return $result }
+  try {
+    $c = New-Object LibreHardwareMonitor.Hardware.Computer
+    $c.IsCpuEnabled = $true; $c.IsGpuEnabled = $true
+    $c.IsMotherboardEnabled = $true; $c.IsStorageEnabled = $true
+    $c.Open()
+  } catch { return $result }
+
+  foreach ($h in @($c.Hardware)) {
+    $kind = $h.HardwareType.ToString()
+    try { $h.Update() } catch { continue }
+    $fan = $null
+    foreach ($s in @($h.Sensors)) {
+      $type = $s.SensorType.ToString()
+      if ($null -eq $s.Value) { continue }
+      $name = [string]$s.Name
+      if ($name -match '(?i)(warning|critical)\s*temperature') { continue }
+      $v = [double]$s.Value
+      if ($type -eq 'Temperature') {
+        if ($kind -eq 'Cpu' -and $name -match '(?i)^(CPU Total|CPU Core Max)') {
+          if (-not $result.ContainsKey('cpu_temp_c')) { $result['cpu_temp_c'] = Get-Plausible $v }
+        }
+        elseif ($kind -eq 'GpuNvidia' -or $kind -eq 'GpuAmd' -or $kind -eq 'GpuIntel') {
+          if ($name -match '(?i)^GPU Core$') { $result['gpu_temp_c'] = Get-Plausible $v }
+        }
+        elseif ($kind -eq 'Storage' -and $name -match '(?i)^Composite Temperature$') {
+          if (-not $result.ContainsKey('ssd_temp_c')) { $result['ssd_temp_c'] = Get-Plausible $v }
+        }
+      }
+      elseif ($type -eq 'Fan' -and $null -eq $fan -and $v -gt 0) { $fan = $v }
     }
-    foreach ($c in @($node.Children)) { Walk $c }
+    if ($null -ne $fan -and -not $result.ContainsKey('fan_rpm')) { $result['fan_rpm'] = [math]::Round($fan, 0) }
   }
-  Walk $doc
+  try { $c.Close() } catch {}
   return $result
 }
 
@@ -46,7 +72,7 @@ function Get-SsdTemp {
 function Get-Sample {
   $utc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
   $lhm = Get-LhmReadings
-  $ssd = Get-SsdTemp
+  $ssd = if ($lhm.ContainsKey('ssd_temp_c')) { $lhm['ssd_temp_c'] } else { Get-SsdTemp }
   $cpu = (Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
   $os  = Get-CimInstance Win32_OperatingSystem
   $ram = if ($os.TotalVisibleMemorySize -gt 0) {
