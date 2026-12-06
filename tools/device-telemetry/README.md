@@ -72,3 +72,20 @@ On a machine with a working sensor backend this yields, for example:
 `Storage/Composite Temperature`. Threshold pseudo-sensors such as
 `Warning Temperature` and `Critical Temperature` are static limits and are
 excluded, as are implausible values.
+
+## Install layout matters (macOS)
+
+`mac/collect.py` imports `../lib/validate.py`, so the installed tree must keep that
+shape:
+
+```
+~/dadlan-telemetry/
+  mac/collect.py
+  mac/smc
+  mac/smc.c
+  lib/validate.py
+```
+
+Flattening `collect.py` next to `lib/` makes the import fail, the process exits before
+sampling, and nothing is buffered — the collector looks installed but reports nothing.
+Copy the `mac/` and `lib/` directories rather than moving single files.
