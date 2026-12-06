@@ -106,6 +106,19 @@ function Send-Batch([object[]]$Readings) {
 }
 
 $readings = Get-Sample
+
+# Cross-sensor sanity: a CPU far below the GPU/SSD sharing its case is not a
+# measurement. Seen here under Hyper-V, where MSR reads are intercepted.
+$byName = @{}
+foreach ($r in $readings) { $byName[$r.parameter] = $r }
+if ($byName.ContainsKey('cpu_temp_c')) {
+  $others = @()
+  foreach ($k in 'gpu_temp_c','ssd_temp_c') { if ($byName.ContainsKey($k)) { $others += [double]$byName[$k].value } }
+  if ($others.Count -gt 0 -and [double]$byName['cpu_temp_c'].value -lt (($others | Measure-Object -Maximum).Maximum - 8.0)) {
+    $readings = @($readings | Where-Object { $_.parameter -ne 'cpu_temp_c' })
+    Write-Output 'cpu_temp_c withheld: below the GPU/SSD in the same chassis'
+  }
+}
 if ($readings.Count -eq 0) { Write-Output 'no usable readings'; exit 1 }
 
 try {

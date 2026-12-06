@@ -25,6 +25,27 @@ def plausible_celsius(value):
     return round(v, 2)
 
 
+def silicon_sanity(cpu_c, other_c, margin=8.0):
+    """A CPU cannot read far below other silicon sharing its chassis.
+
+    Observed on a Gigabyte H310M S2H with Hyper-V active: LHM reported CPU Total
+    18.83 C while the GPU and SSD sat at 36 C and the room at ~27-31 C. The CPU
+    node also appeared and disappeared between reads. MSR access is intercepted
+    under Hyper-V, so these values are artefacts rather than measurements.
+
+    Returns the CPU temperature when it is believable relative to the other
+    on-board sensors, otherwise None.
+    """
+    if cpu_c is None:
+        return None
+    others = [float(v) for v in other_c if v is not None]
+    if not others:
+        return cpu_c
+    if float(cpu_c) < max(others) - float(margin):
+        return None
+    return cpu_c
+
+
 def reading(parameter, observed_at, value, unit):
     """Build one reading dict. Returns None when the value is unusable."""
     if value is None:

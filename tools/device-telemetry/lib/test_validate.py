@@ -1,6 +1,6 @@
 import unittest
 
-from validate import build_readings, plausible_celsius
+from validate import build_readings, plausible_celsius, silicon_sanity
 
 
 class PlausibilityTest(unittest.TestCase):
@@ -16,6 +16,21 @@ class PlausibilityTest(unittest.TestCase):
     def test_rejects_non_numbers(self):
         for bad in (None, "hot", float("nan"), float("inf"), "", []):
             self.assertIsNone(plausible_celsius(bad))
+
+
+class SiliconSanityTest(unittest.TestCase):
+    def test_rejects_the_observed_sub_ambient_cpu(self):
+        # CPU 18.83 C next to GPU/SSD at 36 C is not a measurement.
+        self.assertIsNone(silicon_sanity(18.83, [36.0, 35.0]))
+
+    def test_accepts_a_cpu_near_its_neighbours(self):
+        self.assertEqual(silicon_sanity(38.0, [36.0, 35.0]), 38.0)
+
+    def test_passes_through_without_a_reference(self):
+        self.assertEqual(silicon_sanity(40.0, [None, None]), 40.0)
+
+    def test_missing_cpu_stays_missing(self):
+        self.assertIsNone(silicon_sanity(None, [36.0]))
 
 
 class BuildReadingsTest(unittest.TestCase):
