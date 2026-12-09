@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEVELOPER_ONLY = {"browser_regression.py", "deploy_site.py"}
+DEVELOPER_ONLY = {"browser_regression.py", "deploy_site.py", "test_dashboard_bedroom.py"}
 # The second-room Wi-Fi collector runs on the scheduled CI runner against the vendor
 # cloud, not inside the macOS BLE installation, so it is deliberately not shipped by
 # update.sh. It is still covered here because self-test discovers it beside the package.
