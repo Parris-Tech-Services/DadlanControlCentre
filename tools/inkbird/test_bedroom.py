@@ -173,6 +173,27 @@ class FetchTests(unittest.TestCase):
             bedroom.fetch(self.db, type("C", (), {"get": staticmethod(boom)})(), config(), now)
 
 
+class NightlyDocumentTests(unittest.TestCase):
+    def test_publishes_one_row_per_night_with_provenance(self):
+        now = dt.datetime(2026, 12, 10, 10, tzinfo=dt.timezone.utc)
+        # Feed-shaped rows, as `recent` actually appears in the published payload.
+        data = {"recent": [{"observed_at_utc": bedroom._utc(T0), "temperature_c": 21.5,
+                            "humidity_percent": 55.0}]}
+        doc = bedroom._nightly_document(data, now)
+        self.assertEqual(doc["room"], "Kids' bedroom")
+        self.assertEqual(len(doc["nights"]), 1)
+        night = doc["nights"][0]
+        self.assertEqual(night["samples"], 1)
+        self.assertEqual(night["mean_temp_c"], 21.5)
+        self.assertIn("not a measured sleep onset", doc["note"])
+        self.assertIn("not the owner's sleeping environment", doc["note"])
+        self.assertEqual(doc["generated_at_utc"], "2026-12-10T10:00:00+00:00")
+
+    def test_empty_recent_yields_no_invented_nights(self):
+        doc = bedroom._nightly_document({"recent": []}, dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc))
+        self.assertEqual(doc["nights"], [])
+
+
 class ConfigTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
