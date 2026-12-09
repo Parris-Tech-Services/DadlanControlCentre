@@ -66,6 +66,46 @@ jobs:
           install -d -m 700 "$RUNNER_TEMP/bedroom-config"
           install -m 600 config.example.json "$RUNNER_TEMP/bedroom-config/config.json"
           python bedroom.py sync --root "$RUNNER_TEMP/bedroom-config" --archive "$GITHUB_WORKSPACE/data/inkbird-bedroom"
+      - name: Verify the published documents are well formed
+        if: steps.pref.outputs.ready == 'true'
+        env:
+          ARCHIVE: ${{ github.workspace }}/data/inkbird-bedroom
+        run: |
+          set -euo pipefail
+          # A publish that writes an unusable document is worse than one that fails, so
+          # this asserts the shapes the dashboard and JoshHub Home consume.
+          python - "$ARCHIVE" <<'PY'
+          import json, pathlib, sys
+          base = pathlib.Path(sys.argv[1])
+          problems = []
+
+          feed = json.loads((base / "feed.json").read_text())
+          if feed.get("room") != "Kids' bedroom":
+              problems.append(f"feed room is {feed.get('room')!r}, expected the kids' bedroom label")
+          if not isinstance(feed.get("hours"), list):
+              problems.append("feed hours is not a list")
+          if "status" in feed and not isinstance(feed["status"], dict):
+              problems.append("feed status is not an object")
+
+          nightly = json.loads((base / "nightly.json").read_text())
+          nights = nightly.get("nights")
+          if not isinstance(nights, list):
+              problems.append("nightly nights is not a list")
+          else:
+              for row in nights:
+                  if not row.get("night_ending"):
+                      problems.append("a nightly row has no night_ending")
+                  if not isinstance(row.get("samples"), int) or row["samples"] < 1:
+                      problems.append(f"nightly row {row.get('night_ending')} has no real samples")
+              if len({row.get("night_ending") for row in nights}) != len(nights):
+                  problems.append("duplicate night rows")
+
+          if problems:
+              print("\n".join("PROBLEM: " + p for p in problems))
+              sys.exit(1)
+          print(f"feed ok; nightly ok ({len(nights)} night(s))")
+          PY
+
       - name: Publish the archive to the data branch
         if: steps.pref.outputs.ready == 'true'
         run: |
