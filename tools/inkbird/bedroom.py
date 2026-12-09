@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import nightly
 import tuya_reports
 from extensions import atomic_json, dew_point
 
@@ -538,11 +539,34 @@ def command_sync(args):
             data = feed_payload(connection, now)
             atomic_json(archive / "feed.json", data)
             atomic_json(archive / "latest.json", data["latest"] or {})
+            atomic_json(archive / "nightly.json", _nightly_document(data, now))
             print(json.dumps({"ok": True, "imported": imported, "archived": archived, **result,
                               "latest": data["latest"], "stale": data["status"]["stale"]}, indent=2))
             return 0
         finally:
             connection.close()
+
+
+def _nightly_document(data, now):
+    """Per-night overnight analysis, published so it is observable without the Mac.
+
+    The first night on record is incomplete by definition, so the document states how
+    many readings and hours each night actually carried rather than implying a full night.
+    """
+    nights = nightly.bedroom_nights(data.get("recent") or [], ZONE)
+    rows = []
+    for day in sorted(nights):
+        summary = nights[day]
+        rows.append({"night_ending": day.isoformat(), **summary})
+    return {
+        "schema": 1,
+        "generated_at_utc": now.astimezone(dt.timezone.utc).isoformat(),
+        "room": ROOM,
+        "note": ("Onset is a fixed-time proxy (last reading before 21:00 local), not a measured "
+                 "sleep onset. This room is not the owner's sleeping environment, so these are "
+                 "indirect environmental values."),
+        "nights": rows,
+    }
 
 
 def command_status(args):
