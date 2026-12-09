@@ -186,7 +186,15 @@ def _cloud_error(response):
 
 
 def _sign(secret, client_id, token, timestamp, path_with_query):
-    payload = "\n".join([client_id + (token or "") + str(timestamp), "GET", EMPTY_BODY_SHA256, "", path_with_query])
+    """Tuya's HMAC-SHA256 string.
+
+    The client id, access token and timestamp run straight into the method: there is
+    no separator between the timestamp and ``GET``. The newline comes after the
+    method. Getting this wrong yields ``code=1004 sign invalid`` even with correct
+    credentials, so the shape is pinned by the test vectors.
+    """
+    payload = (client_id + (token or "") + str(timestamp)
+               + "GET" + "\n" + EMPTY_BODY_SHA256 + "\n" + "" + "\n" + path_with_query)
     return hmac.new(secret.encode(), payload.encode(), hashlib.sha256).hexdigest().upper()
 
 
@@ -221,32 +229,61 @@ class CloudClient:
         self._token_expiry = self._clock() + lifetime - 60
         return self._token
 
-    def _request(self, path_with_query, token):
+    def _request(self, path_with_query, token, send_path=None):
+        """Sign `path_with_query` exactly, then send `send_path` (defaults to it).
+
+        Tuya signs the *unencoded* query string but the request carries the encoded
+        one. Encoding before signing breaks any value containing a comma, which is
+        exactly what the report-log `codes` parameter looks like.
+        """
         timestamp = str(int(self._clock() * 1000))
         headers = {"client_id": self.access_id,
                    "sign": _sign(self._secret, self.access_id, token, timestamp, path_with_query),
                    "sign_method": "HMAC-SHA256", "t": timestamp,
                    "User-Agent": "DadLAN-Inkbird-Bedroom"}
-        request = urllib.request.Request(self.base + path_with_query, headers=headers, method="GET")
+        if token:
+            # Business calls must repeat the token as a header; without it Tuya
+            # answers code=1010 "token invalid" even for a token it just issued.
+            headers["access_token"] = token
+        request = urllib.request.Request(self.base + (send_path or path_with_query),
+                                         headers=headers, method="GET")
         with self._opener(request, timeout=25) as response:
             return json.load(response)
 
     def get(self, path, params):
-        """GET a business endpoint with query parameters, authenticated."""
-        query = urllib.parse.urlencode({key: value for key, value in params.items() if value != ""})
-        return self._request(path + "?" + query, self.token())
+        """GET a business endpoint with query parameters, authenticated.
+
+        Tuya signs the query exactly as sent, so the parameters are sorted by key and
+        the signed URL is the encoded URL, never a re-ordered copy of it.
+        """
+        pairs = sorted((key, value) for key, value in params.items() if value != "")
+        raw_query = "&".join(f"{key}={value}" for key, value in pairs)
+        encoded_query = urllib.parse.urlencode(pairs)
+        # No parameters means no question mark: the signature covers the URL exactly
+        # as sent, so a stray "?" produces code=1004 sign invalid.
+        sign_path = path + ("?" + raw_query if raw_query else "")
+        send_path = path + ("?" + encoded_query if encoded_query else "")
+        return self._request(sign_path, self.token(), send_path)
 
 
-def discover_data_center(access_id, access_secret, opener=None):
-    """Return the first data center that accepts these credentials.
+def discover_data_center(access_id, access_secret, opener=None, device_id=None):
+    """Return the data center that actually serves this project.
 
-    A wrong region is the most common setup mistake, so it is reported as a set
-    of per-center failures rather than one opaque authentication error.
+    A token request is not a sufficient test: every regional auth endpoint issues a
+    token regardless of where the project lives, so token-only discovery happily
+    returns the wrong region. When a device id is known the project is verified
+    with a real business call instead.
     """
     failures = {}
     for base in DATA_CENTERS:
         try:
-            CloudClient(access_id, access_secret, base=base, opener=opener).token()
+            client = CloudClient(access_id, access_secret, base=base, opener=opener)
+            client.token()
+            if device_id:
+                response = client.get(f"/v1.0/devices/{device_id}", {})
+                if not response.get("success"):
+                    failures[base] = f"code={response.get('code')} msg={response.get('msg')}"
+                    continue
             return base, failures
         except (ReportError, OSError, ValueError) as error:
             failures[base] = str(error)[:160]

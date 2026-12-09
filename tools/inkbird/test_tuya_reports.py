@@ -117,14 +117,43 @@ class PaginationTests(unittest.TestCase):
 
 
 class SigningTests(unittest.TestCase):
+    def test_payload_has_no_separator_before_the_method(self):
+        import hashlib, hmac
+        payload = "client-id" + "" + "1700000000000" + "GET\n" + tr.EMPTY_BODY_SHA256 + "\n\n" + tr.TOKEN_PATH
+        expected = hmac.new(b"secret-value", payload.encode(), hashlib.sha256).hexdigest().upper()
+        self.assertEqual(tr._sign("secret-value", "client-id", "", "1700000000000", tr.TOKEN_PATH), expected)
+        self.assertNotIn("1700000000000\nGET", payload, "a newline before the method breaks the signature")
+
+    def test_query_parameters_are_sorted_when_signed(self):
+        seen = []
+
+        class FakeResponse:
+            def read(self):
+                return b'{"success":true,"result":{"device_id":"d","logs":[],"has_more":false}}'
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+
+        def opener(request, timeout=None):
+            seen.append(request.full_url)
+            if len(seen) == 1:
+                return type("R", (), {"read": lambda self: b'{"success":true,"result":{"access_token":"tok","expire_time":7200}}',
+                                      "__enter__": lambda self: self, "__exit__": lambda self, *e: False})()
+            return FakeResponse()
+
+        client = tr.CloudClient("cid", "csecret", opener=opener, clock=lambda: 1700000000.0)
+        client.get(tr.REPORT_PATH.format(device_id="dev1"), {"zeta": "1", "alpha": "2", "size": 5})
+        self.assertIn("alpha=2&size=5&zeta=1", seen[1])
+
     def test_signature_is_stable_hmac_sha256(self):
         self.assertEqual(
             tr._sign("secret-value", "client-id", "", "1700000000000", tr.TOKEN_PATH),
-            "B0EAB9F6E29A799A64764A04D8C96D208B9F8441349CBF81C0926C518225DE8E")
+            "5ED534DE11AF786C64056E3CF055A40E544A4FDFDD588475044DC8A124C125C0")
         self.assertEqual(
             tr._sign("secret-value", "client-id", "tok-123", "1700000000000",
                      "/v2.0/cloud/thing/dev1/report-logs?codes=a&start_time=1"),
-            "4F2FDDDA6048743E220DE9124D7BE3027C3AF16E2BA6D16B8E41BD7433126AEF")
+            "27AF6C10A552FC55778B678BCDA912213CAE4D38C9851286BD5A38C2D1A9B5F0")
 
     def test_token_is_fetched_once_then_reused(self):
         seen = []
