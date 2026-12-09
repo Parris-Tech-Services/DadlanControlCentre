@@ -1,7 +1,7 @@
-# Second room: Inkbird IBS-TH3-WIFI (read-only)
+# Kids' bedroom: Inkbird IBS-TH3-WIFI (read-only)
 
 The office sensor is an IBS-TH2 Plus read over Bluetooth by the Mac collector. The
-second sensor is an **IBS-TH3-WIFI**: it has no Bluetooth link, it is on the 2.4 GHz
+sensor in the **kids' bedroom** is an **IBS-TH3-WIFI**: it has no Bluetooth link, it is on the 2.4 GHz
 Wi-Fi network and it talks to the vendor cloud instead. `bedroom.py` is a separate
 collector for it, with its own database, its own archive and its own feed. It never
 reads, writes or reconciles the office database, and observations are never merged
@@ -19,6 +19,8 @@ across rooms by timestamp.
   or a retried poll cannot create a duplicate or overwrite a differing value.
 - Publishes hourly aggregates, the latest paired reading, staleness, battery and a
   list of the hours in the last 48 with no reading.
+- Labels the room as the kids' bedroom everywhere. It is **not** the owner's sleeping
+  environment, so the derived analysis treats it as an indirect environmental measure.
 - Never publishes the device identifier, local key, or account credentials. The
   committed `config.example.json` contains no secrets, so it is safe in Git.
 

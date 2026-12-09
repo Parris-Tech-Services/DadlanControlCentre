@@ -114,7 +114,7 @@ class FeedTests(unittest.TestCase):
         text = json.dumps(bedroom.feed_payload(self.db, dt.datetime.fromtimestamp(T0, dt.timezone.utc)))
         for secret in (DEVICE, "local_key", "access_secret", "access_id", DEVICE[-6:]):
             self.assertNotIn(secret, text)
-        self.assertEqual(json.loads(text)["room"], "Bedroom")
+        self.assertEqual(json.loads(text)["room"], "Kids' bedroom")
 
     def test_recent_is_ordered_and_capped(self):
         for offset in range(5):

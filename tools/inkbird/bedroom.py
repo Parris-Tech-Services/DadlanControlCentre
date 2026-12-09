@@ -28,7 +28,7 @@ import tuya_reports
 from extensions import atomic_json, dew_point
 
 ZONE = ZoneInfo("Australia/Sydney")
-ROOM = "Bedroom"
+ROOM = "Kids' bedroom"
 MODEL = "IBS-TH3-WIFI"
 SCHEMA_VERSION = 1
 SCHEMA = (
@@ -45,10 +45,11 @@ RECENT_LIMIT = 1500
 HISTORY_DAYS = 30
 STALE_SECONDS = 3600
 DEFAULT_WINDOW_MINUTES = 120
-ABOUT = ("Temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH3-WIFI in a second "
-         "room of the same house as the office IBS-TH2 Plus. Readings come from the vendor cloud's own "
+ABOUT = ("Temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH3-WIFI in the "
+         "kids' bedroom of the same house as the office IBS-TH2 Plus. This is not the owner's sleeping "
+         "environment, so it is an indirect measure only. Readings come from the vendor cloud's own "
          "timestamped report log, not from polling cached status. Times are UTC. This is room climate only: "
-         "a different room is not a person's exposure and temperature does not measure sleep quality. "
+         "a different room is not a person's exposure, and room temperature does not measure sleep quality. "
          "If latest.observed_at_utc is more than an hour old, the bedroom feed is stale or the device is offline.")
 
 
