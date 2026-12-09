@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "about": "Temperature (\u00b0C) and relative humidity (% RH) measured by an Inkbird IBS-TH3-WIFI in a second room of the same house as the office IBS-TH2 Plus. Readings come from the vendor cloud's own timestamped report log, not from polling cached status. Times are UTC. This is room climate only: a different room is not a person's exposure and temperature does not measure sleep quality. If latest.observed_at_utc is more than an hour old, the bedroom feed is stale or the device is offline.",
-  "room": "Bedroom",
+  "about": "Temperature (\u00b0C) and relative humidity (% RH) measured by an Inkbird IBS-TH3-WIFI in the kids' bedroom of the same house as the office IBS-TH2 Plus. This is not the owner's sleeping environment, so it is an indirect measure only. Readings come from the vendor cloud's own timestamped report log, not from polling cached status. Times are UTC. This is room climate only: a different room is not a person's exposure, and room temperature does not measure sleep quality. If latest.observed_at_utc is more than an hour old, the bedroom feed is stale or the device is offline.",
+  "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
   "summary": "Latest bedroom: 24.0 \u00b0C, 52.5 % RH at 2026-12-09T09:27:15+00:00.",
@@ -12,12 +12,12 @@
     "dew_point_c": 13.68,
     "battery_percent": 100.0
   },
-  "published_at_utc": "2026-12-09T09:38:55+00:00",
+  "published_at_utc": "2026-12-09T09:56:09+00:00",
   "interval": "hourly aggregates",
   "updated_hour_utc": "2026-12-09T09:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 700,
+    "age_seconds": 1734,
     "gap_hours_last_48h": [
       {
         "hour_utc": "2026-12-07T09:00:00+00:00"
