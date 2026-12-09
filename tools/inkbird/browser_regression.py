@@ -144,7 +144,8 @@ if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
             page.on("pageerror", lambda error: errors.append(type(error).__name__))
             response = page.goto("https://dadlan-inkbird.vercel.app/", wait_until="domcontentloaded", timeout=45000)
             assert response and response.ok, "Inkbird production route unavailable"
-            page.get_by_role("heading", name="Office climate").wait_for(timeout=15000)
+            page.get_by_role("heading", name="Room climate").wait_for(timeout=15000)
+            expect(page.locator("#bedroomState")).to_be_visible(timeout=15000)
             expect(page.locator("#temp")).to_have_text(re.compile(r"\d.*°C"), timeout=45000)
             expect(page.locator("#continuityStrip span")).to_have_count(288, timeout=45000)
             assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "Inkbird production overflow"

@@ -1,0 +1,82 @@
+name: Inkbird second-room sensor
+
+# One bounded read of the bedroom IBS-TH3-WIFI report log per hour.
+# The runner is ephemeral, so history lives as append-only JSONL in the data
+# branch: import, fetch, archive, publish. No sleeping runner, no self-dispatch.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inkbird-bedroom.yml"
+      - "tools/inkbird/bedroom.py"
+      - "tools/inkbird/tuya_reports.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inkbird-bedroom
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - name: Check read-only credentials are provisioned
+        id: pref
+        env:
+          ACCESS_ID: ${{ secrets.TUYA_ACCESS_ID }}
+        run: |
+          if [ -z "$ACCESS_ID" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::TUYA_ACCESS_ID is not set; skipping the bedroom read rather than failing."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.pref.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+      - name: Check out the private-free data branch
+        if: steps.pref.outputs.ready == 'true'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git clone --quiet --depth 1 --branch data "$url" data
+      - name: Read the report log once and archive it
+        if: steps.pref.outputs.ready == 'true'
+        env:
+          TUYA_ACCESS_ID: ${{ secrets.TUYA_ACCESS_ID }}
+          TUYA_ACCESS_SECRET: ${{ secrets.TUYA_ACCESS_SECRET }}
+          BEDROOM_DEVICE_ID: ${{ secrets.BEDROOM_DEVICE_ID }}
+          GIST_TOKEN: ${{ secrets.INKBIRD_BEDROOM_GIST_TOKEN }}
+        working-directory: src/tools/inkbird
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$RUNNER_TEMP/bedroom-config"
+          install -m 600 config.example.json "$RUNNER_TEMP/bedroom-config/config.json"
+          python bedroom.py sync --root "$RUNNER_TEMP/bedroom-config" --archive "$GITHUB_WORKSPACE/data/inkbird-bedroom"
+      - name: Publish the archive to the data branch
+        if: steps.pref.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          git -C data config user.name "github-actions[bot]"
+          git -C data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C data add -A inkbird-bedroom
+          if git -C data diff --cached --quiet; then
+            echo "No new bedroom observations."
+            exit 0
+          fi
+          git -C data commit --quiet -m "Bedroom observations $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -C data pull --quiet --rebase origin data || true
+          git -C data push --quiet origin data

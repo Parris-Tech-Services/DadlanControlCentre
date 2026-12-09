@@ -172,6 +172,13 @@ battery %, mains or battery, signal strength, buffered count, version) and a has
 - Unattended restart before Windows sign-in is unverified: the current task starts at user logon. Validate a least-privileged startup principal and credential/BLE access before replacing it. Do not weaken login security.
 - Recovery of history stored in the sensor: the IBS-TH2 Plus exposes a proprietary GATT service (`5833ff01-...`) whose history protocol is undocumented, and guessing writes to the device is unsafe. Gaps can still be filled from an Inkbird app CSV export with `history_import.py`.
 
+## Second room (Wi-Fi sensor)
+
+The second-room IBS-TH3-WIFI is read by a separate collector, `bedroom.py`, through
+the vendor cloud's timestamped report log. It shares no database, feed or archive with
+the office sensor. See [SECOND_ROOM.md](SECOND_ROOM.md) for setup, commands and exactly
+what is and is not verified.
+
 ## Menu bar and Home Assistant (optional)
 
 Each `run` rewrites `status.json` in the data folder. It's derived from the database and never authoritative. It holds the latest reading with freshness, battery, signal strength, dew point and vapour pressure deficit.
