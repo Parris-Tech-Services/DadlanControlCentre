@@ -351,8 +351,15 @@ def command_probe(args):
         return 2
     device = config["tuya"]["device_id"]
     try:
-        spec = client.get(f"/v2.0/cloud/thing/{device}/specifications", {})
+        spec = client.get(f"/v1.0/devices/{device}/specifications", {})
         report["specifications"] = _spec_summary(spec)
+        proposed = report["specifications"].get("proposed_mapping") or {}
+        configured = config["tuya"]["mapping"]
+        report["mapping_check"] = {
+            "matches_device": all(proposed.get(code) == configured.get(code) for code in proposed) and bool(proposed),
+            "configured": configured,
+            "proposed_from_device": proposed,
+        }
     except (tuya_reports.ReportError, OSError, ValueError) as error:
         report["specifications"] = {"error": str(error)}
     try:
@@ -379,7 +386,8 @@ def _data_center_report(config):
     configured = tuya.get("base_url") or tuya_reports.DEFAULT_DATA_CENTER
     try:
         access_id, access_secret = _credentials(tuya)
-        working, failures = tuya_reports.discover_data_center(access_id, access_secret)
+        working, failures = tuya_reports.discover_data_center(access_id, access_secret,
+                                                              device_id=tuya["device_id"])
     except ConfigError as error:
         return {"configured": configured, "error": str(error)}
     return {"configured": configured, "accepted": working,
@@ -392,11 +400,36 @@ def _spec_summary(spec):
     if not isinstance(result, dict):
         return {"error": "no result"}
     codes = {}
-    for section in ("functions", "status"):
+    for section in ("status", "functions"):
         for item in result.get(section) or []:
-            if isinstance(item, dict) and isinstance(item.get("code"), str):
-                codes[item["code"]] = {"type": item.get("type"), "values": item.get("values"), "section": section}
-    return {"category": result.get("category"), "codes": codes}
+            if not isinstance(item, dict) or not isinstance(item.get("code"), str):
+                continue
+            values = item.get("values")
+            if isinstance(values, str):
+                try:
+                    values = json.loads(values)
+                except ValueError:
+                    values = {}
+            codes[item["code"]] = {"type": item.get("type"), "unit": (values or {}).get("unit"),
+                                   "scale": (values or {}).get("scale"),
+                                   "min": (values or {}).get("min"), "max": (values or {}).get("max"),
+                                   "section": section}
+    return {"category": result.get("category"), "codes": codes,
+            "proposed_mapping": _proposed_mapping(codes)}
+
+
+MEASURED_CODES = {"va_temperature": "temperature_c", "va_humidity": "humidity_percent",
+                  "battery_percentage": "battery_percent"}
+
+
+def _proposed_mapping(codes):
+    """Turn the device's own specification into the mapping config.json needs."""
+    proposed = {}
+    for code, parameter in MEASURED_CODES.items():
+        entry = codes.get(code)
+        if entry and isinstance(entry.get("scale"), int):
+            proposed[code] = {"parameter": parameter, "scale": entry["scale"]}
+    return proposed
 
 
 def _status_codes(detail):

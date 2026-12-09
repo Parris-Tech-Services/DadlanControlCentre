@@ -64,65 +64,59 @@ notice and skips instead of failing.
 For an always-on host, `run` keeps a local SQLite database instead and is unaffected
 by the runner's ephemeral storage.
 
-## Verified so far
+## Verified live on 9 Dec 2026
 
-- The sensor is on the LAN and answers the vendor's device-discovery broadcast:
-  product key `rkzuyloozfefuw9r`, protocol 3.4, encryption enabled. The identifier
-  stays out of this repository.
-- The Tuya signing implementation is accepted by the cloud: all six regional
-  endpoints parse the signed request and answer `code=2009 clientId is invalid`
-  for a deliberate dummy credential. A wrong signature format produces
-  `code=1004 sign invalid`, so the request format is confirmed, not assumed.
-- `python bedroom.py self-test` covers scaling, source timestamps, window bounds,
-  deduplication, conflicting duplicates, unmapped codes, wrong-device responses,
-  failed responses, repeated cursors, pagination, signature vectors, token reuse,
-  region discovery, storage separation, staleness, gaps, digest-free publication,
-  the receipt/rate gate and the stateless archive round-trip.
+- The device is paired to the owner's Smart Life account and linked read-only to the
+  `dadlan-inkbird` cloud project in the **Central Europe** data centre. It is online
+  and reports under device ID `bfdde22712ac78d9b3wjcp` (kept in `config.json` and the
+  repository secret, never in Git).
+- The API returns genuine observations: `GET /v1.0/devices/{id}` reported
+  `va_temperature=240`, `va_humidity=525`, `battery_percentage=100`, i.e. 24.0 °C,
+  52.5 % RH, 100 % — exactly what Smart Life showed on the phone at the same moment.
+- `bedroom.py probe` reads the device's **own specification** and confirms the
+  mapping rather than assuming it: `va_temperature` scale 1, `va_humidity` scale 1,
+  `battery_percentage` scale 0, and reports `matches_device: true`.
+- The report log returns timestamped events (25 in a 12-hour window, three codes,
+  `has_more` pagination working), so history comes from the vendor's own event times.
+- `bedroom.py run` stored 25 observations and produced a feed whose latest reading is
+  24.0 °C / 52.5 % RH at 2026-12-09T09:27:15Z, not stale, with the pre-link hours
+  correctly listed as gaps rather than filled in.
+
+### Two signing bugs found and fixed against the live API
+
+A dummy credential only proves the request *parses*; these only surfaced with real
+credentials, and both are now pinned by tests:
+
+1. The client id, access token and timestamp run straight into the method — there is
+   no newline between the timestamp and `GET`. A newline there yields
+   `code=1004 sign invalid`.
+2. Tuya signs the **unencoded** query string while sending the encoded one. Encoding
+   before signing broke `codes=va_temperature,va_humidity` (the commas), which is
+   precisely the report-log call. Business calls must also repeat the token in an
+   `access_token` header or the API answers `code=1010 token invalid`.
+
+Data-centre discovery was also hardened: a token request succeeds on every regional
+endpoint regardless of where the project lives, so discovery now verifies with a real
+device call and would have silently picked the wrong region otherwise.
 
 ## Not yet verified
 
-- No authenticated report-log response has been seen, because **no read-only Tuya
-  Cloud credentials exist in this environment**. Nothing here claims the bedroom
-  sensor is live.
-- The data-point codes and scales in `config.example.json` are the conventional
-  `va_temperature` / `va_humidity` / `battery_percentage` mapping with scale 1, 1
-  and 0. They must be confirmed by `probe` against this specific device before the
-  readings are treated as genuine. If `probe` reports different codes or scales,
-  change the mapping and re-run the tests.
-- Dashboard room cards and the room-vs-room comparison show the bedroom only when
-  its feed exists; with no feed the section says so rather than displaying a guess.
+- The scheduled hourly workflow has not yet proved a full unattended cycle in
+  production; the first manual dispatch is the next check.
+- The office sensor is untouched and remains the only source on the existing public
+  feed. The bedroom appears on the dashboard only once its feed exists.
 
-## Deployed and verified on 9 Dec 2026
+## Operating it
 
-- `https://dadlan-inkbird.vercel.app/` serves a build whose `index.html` is
-  byte-identical to `live/inkbird/dashboard.html` at commit `0728f15` (verified by
-  comparing the fetched page against the repository file).
-- The page is now titled "Room climate" and renders the bedroom card. With no bedroom
-  feed published yet it shows "No bedroom feed published yet. Nothing is shown rather
-  than a guess." and the comparison says no measured room hours exist — no placeholder
-  temperature is displayed.
-- `/history.json`, `/feed.json` and `/outdoor.json` still return 200, so the office
-  feed, archive and weather model are unchanged. `/bedroom.json` returns 404 until the
-  collector publishes, which the page handles as the documented empty state.
-- The dashboard was executed in a DOM harness against three feed cases — 404, a
-  genuine bedroom feed, and a malformed feed. In all three the office cards render,
-  the absent/malformed feed produces the explicit empty state with no invented values,
-  and a genuine feed renders the card, the battery/gap note and one live comparison
-  row counting only valid hour buckets (an hour with zero samples and a non-hour-aligned
-  bucket were both excluded).
+1. Credentials live in the repository secrets `TUYA_ACCESS_ID`, `TUYA_ACCESS_SECRET`
+   and `BEDROOM_DEVICE_ID`. `tuya.base_url` in `config.example.json` must match the
+   project's data centre; `probe` verifies this against a real device call.
+2. The workflow `.github/workflows/inkbird-bedroom.yml` runs hourly, imports the
+   archive, reads one bounded window of report logs, and appends only new
+   observations to `inkbird-bedroom/observations/YYYY-MM-DD.jsonl` on the `data`
+   branch, with `feed.json` and `latest.json` alongside.
+3. The dashboard reads `/bedroom.json`, which Vercel rewrites to that feed. No phone,
+   laptop or home server needs to stay awake.
 
-## To finish
-
-1. Create a free Tuya IoT Platform cloud project in the **same data centre as the
-   Inkbird app account**, and authorise it read-only (device status and report logs).
-2. Link the app account to the project (the project shows a QR code; the Inkbird app
-   scans it) and copy the Access ID and Access Secret.
-3. `TUYA_ACCESS_ID=… TUYA_ACCESS_SECRET=… BEDROOM_DEVICE_ID=… python bedroom.py probe --root "$ROOT"`
-   and reconcile `tuya.mapping` with what the device actually reports.
-4. Add `TUYA_ACCESS_ID`, `TUYA_ACCESS_SECRET`, `BEDROOM_DEVICE_ID` and
-   `INKBIRD_BEDROOM_GIST_TOKEN` as repository secrets, then run the workflow once.
-5. Confirm `data/inkbird-bedroom/feed.json` shows genuine observations and that the
-   dashboard bedroom cards agree with the vendor app.
-
-Do not reset the sensor or re-pair it to obtain credentials; a reset destroys the
-account link and the local key.
+Do not reset or re-pair the sensor: a reset destroys the account link and the device
+would have to be paired and linked again.
