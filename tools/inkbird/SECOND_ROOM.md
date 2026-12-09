@@ -92,6 +92,25 @@ by the runner's ephemeral storage.
 - Dashboard room cards and the room-vs-room comparison show the bedroom only when
   its feed exists; with no feed the section says so rather than displaying a guess.
 
+## Deployed and verified on 9 Dec 2026
+
+- `https://dadlan-inkbird.vercel.app/` serves a build whose `index.html` is
+  byte-identical to `live/inkbird/dashboard.html` at commit `0728f15` (verified by
+  comparing the fetched page against the repository file).
+- The page is now titled "Room climate" and renders the bedroom card. With no bedroom
+  feed published yet it shows "No bedroom feed published yet. Nothing is shown rather
+  than a guess." and the comparison says no measured room hours exist — no placeholder
+  temperature is displayed.
+- `/history.json`, `/feed.json` and `/outdoor.json` still return 200, so the office
+  feed, archive and weather model are unchanged. `/bedroom.json` returns 404 until the
+  collector publishes, which the page handles as the documented empty state.
+- The dashboard was executed in a DOM harness against three feed cases — 404, a
+  genuine bedroom feed, and a malformed feed. In all three the office cards render,
+  the absent/malformed feed produces the explicit empty state with no invented values,
+  and a genuine feed renders the card, the battery/gap note and one live comparison
+  row counting only valid hour buckets (an hour with zero samples and a non-hour-aligned
+  bucket were both excluded).
+
 ## To finish
 
 1. Create a free Tuya IoT Platform cloud project in the **same data centre as the
