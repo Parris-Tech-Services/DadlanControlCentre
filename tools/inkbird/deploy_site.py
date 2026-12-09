@@ -26,7 +26,8 @@ PROJECT_ID = "prj_RCX4lPWTbOh9kZzYAok6bU97waTp"
 TEAM_ID = "team_jhrKVI18IfbwO9ChetbSH01p"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LIVE = REPO_ROOT / "live" / "inkbird"
-REPLACED = {"index.html": LIVE / "dashboard.html", "vercel.json": LIVE / "vercel.json"}
+REPLACED = {"index.html": LIVE / "dashboard.html", "vercel.json": LIVE / "vercel.json",
+            "api/sensor.js": LIVE / "api" / "sensor.js"}
 
 
 def token():

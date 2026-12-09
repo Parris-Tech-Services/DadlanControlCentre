@@ -720,6 +720,30 @@ def command_status(args):
         print(json.dumps(collector_status(connection, _root(args), int(time.time())), indent=2))
 
 
+def command_climate_report(args):
+    """Print the three daily-report climate sections without sending anything.
+
+    This exists so the 8 pm integration is verifiable from a terminal rather than by
+    waiting for an email: it runs the exact code path the scheduled report uses.
+    """
+    root = _root(args)
+    try:
+        config = load_config(root)
+    except ConfigError:
+        config = {}
+    now = dt.datetime.now(dt.timezone.utc)
+    bedroom, days = _climate_feeds(config)
+    office = None
+    try:
+        with contextlib.closing(open_db(root)) as connection:
+            day = 86400
+            office = summarise(connection, int(now.timestamp()) - day, int(now.timestamp()))
+    except Exception:
+        office = None
+    print(nightly.environment_sections(office, bedroom, days, ZONE))
+    return 0
+
+
 def command_export(args):
     target = _root(args) / "history.csv"
     with contextlib.closing(open_db(_root(args))) as connection:
@@ -750,7 +774,8 @@ def command_self_test(args):
 
 
 COMMANDS = {"discover": command_discover, "run": command_run, "status": command_status, "export": command_export, "backup": command_backup,
-            "install": command_install, "uninstall": command_uninstall, "self-test": command_self_test}
+            "install": command_install, "uninstall": command_uninstall, "self-test": command_self_test,
+            "climate-report": command_climate_report}
 
 
 def main(argv=None):
