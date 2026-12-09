@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "Second-room Inkbird IBS-TH3-WIFI collector settings. This file holds no secrets, so it is safe to commit.",
+    "Credentials are read from environment variables only: TUYA_ACCESS_ID, TUYA_ACCESS_SECRET,",
+    "optional BEDROOM_DEVICE_ID, and GIST_TOKEN for the public feed.",
+    "Run `python bedroom.py probe` before trusting the mapping: it prints the device's own",
+    "data-point specification (unit and scale) so the mapping can be confirmed against hardware."
+  ],
+  "tuya": {
+    "device_id": "",
+    "base_url": "",
+    "access_id_env": "TUYA_ACCESS_ID",
+    "access_secret_env": "TUYA_ACCESS_SECRET",
+    "window_minutes": 120,
+    "mapping": {
+      "va_temperature": {
+        "parameter": "temperature_c",
+        "scale": 1
+      },
+      "va_humidity": {
+        "parameter": "humidity_percent",
+        "scale": 1
+      },
+      "battery_percentage": {
+        "parameter": "battery_percent",
+        "scale": 0
+      }
+    }
+  },
+  "public_gist": {
+    "enabled": true,
+    "token_env": "GIST_TOKEN",
+    "id": ""
+  }
+}
