@@ -319,18 +319,25 @@ def _fetch_json(url, timeout=15):
         return None
 
 
+def _climate_sections(config, data):
+    """The derived sections for a daily report, or a stated reason they are missing."""
+    if config.get("climate_sections", True) is False:
+        return ""
+    bedroom, days = _climate_feeds(config)
+    try:
+        return "\n\n" + nightly.environment_sections(data, bedroom, days, ZONE)
+    except Exception as exc:
+        return "\n\nCLIMATE SECTIONS UNAVAILABLE (" + _describe(exc) + ")"
+
+
 def _report_body(root, config, period, data):
     path = root / f"{period}.txt"
     if path.exists():
         # Retrying a failed delivery: resend the saved text instead of paying for a new AI call.
         return path.read_text().rstrip("\n")
     body = compose_report(config, data)
-    if period == "daily" and config.get("climate_sections", True) is not False:
-        bedroom, days = _climate_feeds(config)
-        try:
-            body += "\n\n" + nightly.environment_sections(data, bedroom, days, ZONE)
-        except Exception as exc:
-            body += "\n\nCLIMATE SECTIONS UNAVAILABLE (" + _describe(exc) + ")"
+    if period == "daily":
+        body += _climate_sections(config, data)
     _write_atomically(path, body + "\n")
     return body
 
