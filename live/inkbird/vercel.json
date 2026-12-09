@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/feed.json",
-      "destination": "https://gist.githubusercontent.com/joshualparris/e760b682317bb81cde09091f065a358f/raw/inkbird.json"
+      "destination": "/api/sensor?feed=office"
     },
     {
       "source": "/fitbit.json",
@@ -10,11 +10,11 @@
     },
     {
       "source": "/history.json",
-      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/history.json"
+      "destination": "/api/sensor?feed=history"
     },
     {
       "source": "/bedroom.json",
-      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird-bedroom/feed.json"
+      "destination": "/api/sensor?feed=bedroom"
     },
     {
       "source": "/outdoor.json",
@@ -61,6 +61,10 @@
         },
         {
           "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "CDN-Cache-Control",
           "value": "no-store"
         }
       ]
@@ -136,6 +140,10 @@
         {
           "key": "Content-Type",
           "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
         }
       ]
     },
@@ -162,6 +170,10 @@
         {
           "key": "Content-Type",
           "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
         }
       ]
     }
