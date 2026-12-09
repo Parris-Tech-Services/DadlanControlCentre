@@ -24,6 +24,7 @@ from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import nightly
 from extensions import export_csv, publish_ha, snapshot
 from public_feed import publish as publish_public_feed
 
@@ -38,6 +39,9 @@ DISCOVER_SECONDS = 30
 # (≤24 per daily report, ≤168 per weekly) and Gmail is not hammered with logins.
 RETRY_AFTER_SECONDS = 3600
 LOW_COVERAGE_PERCENT = 80
+DEFAULT_BEDROOM_FEED = "https://dadlan-inkbird.vercel.app/bedroom.json"
+DEFAULT_HEALTH_FEED = ("https://raw.githubusercontent.com/Parris-Tech-Services/"
+                       "DadlanControlCentre/data/fitbit/latest.json")
 AI_REPLY_BYTES_LIMIT = 1_000_000
 AI_TEXT_LIMIT = 4000
 DEFAULT_AI_URL = "https://api.deepseek.com/chat/completions"
@@ -297,12 +301,36 @@ def _report_is_due(connection, period, end, now):
     return bool(connection.execute("SELECT 1 FROM readings WHERE ts<? LIMIT 1", (int(end.timestamp()),)).fetchone())
 
 
+def _climate_feeds(config):
+    """Opt-in derived sections. Absent or unreachable feeds degrade to a stated absence."""
+    links = config.get("climate_links") or {}
+    bedroom = _fetch_json(links.get("bedroom_feed", DEFAULT_BEDROOM_FEED))
+    health = _fetch_json(links.get("health_feed", DEFAULT_HEALTH_FEED))
+    return bedroom, (health or {}).get("days")
+
+
+def _fetch_json(url, timeout=15):
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return None
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            return json.load(response)
+    except Exception:
+        return None
+
+
 def _report_body(root, config, period, data):
     path = root / f"{period}.txt"
     if path.exists():
         # Retrying a failed delivery: resend the saved text instead of paying for a new AI call.
         return path.read_text().rstrip("\n")
     body = compose_report(config, data)
+    if period == "daily" and config.get("climate_sections", True) is not False:
+        bedroom, days = _climate_feeds(config)
+        try:
+            body += "\n\n" + nightly.environment_sections(data, bedroom, days, ZONE)
+        except Exception as exc:
+            body += "\n\nCLIMATE SECTIONS UNAVAILABLE (" + _describe(exc) + ")"
     _write_atomically(path, body + "\n")
     return body
 

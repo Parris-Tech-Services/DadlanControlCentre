@@ -55,7 +55,7 @@ class DashboardBedroomTests(unittest.TestCase):
 
     def test_page_never_names_the_device_or_claims_readings_without_a_feed(self):
         self.assertNotIn("bf064854aebc706c1e6zcu", self.html)
-        self.assertIn("No bedroom feed published yet", self.html)
+        self.assertIn("No kids' bedroom feed published yet", self.html)
 
 
 if __name__ == "__main__":
