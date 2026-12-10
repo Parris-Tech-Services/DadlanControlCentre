@@ -43,8 +43,10 @@ function newestTimestamp(payload) {
 }
 
 function freshness(payload, feed, now) {
-  const observed = newestTimestamp(payload);
-  if (observed === null) return { ageSeconds: null, stale: true, reason: 'no usable timestamp' };
+  const observed = feed === FEEDS.bedroom
+    ? Date.parse(payload && payload.latest && payload.latest.observed_at_utc)
+    : newestTimestamp(payload);
+  if (!Number.isFinite(observed)) return { ageSeconds: null, stale: true, reason: 'no usable timestamp' };
   const ageSeconds = Math.max(0, Math.round((now - observed) / 1000));
   const stale = ageSeconds > feed.maxAgeSeconds;
   return { ageSeconds, stale, reason: stale ? 'older than this feed tolerates' : 'within tolerance' };
@@ -67,13 +69,17 @@ module.exports = async function handler(req, res) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const upstream = await fetch(feed.url, {
+    const url = new URL(feed.url);
+    // Raw GitHub can serve a stale branch URL despite no-cache request headers.
+    // Scope this change to the bedroom and bypass the upstream CDN cache key.
+    if (name === 'bedroom') url.searchParams.set('_fresh', String(Date.now()));
+    const upstream = await fetch(url.toString(), {
       cache: 'no-store',
       signal: controller.signal,
       headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Cache-Control': 'no-cache' },
     });
     if (!upstream.ok) throw new Error('upstream ' + upstream.status);
-    const text = await upstream.text();
+    let text = await upstream.text();
     let payload;
     try {
       payload = JSON.parse(text);
@@ -81,6 +87,25 @@ module.exports = async function handler(req, res) {
       throw new Error('upstream returned non-JSON');
     }
     const now = Date.now();
+    if (name === 'bedroom' && freshness(payload, feed, now).stale) {
+      // Independent GitHub contents endpoint, used only when the raw response is stale.
+      // Keep the genuine source time; never manufacture a new measurement.
+      try {
+        const fallback = await fetch('https://api.github.com/repos/Parris-Tech-Services/DadlanControlCentre/contents/inkbird-bedroom/feed.json?ref=data&_fresh=' + now, {
+          cache: 'no-store', signal: controller.signal,
+          headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Accept': 'application/vnd.github.raw+json', 'Cache-Control': 'no-cache' },
+        });
+        if (fallback.ok) {
+          const candidateText = await fallback.text();
+          const candidate = JSON.parse(candidateText);
+          const candidateAt = Date.parse(candidate?.latest?.observed_at_utc);
+          const originalAt = Date.parse(payload?.latest?.observed_at_utc);
+          if (candidate.room === "Kids' bedroom" && Number.isFinite(candidateAt) && (!Number.isFinite(originalAt) || candidateAt > originalAt)) {
+            text = candidateText; payload = candidate;
+          }
+        }
+      } catch (_) { /* retain the honestly stale original observation */ }
+    }
     const { ageSeconds, stale, reason } = freshness(payload, feed, now);
     return send(res, 200, text, {
       'X-Sensor-Feed': name,
