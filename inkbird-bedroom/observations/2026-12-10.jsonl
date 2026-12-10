@@ -30,3 +30,11 @@
 {"metric":"humidity_percent","ts":1796882421,"value":37.3}
 {"metric":"temperature_c","ts":1796886022,"value":28.3}
 {"metric":"humidity_percent","ts":1796886022,"value":37.4}
+{"metric":"temperature_c","ts":1796887024,"value":28.0}
+{"metric":"humidity_percent","ts":1796887024,"value":44.1}
+{"metric":"temperature_c","ts":1796887894,"value":27.3}
+{"metric":"humidity_percent","ts":1796887895,"value":45.6}
+{"metric":"temperature_c","ts":1796889298,"value":26.6}
+{"metric":"humidity_percent","ts":1796889298,"value":48.5}
+{"metric":"temperature_c","ts":1796889622,"value":26.5}
+{"metric":"humidity_percent","ts":1796889622,"value":49.3}
