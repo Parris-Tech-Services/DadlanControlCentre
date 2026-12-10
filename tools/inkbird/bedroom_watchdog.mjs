@@ -11,7 +11,7 @@ async function github(token, path, options = {}) {
     signal: AbortSignal.timeout(10000),
     headers: {
       Accept: "application/vnd.github+json",
-      ...(token ? { Authorization: "Bearer " + token } : {}),
+      Authorization: "Bearer " + token,
       "Content-Type": "application/json",
       "User-Agent": "dadlan-bedroom-watchdog",
       "X-GitHub-Api-Version": "2022-11-28",
@@ -29,9 +29,12 @@ export default {
     const token = env.GITHUB_ACTIONS_TOKEN;
     if (!token) throw new Error("GITHUB_ACTIONS_TOKEN is missing");
 
-    const response = await github(null, "/contents/inkbird-bedroom/feed.json?ref=data", {
-      headers: { Accept: "application/vnd.github.raw+json", "Cache-Control": "no-cache" },
+    const response = await fetch("https://dadlan-inkbird.vercel.app/bedroom.json", {
+      redirect: "manual",
+      signal: AbortSignal.timeout(10000),
+      headers: { "Cache-Control": "no-cache" },
     });
+    if (!response.ok) throw new Error("Bedroom feed request failed: " + response.status);
     const feed = await response.json();
     if (feed.room !== "Kids' bedroom") throw new Error("Unexpected bedroom feed response");
 
