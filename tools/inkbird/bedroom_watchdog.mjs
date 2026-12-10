@@ -24,27 +24,43 @@ async function github(token, path, options = {}) {
   return response;
 }
 
+async function latestObservation(now) {
+  const feeds = [
+    ["dashboard", "https://dadlan-inkbird.vercel.app/bedroom.json"],
+    ["archive", "https://raw.githubusercontent.com/" + repository + "/data/inkbird-bedroom/feed.json"],
+  ];
+  let newest = null;
+  for (const [source, url] of feeds) {
+    try {
+      const response = await fetch(url, {
+        redirect: "manual",
+        signal: AbortSignal.timeout(10000),
+        headers: { "Cache-Control": "no-cache" },
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const feed = await response.json();
+      if (feed.room !== "Kids' bedroom") throw new Error("unexpected room");
+      const observed = feed.latest === null ? -Infinity : Date.parse(feed.latest?.observed_at_utc);
+      if (Number.isNaN(observed) || observed > now) throw new Error("invalid observation time");
+      newest = newest === null ? observed : Math.max(newest, observed);
+      if (now - newest < recoveryAgeMs) break;
+    } catch (error) {
+      console.warn({ outcome: "feed_unavailable", source, reason: error.message });
+    }
+  }
+  if (newest === null) throw new Error("Both bedroom freshness sources are unavailable");
+  return newest;
+}
+
 export default {
   async scheduled(_event, env) {
     const token = env.GITHUB_ACTIONS_TOKEN;
     if (!token) throw new Error("GITHUB_ACTIONS_TOKEN is missing");
 
-    const response = await fetch("https://dadlan-inkbird.vercel.app/bedroom.json", {
-      redirect: "manual",
-      signal: AbortSignal.timeout(10000),
-      headers: { "Cache-Control": "no-cache" },
-    });
-    if (!response.ok) throw new Error("Bedroom feed request failed: " + response.status);
-    const feed = await response.json();
-    if (feed.room !== "Kids' bedroom") throw new Error("Unexpected bedroom feed response");
-
     const now = Date.now();
-    const observed = Date.parse(feed.latest?.observed_at_utc);
-    if (feed.latest && (!Number.isFinite(observed) || observed > now)) {
-      throw new Error("Invalid bedroom observation timestamp");
-    }
-    if (Number.isFinite(observed) && now - observed < recoveryAgeMs) {
-      console.log({ outcome: "fresh", observedAt: feed.latest.observed_at_utc });
+    const observed = await latestObservation(now);
+    if (now - observed < recoveryAgeMs) {
+      console.log({ outcome: "fresh", observedAt: new Date(observed).toISOString() });
       return;
     }
 

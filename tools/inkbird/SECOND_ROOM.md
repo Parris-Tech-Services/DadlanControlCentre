@@ -66,7 +66,9 @@ The independent Cloudflare Worker `dadlan-bedroom-watchdog` runs every 10 minute
 (`*/10 * * * *` UTC). It dispatches the existing workflow if the latest bedroom
 observation is at least 40 minutes old or absent and no collector run is active or
 less than 10 minutes old. It uses the sensor's observation time, even when the feed
-has been republished more recently. The Worker has no public HTTP route. Its source
+has been republished more recently. It checks the archive directly if the dashboard
+read fails or its observation is old, and uses the newest valid timestamp. The
+Worker has no public HTTP route. Its source
 is [bedroom_watchdog.mjs](bedroom_watchdog.mjs).
 
 The Worker needs the encrypted `GITHUB_ACTIONS_TOKEN` binding, a GitHub credential
