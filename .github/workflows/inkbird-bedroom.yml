@@ -1,11 +1,12 @@
 name: Inkbird second-room sensor
 
-# One bounded read of the bedroom IBS-TH3-WIFI report log per hour.
+# One bounded read of the bedroom IBS-TH3-WIFI report log every 20 minutes.
+# Allow scheduling jitter before the dashboard's one-hour stale threshold.
 # The runner is ephemeral, so history lives as append-only JSONL in the data
 # branch: import, fetch, archive, publish. No sleeping runner, no self-dispatch.
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "7,27,47 * * * *"
   push:
     branches: [main]
     paths:
