@@ -56,12 +56,25 @@ Credentials are environment variables only: `TUYA_ACCESS_ID`, `TUYA_ACCESS_SECRE
 
 ## Hosting
 
-`.github/workflows/inkbird-bedroom.yml` performs one bounded read per hour on a
-scheduled runner, so no phone, laptop or home server has to stay awake. The runner is
-ephemeral, so history is `inkbird-bedroom/observations/YYYY-MM-DD.jsonl` plus
-`feed.json` and `latest.json` in the `data` branch: each run imports the archive,
-fetches, archives, and publishes. When the Tuya secrets are absent the job reports a
-notice and skips instead of failing.
+`.github/workflows/inkbird-bedroom.yml` is configured for one run every 20 minutes
+on GitHub Actions. The runner imports the existing bedroom archive, reads the last
+24 hours of genuine Tuya reports, appends new observations, and publishes the feed
+and rollups to the `data` branch. Missing credentials fail the run. A stale reading
+also fails the run after any available observations are archived.
+
+The independent Cloudflare Worker `dadlan-bedroom-watchdog` runs every 10 minutes
+(`*/10 * * * *` UTC). It dispatches the existing workflow if the latest bedroom
+observation is at least 40 minutes old or absent and no collector run is active or
+less than 10 minutes old. It uses the sensor's observation time, even when the feed
+has been republished more recently. The Worker has no public HTTP route. Its source
+is [bedroom_watchdog.mjs](bedroom_watchdog.mjs).
+
+The Worker needs the encrypted `GITHUB_ACTIONS_TOKEN` binding, a GitHub credential
+with Actions read/write access to DadlanControlCentre. Tuya credentials remain with
+the collector. If watchdog logs show GitHub authentication failures, replace the
+binding through Cloudflare's secret settings, then confirm a scheduled Worker
+invocation and a corresponding collector run. Confirm the feed's observation time
+advances before calling an outage recovered.
 
 For an always-on host, `run` keeps a local SQLite database instead and is unaffected
 by the runner's ephemeral storage.
@@ -101,22 +114,15 @@ Data-centre discovery was also hardened: a token request succeeds on every regio
 endpoint regardless of where the project lives, so discovery now verifies with a real
 device call and would have silently picked the wrong region otherwise.
 
-## Not yet verified
-
-- The scheduled hourly workflow has not yet proved a full unattended cycle in
-  production; the first manual dispatch is the next check.
-- The office sensor is untouched and remains the only source on the existing public
-  feed. The bedroom appears on the dashboard only once its feed exists.
-
 ## Operating it
 
 1. Credentials live in the repository secrets `TUYA_ACCESS_ID`, `TUYA_ACCESS_SECRET`
    and `BEDROOM_DEVICE_ID`. `tuya.base_url` in `config.example.json` must match the
    project's data centre; `probe` verifies this against a real device call.
-2. The workflow `.github/workflows/inkbird-bedroom.yml` runs hourly, imports the
-   archive, reads one bounded window of report logs, and appends only new
-   observations to `inkbird-bedroom/observations/YYYY-MM-DD.jsonl` on the `data`
-   branch, with `feed.json` and `latest.json` alongside.
+2. Read collector results in the `Inkbird second-room sensor` workflow and
+   watchdog decisions in Cloudflare Workers Logs. The archive lives in
+   `inkbird-bedroom/observations/YYYY-MM-DD.jsonl` on the `data` branch, with
+   `feed.json` and `latest.json` alongside.
 3. The dashboard reads `/bedroom.json`, which Vercel rewrites to that feed. No phone,
    laptop or home server needs to stay awake.
 
