@@ -1,25 +1,9 @@
 {
   "schema": 1,
-  "generated_at_utc": "2026-12-10T21:50:24.807815+00:00",
+  "generated_at_utc": "2026-12-10T22:19:17.565067+00:00",
   "room": "Kids' bedroom",
   "note": "Onset is a fixed-time proxy (last reading before 21:00 local), not a measured sleep onset. This room is not the owner's sleeping environment, so these are indirect environmental values.",
   "nights": [
-    {
-      "night_ending": "2026-12-10",
-      "samples": 1,
-      "hours_covered": 1,
-      "onset_temp_c": 21.8,
-      "mean_temp_c": 21.8,
-      "min_temp_c": 21.8,
-      "max_temp_c": 21.8,
-      "range_c": 0.0,
-      "swings": 0,
-      "mean_humidity_pct": 52.6,
-      "min_humidity_pct": 52.6,
-      "max_humidity_pct": 52.6,
-      "first_local": "2026-12-10T08:00:24+11:00",
-      "last_local": "2026-12-10T08:00:24+11:00"
-    },
     {
       "night_ending": "2026-12-11",
       "samples": 21,
