@@ -12,3 +12,13 @@
 {"metric":"humidity_percent","ts":1796869990,"value":38.0}
 {"metric":"temperature_c","ts":1796871622,"value":25.7}
 {"metric":"humidity_percent","ts":1796871623,"value":37.6}
+{"metric":"temperature_c","ts":1796873522,"value":26.1}
+{"metric":"humidity_percent","ts":1796873522,"value":42.7}
+{"metric":"temperature_c","ts":1796874805,"value":25.9}
+{"metric":"humidity_percent","ts":1796874805,"value":47.8}
+{"metric":"temperature_c","ts":1796875222,"value":25.9}
+{"metric":"humidity_percent","ts":1796875222,"value":48.9}
+{"metric":"temperature_c","ts":1796876229,"value":25.8}
+{"metric":"humidity_percent","ts":1796876230,"value":43.8}
+{"metric":"temperature_c","ts":1796877901,"value":26.5}
+{"metric":"humidity_percent","ts":1796877901,"value":40.7}
