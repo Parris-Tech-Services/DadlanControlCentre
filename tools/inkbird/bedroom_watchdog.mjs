@@ -7,7 +7,7 @@ const activeStates = new Set(["queued", "requested", "waiting", "pending", "in_p
 async function github(token, path, options = {}) {
   const response = await fetch("https://api.github.com/repos/" + repository + path, {
     ...options,
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(10000),
     headers: {
       Accept: "application/vnd.github+json",
