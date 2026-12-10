@@ -4,45 +4,21 @@
   "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
-  "summary": "Latest bedroom: 25.8 \u00b0C, 38.4 % RH at 2026-12-10T12:00:24+00:00.",
+  "summary": "Latest bedroom: 22.3 \u00b0C, 46.2 % RH at 2026-12-10T20:00:23+00:00.",
   "latest": {
-    "observed_at_utc": "2026-12-10T12:00:24+00:00",
-    "temperature_c": 25.8,
-    "humidity_percent": 38.4,
-    "dew_point_c": 10.56,
+    "observed_at_utc": "2026-12-10T20:00:23+00:00",
+    "temperature_c": 22.3,
+    "humidity_percent": 46.2,
+    "dew_point_c": 10.18,
     "battery_percent": 100.0
   },
-  "published_at_utc": "2026-12-10T12:10:20+00:00",
+  "published_at_utc": "2026-12-10T20:17:14+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-10T12:00:00+00:00",
+  "updated_hour_utc": "2026-12-10T20:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 596,
+    "age_seconds": 1011,
     "gap_hours_last_48h": [
-      {
-        "hour_utc": "2026-12-08T12:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T13:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T14:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T15:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T16:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T17:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T18:00:00+00:00"
-      },
-      {
-        "hour_utc": "2026-12-08T19:00:00+00:00"
-      },
       {
         "hour_utc": "2026-12-08T20:00:00+00:00"
       },
@@ -99,6 +75,24 @@
       },
       {
         "hour_utc": "2026-12-09T19:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T13:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T14:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T15:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T16:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T17:00:00+00:00"
+      },
+      {
+        "hour_utc": "2026-12-10T18:00:00+00:00"
       }
     ]
   },
@@ -276,6 +270,18 @@
       "temperature_c": 25.8,
       "humidity_percent": 38.4,
       "dew_point_c": 10.56
+    },
+    {
+      "observed_at_utc": "2026-12-10T19:00:23+00:00",
+      "temperature_c": 22.4,
+      "humidity_percent": 42.8,
+      "dew_point_c": 9.13
+    },
+    {
+      "observed_at_utc": "2026-12-10T20:00:23+00:00",
+      "temperature_c": 22.3,
+      "humidity_percent": 46.2,
+      "dew_point_c": 10.18
     }
   ],
   "hours": [
@@ -585,6 +591,34 @@
         "min": 38.4,
         "max": 38.4,
         "mean": 38.4
+      }
+    },
+    {
+      "hour_utc": "2026-12-10T19:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 22.4,
+        "max": 22.4,
+        "mean": 22.4
+      },
+      "humidity_pct": {
+        "min": 42.8,
+        "max": 42.8,
+        "mean": 42.8
+      }
+    },
+    {
+      "hour_utc": "2026-12-10T20:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 22.3,
+        "max": 22.3,
+        "mean": 22.3
+      },
+      "humidity_pct": {
+        "min": 46.2,
+        "max": 46.2,
+        "mean": 46.2
       }
     }
   ],
