@@ -6,7 +6,7 @@
     },
     {
       "source": "/fitbit.json",
-      "destination": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/fitbit/latest.json"
+      "destination": "https://gist.githubusercontent.com/joshualparris/cfb534a89b16660bcf182a78daa5c9ff/raw/google-health.json"
     },
     {
       "source": "/history.json",
