@@ -4,33 +4,23 @@
   "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
-  "summary": "Latest bedroom: 23.7 \u00b0C, 54.7 % RH at 2026-12-11T19:00:23+00:00.",
+  "summary": "Latest bedroom: 23.4 \u00b0C, 54.9 % RH at 2026-12-11T20:00:22+00:00.",
   "latest": {
-    "observed_at_utc": "2026-12-11T19:00:23+00:00",
-    "temperature_c": 23.7,
-    "humidity_percent": 54.7,
-    "dew_point_c": 14.04,
+    "observed_at_utc": "2026-12-11T20:00:22+00:00",
+    "temperature_c": 23.4,
+    "humidity_percent": 54.9,
+    "dew_point_c": 13.81,
     "battery_percent": 100.0
   },
-  "published_at_utc": "2026-12-11T19:50:23+00:00",
+  "published_at_utc": "2026-12-11T20:10:33+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-11T19:00:00+00:00",
+  "updated_hour_utc": "2026-12-11T20:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 3000,
-    "gap_hours_last_48h": [
-      {
-        "hour_utc": "2026-12-09T19:00:00+00:00"
-      }
-    ]
+    "age_seconds": 611,
+    "gap_hours_last_48h": []
   },
   "recent": [
-    {
-      "observed_at_utc": "2026-12-10T19:00:23+00:00",
-      "temperature_c": 22.4,
-      "humidity_percent": 42.8,
-      "dew_point_c": 9.13
-    },
     {
       "observed_at_utc": "2026-12-10T20:00:23+00:00",
       "temperature_c": 22.3,
@@ -204,6 +194,12 @@
       "temperature_c": 23.7,
       "humidity_percent": 54.7,
       "dew_point_c": 14.04
+    },
+    {
+      "observed_at_utc": "2026-12-11T20:00:22+00:00",
+      "temperature_c": 23.4,
+      "humidity_percent": null,
+      "dew_point_c": null
     }
   ],
   "hours": [
@@ -947,6 +943,20 @@
         "min": 54.7,
         "max": 54.7,
         "mean": 54.7
+      }
+    },
+    {
+      "hour_utc": "2026-12-11T20:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 23.4,
+        "max": 23.4,
+        "mean": 23.4
+      },
+      "humidity_pct": {
+        "min": 54.9,
+        "max": 54.9,
+        "mean": 54.9
       }
     }
   ],
