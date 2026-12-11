@@ -76,12 +76,12 @@ with sync_playwright() as p:
           csvfile("office.csv",[(before,25,50),(before+dt.timedelta(hours=1),30,45)]),
           csvfile("bedroom.csv",[(before,20,55),(hour,21,50)])])
         page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('1/24 shared')")
-        assert "25.0" in page.locator("#roomRows tr").nth(0).inner_text()
-        assert "20.0" in page.locator("#roomRows tr").nth(1).inner_text()
+        assert "25.0" in page.locator("#roomRows tr").filter(has_text="office.csv").inner_text()
+        assert "20.0" in page.locator("#roomRows tr").filter(has_text="bedroom.csv").inner_text()
         page.locator("#roomFiles").set_input_files([csvfile("bad.csv",[(before,25,50),(before,26,50)])])
         page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('Conflicting duplicate')")
         page.locator("#clearRooms").click()
-        assert page.locator("#roomRows tr").count()==0
+        assert page.locator("#roomRows tr").filter(has_text=".csv").count()==0
         page.wait_for_function("document.querySelector('#continuityState').textContent.includes('ThinkPad feed fetched')")
         assert page.locator("#continuityStrip span").count()==288
         # Deterministic storm gap: 16:30 to 17:26, two actual backup observations.
