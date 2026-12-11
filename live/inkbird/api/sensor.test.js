@@ -42,3 +42,71 @@ test('every cache layer is told not to store the response', () => {
 test('only the three known feeds exist', () => {
   assert.deepEqual(Object.keys(FEEDS).sort(), ['bedroom', 'history', 'office']);
 });
+
+const handler = require('./sensor.js');
+
+async function office(primary, backup) {
+  const originalFetch = global.fetch;
+  const requests = [];
+  const headers = {};
+  const res = {
+    setHeader(key, value) { headers[key] = value; },
+    end(value) { this.body = JSON.parse(value); },
+  };
+  global.fetch = async url => {
+    requests.push(url);
+    const value = url.includes('thinkpad') ? backup : primary;
+    return value instanceof Error ? Promise.reject(value) : Response.json(value);
+  };
+  try {
+    await handler({ query: { feed: 'office' } }, res);
+    return { res, headers, requests };
+  } finally {
+    global.fetch = originalFetch;
+  }
+}
+
+const reading = (minutes, key = 'observed_at_utc') => ({
+  [key]: new Date(Date.now() - minutes * 60000).toISOString(),
+  temperature_c: 24.5, humidity_percent: 62,
+});
+const thinkpad = readings => ({ kind: 'inkbird-collector', collector: { id: 'thinkpad' }, readings });
+
+test('fresh iMac is preferred and bypasses the raw cache', async () => {
+  const { res, headers, requests } = await office({ latest: reading(2) }, thinkpad([reading(1, 'at')]));
+  assert.equal(res.statusCode, 200);
+  assert.equal(headers['X-Sensor-Source'], 'imac');
+  assert.equal(requests.length, 1);
+  assert.match(requests[0], /_fresh=/);
+});
+
+test('stale iMac uses the actual observation time and a genuine fresh ThinkPad sample', async () => {
+  const primary = { latest: reading(30), published_at_utc: new Date().toISOString(), hours: [{ samples: 2 }] };
+  const backup = reading(4, 'at');
+  const { res, headers } = await office(primary, thinkpad([reading(-2, 'at'), backup]));
+  assert.equal(res.body.latest.observed_at_utc, backup.at);
+  assert.equal(res.body.latest.source, 'thinkpad');
+  assert.deepEqual(res.body.hours, primary.hours);
+  assert.equal(headers['X-Sensor-Stale'], '0');
+});
+
+test('unreachable iMac can fail over to ThinkPad without historical data', async () => {
+  const { res, headers } = await office(new Error('network error'), thinkpad([reading(3, 'at')]));
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body.hours, []);
+  assert.equal(headers['X-Sensor-Source'], 'thinkpad');
+});
+
+test('a backup heartbeat or stale backup is not a fresh reading', async () => {
+  for (const readings of [[], [reading(21, 'at')]]) {
+    const { headers } = await office({ latest: reading(20) }, thinkpad(readings));
+    assert.equal(headers['X-Sensor-Source'], 'imac');
+    assert.equal(headers['X-Sensor-Stale'], '1');
+  }
+});
+
+test('no valid reading from either collector yields an explicit unavailable state', async () => {
+  const { res, headers } = await office(new Error('network error'), thinkpad([]));
+  assert.equal(res.statusCode, 503);
+  assert.equal(headers['X-Sensor-Stale'], '1');
+});
