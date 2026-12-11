@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "Google Health API (Fitbit), synced hourly by a Mac",
  "timezone": "Australia/Sydney",
- "published_at_utc": "2026-12-10T22:51:18+00:00",
+ "published_at_utc": "2026-12-11T22:01:24+00:00",
  "about": "Daily Fitbit summaries for the last 30 days. Today is partial. A missing value means no measurement, not zero. Sleep counts on the day you woke up.",
  "fields": {
   "date": "local calendar day, Australia/Sydney",
@@ -21,22 +21,6 @@
   "sleep_<stage>_minutes": "minutes in each sleep stage (light, deep, rem, awake, asleep, restless)"
  },
  "days": [
-  {
-   "date": "2026-11-12",
-   "steps": 10898.0,
-   "distance_m": 7316.6,
-   "heart_rate_mean_bpm": 72.87,
-   "heart_rate_min_bpm": 46.0,
-   "heart_rate_max_bpm": 127.0,
-   "resting_hr_bpm": 61.0,
-   "hrv_rmssd_ms": 45.25,
-   "sleep_minutes": 466.0,
-   "sleep_session_minutes": 505.0,
-   "sleep_awake_minutes": 78.0,
-   "sleep_light_minutes": 266.0,
-   "sleep_deep_minutes": 54.0,
-   "sleep_rem_minutes": 146.0
-  },
   {
    "date": "2026-11-13",
    "steps": 13988.0,
@@ -514,13 +498,14 @@
   },
   {
    "date": "2026-12-11",
-   "steps": 2937.0,
-   "distance_m": 1977.3,
-   "heart_rate_mean_bpm": 62.9,
+   "steps": 15325.0,
+   "distance_m": 10217.4,
+   "heart_rate_mean_bpm": 70.75,
    "heart_rate_min_bpm": 45.0,
-   "heart_rate_max_bpm": 110.0,
+   "heart_rate_max_bpm": 116.0,
    "resting_hr_bpm": 61.0,
    "hrv_rmssd_ms": 43.0,
+   "spo2_percent": 96.4,
    "respiratory_rate": 11.2,
    "sleep_minutes": 445.0,
    "sleep_session_minutes": 450.0,
@@ -528,6 +513,23 @@
    "sleep_light_minutes": 304.0,
    "sleep_deep_minutes": 61.0,
    "sleep_rem_minutes": 80.0
+  },
+  {
+   "date": "2026-12-12",
+   "steps": 934.0,
+   "distance_m": 628.9,
+   "heart_rate_mean_bpm": 60.38,
+   "heart_rate_min_bpm": 46.0,
+   "heart_rate_max_bpm": 106.0,
+   "resting_hr_bpm": 61.0,
+   "hrv_rmssd_ms": 45.85,
+   "respiratory_rate": 12.0,
+   "sleep_minutes": 453.0,
+   "sleep_session_minutes": 470.0,
+   "sleep_awake_minutes": 34.0,
+   "sleep_light_minutes": 316.0,
+   "sleep_deep_minutes": 33.0,
+   "sleep_rem_minutes": 104.0
   }
  ],
  "errors": {}
