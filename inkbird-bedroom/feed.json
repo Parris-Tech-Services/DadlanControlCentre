@@ -4,24 +4,21 @@
   "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
-  "summary": "Latest bedroom: 23.1 \u00b0C, 67.5 % RH at 2026-12-11T02:00:23+00:00.",
+  "summary": "Latest bedroom: 23.4 \u00b0C, 65.8 % RH at 2026-12-11T03:00:23+00:00.",
   "latest": {
-    "observed_at_utc": "2026-12-11T02:00:23+00:00",
-    "temperature_c": 23.1,
-    "humidity_percent": 67.5,
-    "dew_point_c": 16.75,
+    "observed_at_utc": "2026-12-11T03:00:23+00:00",
+    "temperature_c": 23.4,
+    "humidity_percent": 65.8,
+    "dew_point_c": 16.64,
     "battery_percent": 100.0
   },
-  "published_at_utc": "2026-12-11T02:17:46+00:00",
+  "published_at_utc": "2026-12-11T03:03:46+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-11T02:00:00+00:00",
+  "updated_hour_utc": "2026-12-11T03:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 1043,
+    "age_seconds": 203,
     "gap_hours_last_48h": [
-      {
-        "hour_utc": "2026-12-09T02:00:00+00:00"
-      },
       {
         "hour_utc": "2026-12-09T03:00:00+00:00"
       },
@@ -61,18 +58,6 @@
     ]
   },
   "recent": [
-    {
-      "observed_at_utc": "2026-12-10T02:00:22+00:00",
-      "temperature_c": 24.7,
-      "humidity_percent": null,
-      "dew_point_c": null
-    },
-    {
-      "observed_at_utc": "2026-12-10T02:33:10+00:00",
-      "temperature_c": 25.4,
-      "humidity_percent": 38.0,
-      "dew_point_c": 10.05
-    },
     {
       "observed_at_utc": "2026-12-10T03:00:22+00:00",
       "temperature_c": 25.7,
@@ -294,6 +279,12 @@
       "temperature_c": 23.1,
       "humidity_percent": null,
       "dew_point_c": null
+    },
+    {
+      "observed_at_utc": "2026-12-11T03:00:23+00:00",
+      "temperature_c": 23.4,
+      "humidity_percent": 65.8,
+      "dew_point_c": 16.64
     }
   ],
   "hours": [
@@ -799,6 +790,20 @@
         "min": 67.5,
         "max": 67.5,
         "mean": 67.5
+      }
+    },
+    {
+      "hour_utc": "2026-12-11T03:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 23.4,
+        "max": 23.4,
+        "mean": 23.4
+      },
+      "humidity_pct": {
+        "min": 65.8,
+        "max": 65.8,
+        "mean": 65.8
       }
     }
   ],
