@@ -86,7 +86,9 @@ def stage(staging, deployment, auth):
         if not source.exists():
             raise SystemExit(f"Missing {source}")
         content = source.read_bytes()
-        (staging / name).write_bytes(content)
+        target = staging / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
         digests[name] = hashlib.sha256(content).hexdigest()
     return staged, digests
 
