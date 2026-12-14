@@ -51,6 +51,18 @@ class DeployStageTests(unittest.TestCase):
             self.assertIn("fitbit-feed.html", digests)
             self.assertIn("api/sensor.js", digests)
 
+    def test_deploy_passes_auth_through_environment_not_arguments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory)
+            completed = type("Completed", (), {"returncode": 0, "stdout": "deployment-url\n",
+                                                  "stderr": ""})()
+            with patch.object(deploy_site.subprocess, "run", return_value=completed) as run:
+                self.assertEqual(deploy_site.deploy(staging, True, "secret-token"), "deployment-url")
+            args, kwargs = run.call_args
+            self.assertEqual(args[0][-1], "--prod")
+            self.assertNotIn("secret-token", args[0])
+            self.assertEqual(kwargs["env"]["VERCEL_TOKEN"], "secret-token")
+
 
 if __name__ == "__main__":
     unittest.main()
