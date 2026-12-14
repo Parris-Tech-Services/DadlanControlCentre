@@ -3,7 +3,7 @@
 bleak==3.1.0
 habluetooth==7.2.2
 inkbird-ble==1.7.1
-cryptography==48.0.1
+cryptography==50.0.0
 # Windows has no system time-zone database; collector.py needs Australia/Sydney.
 tzdata
 # Secrets live in Windows Credential Manager (DPAPI), never in config files or GitHub.
