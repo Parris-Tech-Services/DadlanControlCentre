@@ -52,15 +52,18 @@ jobs:
           set -euo pipefail
           install -d -m 700 "$RUNNER_TEMP/bedroom-config"
           install -m 600 config.example.json "$RUNNER_TEMP/bedroom-config/config.json"
-          # Re-read a bounded day of genuine reports to recover gaps between runs.
+          # Sweep seven days on push and once daily. Keep ordinary polls small.
           python - "$RUNNER_TEMP/bedroom-config/config.json" <<'PYTHON'
+          import os
+          import datetime
           import json
           import pathlib
           import sys
 
           config_path = pathlib.Path(sys.argv[1])
           config = json.loads(config_path.read_text())
-          config["tuya"]["window_minutes"] = 24 * 60
+          sweep = os.environ["GITHUB_EVENT_NAME"] == "push" or datetime.datetime.now(datetime.timezone.utc).hour == 3
+          config["tuya"]["window_minutes"] = (7 if sweep else 1) * 24 * 60
           config_path.write_text(json.dumps(config))
           PYTHON
           python bedroom.py sync --root "$RUNNER_TEMP/bedroom-config" --archive "$GITHUB_WORKSPACE/data/inkbird-bedroom"
