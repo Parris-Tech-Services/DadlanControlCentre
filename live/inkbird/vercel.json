@@ -35,7 +35,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com; base-uri 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com https://dadlan-office-ingest.parris-neathaustralia.workers.dev; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     },

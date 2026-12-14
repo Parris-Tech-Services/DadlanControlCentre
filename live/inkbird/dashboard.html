@@ -13,7 +13,7 @@ input[type=number]{min-height:44px;max-width:100%;width:10rem;background:#1b3348
 <section id="history-recovery"><h2>Recover missing office readings</h2><details><summary>Recover sensor history</summary><p>On the collector iMac, export the office IBS-TH2 Plus history from Engbird (Diagram → clock → export CSV), transfer the CSV to the Mac, and select <strong>Recover sensor history…</strong> in its Inkbird menu bar. Confirm the sensor and probe. The local collector keeps a database backup, skips existing readings and republishes recovered measurements via the existing feed. This web page cannot directly access the remote Mac Bluetooth radio or database. The existing feed covers the last 30 days; older restored data remains in the private Mac database.</p><p><a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/blob/main/tools/inkbird/RECOVERY_ACCEPTANCE.md">Collector recovery setup and verification</a> · <a href="https://community.inkbird.com/t/q-a-how-to-export-engbird-data/163">Engbird export instructions</a></p></details></section><section><h2>Office climate summary</h2><p id="insight">Waiting for measurements.</p><small id="coverage"></small></section>
 <section><h2>Office daily &amp; weekly reports</h2><div class="charts"><div><strong>Past 24 hours</strong><p id="daily">Waiting for data.</p></div><div><strong>Past seven days</strong><p id="weekly">Waiting for data.</p></div></div><small>Statistical reports, updated with the feed. These are not AI-generated.</small></section><section><div class="between"><h2>Office reading history</h2><small id="count">0 samples</small></div><div class="scroll"><div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th id="timeheading">Hour (Sydney)</th><th>Samples</th><th>Temp min / mean / max</th><th>RH min / mean / max</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
 
-<section><h2>Thunderstorm monitoring</h2><p><a href="https://joshhub-gold.vercel.app/monitoring/dubbo-iot#lightning">Open Dubbo lightning, map and reconnection guidance in JoshHub</a>.</p></section><section id="collectors"><h2>Collectors &amp; failover</h2><div class="stats"><div><small>Active collector</small><strong id="colActive">—</strong></div><div><small>Last successful reading</small><strong id="colReading">—</strong></div><div><small>Last backup sync</small><strong id="colSync">—</strong></div></div>
+<section><h2>Thunderstorm monitoring</h2><p><a href="https://joshhub-gold.vercel.app/monitoring/dubbo-iot#lightning">Open Dubbo lightning, map and reconnection guidance in JoshHub</a>.</p></section><section id="collectors"><h2>Collectors &amp; failover</h2><p id="transport" role="status"></p><p id="provenance"></p><div class="stats"><div><small>Active collector</small><strong id="colActive">—</strong></div><div><small>Last successful reading</small><strong id="colReading">—</strong></div><div><small>Last backup sync</small><strong id="colSync">—</strong></div></div>
 <div class="scroll"><table aria-label="Collector availability"><thead><tr><th>Collector</th><th>Status</th><th>Last reading</th><th>Battery</th><th>Signal</th><th>Buffered</th><th>Version</th></tr></thead><tbody id="colRows"><tr><td colspan="7">Loading collector status.</td></tr></tbody></table></div>
 <h2 style="margin-top:18px">Failover &amp; failback history</h2><div class="scroll"><table aria-label="Failover history"><thead><tr><th>When (Sydney)</th><th>Collector</th><th>Event</th><th>Detail</th></tr></thead><tbody id="colEvents"><tr><td colspan="4">No events recorded yet.</td></tr></tbody></table></div>
 <h2 style="margin-top:18px">Data gaps · last 30 days</h2><div class="scroll"><table aria-label="Data gaps"><thead><tr><th>From (Sydney)</th><th>To (Sydney)</th><th>Duration</th></tr></thead><tbody id="colGaps"><tr><td colspan="3">Loading.</td></tr></tbody></table></div>
@@ -90,13 +90,19 @@ function bestOffice(sources){
   }
  }
  const ordered=m=>[...m.keys()].sort((a,b)=>a-b).map(t=>m.get(t));
- return {...valid[0],hours:ordered(hours),recent:ordered(recent)};
+ const direct=valid.find(f=>f.collectors);
+ const github=valid.find(f=>!f.collectors);
+ return {...valid[0],collectors:direct?.collectors,github_upload:github?.published_at_utc||direct?.github_upload,hours:ordered(hours),recent:ordered(recent)};
 }
-async function refresh(){if(busy||localMode)return;busy=true;$("refresh").disabled=true;try{const sources=await Promise.all(["/feed.json",RAW].map(async url=>{
+async function refresh(){if(busy||localMode)return;busy=true;$("refresh").disabled=true;try{const sources=await Promise.all(["/feed.json",RAW,"https://dadlan-office-ingest.parris-neathaustralia.workers.dev/feed.json"].map(async url=>{
  try{
   const response=await fetch(url+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(8500)});
   if(!response.ok)return null;
   const feed=await response.json();
+  if(url.includes("workers.dev")){
+   feed.transport="cloudflare";
+   for(const row of [feed.latest,...feed.recent].filter(Boolean))if(row.collector==="thinkpad")row.source="thinkpad";
+  }
   return Array.isArray(feed.hours)&&Array.isArray(feed.recent??[])?feed:null;
  }catch{return null}
 }));
@@ -193,13 +199,19 @@ function cell(tr,text){const td=document.createElement("td");td.textContent=text
 function fill(id,rows,cols,empty){const body=$(id);body.replaceChildren();if(!rows.length){const tr=document.createElement("tr");const td=cell(tr,empty);td.colSpan=cols;body.append(tr);return}for(const r of rows){const tr=document.createElement("tr");r.forEach(v=>cell(tr,v));body.append(tr)}}
 function archiveGaps(){const hs=archiveRows.map(r=>Date.parse(r.hour_utc)).filter(Number.isFinite).sort((a,b)=>a-b),cut=Date.now()-30*864e5,out=[];for(let i=1;i<hs.length;i++){if(hs[i]<cut)continue;const gap=hs[i]-hs[i-1]-3600000;if(gap>=3600000)out.push([date(hs[i-1]+3600000),date(hs[i]),Math.round(gap/3600000)+" h"])}return out.reverse()}
 function renderCollectors(){if(!$("colRows"))return;const lat=data?.latest,imacAt=lat&&lat.source!=="thinkpad"?Date.parse(lat.observed_at_utc):NaN,imacAge=ageMin(Date.parse(data?.published_at_utc)),b=backup?.collector;
-const imacReading=data?.recent?.filter(r=>!r.source).map(r=>Date.parse(r.observed_at_utc)).filter(Number.isFinite).sort((a,c)=>c-a)[0]??imacAt;const imacLive=ageMin(imacReading)<=20;
-const tpReading=Date.parse(b?.last_reading_at_utc),tpBeat=ageMin(Date.parse(b?.updated_at_utc)),tpLive=Number.isFinite(tpBeat)&&tpBeat<=45;
-const active=tpLive&&b.mode==="active"&&ageMin(tpReading)<=20?"ThinkPad (backup)":imacLive?"iMac (primary)":"None reporting";$("colActive").textContent=active;
+const direct=data?.collectors, lastCloud=Math.max(...Object.values(direct||{}).map(x=>Date.parse(x.uploaded_at_utc)).filter(Number.isFinite));
+const upload=t=>Number.isFinite(t)?date(t)+" ("+ageText(ageMin(t))+")":"unavailable";
+const route=lat?.source==="thinkpad"&&!lat.collector?"ThinkPad Gist":data?.transport==="cloudflare"?"Cloudflare":"GitHub";
+$("transport").textContent=localMode?"Private preview":("Latest via "+route+" · Last uploads — GitHub "+upload(Date.parse(data?.github_upload||(!direct?data?.published_at_utc:null)))+" · Cloudflare "+upload(lastCloud));
+const recovered=(data?.hours||[]).reduce((n,r)=>n+(Number.isInteger(r.recovered_samples)?r.recovered_samples:0),0);
+$("provenance").textContent=localMode?"":(recovered?recovered+" reported recovered samples. ":"")+"Bluetooth recovery times are provisional. Direct archive includes live readings only. Upload errors are shown on the private Mac dashboard.";
+const imacReading=data?.recent?.filter(r=>r.source!=="thinkpad"&&r.source!=="recovered").map(r=>Date.parse(r.observed_at_utc)).filter(Number.isFinite).sort((a,c)=>c-a)[0]??imacAt;const imacLive=ageMin(imacReading)<=20;
+const tpReading=Math.max(...[Date.parse(b?.last_reading_at_utc),Date.parse(direct?.thinkpad?.observed_at_utc)].filter(Number.isFinite)),tpBeat=ageMin(Date.parse(b?.updated_at_utc)),tpLive=Number.isFinite(tpBeat)&&tpBeat<=45;
+const active=lat?.source==="thinkpad"&&ageMin(tpReading)<=20?"ThinkPad (backup)":imacLive?"iMac (primary)":"None reporting";$("colActive").textContent=active;
 const newest=Math.max(...[imacReading,tpReading].filter(Number.isFinite));$("colReading").textContent=Number.isFinite(newest)?ageText(ageMin(newest))+" · "+date(newest):"—";
 $("colSync").textContent=b?.last_sync_at_utc?ageText(ageMin(Date.parse(b.last_sync_at_utc)))+" · "+date(Date.parse(b.last_sync_at_utc)):"—";
 fill("colRows",[["iMac · primary",imacLive?"Online":"Not reporting",Number.isFinite(imacReading)?ageText(ageMin(imacReading)):"—",Number.isFinite(lat?.battery_percent)&&lat.source!=="thinkpad"?lat.battery_percent+"% (sensor)":"—","not reported","not reported","not reported"],
-["ThinkPad · backup",!b?"No data":tpLive?(b.mode==="active"?"Online · active":"Online · standby"):"Not reporting",Number.isFinite(tpReading)?ageText(ageMin(tpReading)):"—",Number.isFinite(b?.battery_percent)?b.battery_percent+"% laptop"+(b.on_ac===true?" · on mains":b.on_ac===false?" · on battery":""):"—",Number.isFinite(b?.rssi)?b.rssi+" dBm":"—",Number.isFinite(b?.buffered_readings)?String(b.buffered_readings):"—",b?.version||"—"]],7,"");
+["ThinkPad · backup",Number.isFinite(tpReading)&&ageMin(tpReading)<=20?"Online · measured":!b?"No data":tpLive?(b.mode==="active"?"Online · active":"Online · standby"):"Not reporting",Number.isFinite(tpReading)?ageText(ageMin(tpReading)):"—",Number.isFinite(b?.battery_percent)?b.battery_percent+"% laptop"+(b.on_ac===true?" · on mains":b.on_ac===false?" · on battery":""):"—",Number.isFinite(b?.rssi)?b.rssi+" dBm":"—",Number.isFinite(b?.buffered_readings)?String(b.buffered_readings):"—",b?.version||"—"]],7,"");
 const ev=(backup?.events||[]).filter(e=>Number.isFinite(Date.parse(e.at))).sort((a,c)=>Date.parse(c.at)-Date.parse(a.at)).slice(0,20);
 fill("colEvents",ev.map(e=>[date(Date.parse(e.at)),"ThinkPad",({failover:"Took over (iMac silent)",failback:"Handed back to iMac",low_battery:"Low battery",critical_battery_halt:"Stopped: battery critical",resumed:"Resumed",ble_error:"Bluetooth error",ble_recovered:"Bluetooth recovered",ble_radio_restarted:"Bluetooth radio restarted",sensor_unreachable:"Sensor not heard",sensor_back:"Sensor heard again"})[e.type]||e.type,e.detail||""]),4,"No events recorded yet.");
 const gaps=archiveGaps();fill("colGaps",gaps.slice(0,15),3,archiveOK?"No gaps of an hour or more in the stored archive.":"Archive unavailable.")}
@@ -391,7 +403,7 @@ function continuitySamples(rows,key,now){
 function continuityAudit(primary,secondary,now,primaryOK,secondaryOK){
  const slot=300000,end=Math.floor(now/slot)*slot,start=end-288*slot;
  const p=continuitySamples([...(primary?.recent||[]),primary?.latest].filter(r=>r&&r.source!=="thinkpad"),"observed_at_utc",now);
- const backupRows=[...(secondary?.readings||[])];
+ const backupRows=[...(secondary?.readings||[]),...(primary?.recent||[]).filter(r=>r.source==="thinkpad").map(r=>({...r,at:r.observed_at_utc}))];
  if(primary?.latest?.source==="thinkpad")backupRows.push({...primary.latest,at:primary.latest.observed_at_utc});
  const b=continuitySamples(backupRows,"at",now);
  const occupied=xs=>new Set(xs.filter(t=>t>=start&&t<end).map(t=>Math.floor(t/slot)*slot));

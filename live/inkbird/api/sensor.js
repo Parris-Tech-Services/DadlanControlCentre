@@ -102,10 +102,46 @@ function newestBackup(payload, now) {
   return result;
 }
 
+const DIRECT = 'https://dadlan-office-ingest.parris-neathaustralia.workers.dev/feed.json';
+
+async function combinedOffice() {
+  const [github, direct] = await Promise.all([FEEDS.office.url, DIRECT].map(
+    url => getOfficeSource(url).catch(() => null)));
+  const now = Date.now();
+  if (!direct?.collectors || !validOfficeReading(direct.latest, 'observed_at_utc', now) ||
+      !Array.isArray(direct.hours) || !Array.isArray(direct.recent)) return github;
+  const normalize = row => ({ ...row, transport: 'cloudflare',
+    source: row.collector === 'thinkpad' ? 'thinkpad' : 'live' });
+  const useDirect = !validOfficeReading(github?.latest, 'observed_at_utc', now) ||
+    Date.parse(direct.latest.observed_at_utc) > Date.parse(github.latest.observed_at_utc);
+  const hours = new Map(), recent = new Map();
+  // Two deliveries of one observation are a single sample, never sum hourly counts.
+  for (const feed of [github, direct]) {
+    for (const row of Array.isArray(feed?.hours) ? feed.hours : []) {
+      const t = Date.parse(row?.hour_utc);
+      if (validHourlyAggregate(row, now) && row.samples > (hours.get(t)?.samples || 0))
+        hours.set(t, feed === direct ? normalize(row) : row);
+    }
+    for (const row of Array.isArray(feed?.recent) ? feed.recent : []) {
+      const t = Date.parse(row?.observed_at_utc);
+      if (validOfficeReading(row, 'observed_at_utc', now) && t >= now - 86400000 &&
+          (!recent.has(t) || recent.get(t).source === 'recovered'))
+        recent.set(t, feed === direct ? normalize(row) : row);
+    }
+  }
+  const ordered = map => Array.from(map.keys()).sort((a,b) => a-b).map(t => map.get(t));
+  return { ...github, schema: 2, model: 'IBS-TH2 Plus', hours: ordered(hours), recent: ordered(recent),
+    latest: useDirect ? normalize(direct.latest) : github.latest,
+    published_at_utc: useDirect ? direct.published_at_utc : github.published_at_utc,
+    summary: useDirect ? undefined : github.summary,
+    transport: useDirect ? 'cloudflare' : 'github',
+    github_upload: github?.published_at_utc || null, collectors: direct.collectors };
+}
+
 async function officeResponse() {
-  const primary = await getOfficeSource(FEEDS.office.url).catch(() => null);
+  const primary = await combinedOffice();
   if (validOfficeReading(primary?.latest, 'observed_at_utc', Date.now()) &&
-      !freshness(primary, FEEDS.office, Date.now()).stale) return { payload: primary, source: 'imac' };
+      !freshness(primary, FEEDS.office, Date.now()).stale) return { payload: primary, source: primary.transport || 'imac' };
 
   const candidate = await getOfficeSource(THINKPAD_URL).catch(() => null);
   const now = Date.now();
@@ -120,7 +156,7 @@ async function officeResponse() {
     };
     return { payload, source: 'thinkpad' };
   }
-  if (validOfficeReading(primary?.latest, 'observed_at_utc', now)) return { payload: primary, source: 'imac' };
+  if (validOfficeReading(primary?.latest, 'observed_at_utc', now)) return { payload: primary, source: primary.transport || 'imac' };
   throw new Error('No usable office observation from either collector');
 }
 
@@ -164,7 +200,7 @@ function mergeHistory(archive, office, now) {
       if (!validHourlyAggregate(row, now) || Date.parse(row.hour_utc) < now - 30 * 86400000) continue;
       officeRows += 1;
       const timestamp = Date.parse(row.hour_utc);
-      const officeRow = { ...row, source: 'imac' };
+      const officeRow = { ...row, source: row.collector || 'imac' };
       // The archive is the durable source for any hour it already contains.
       // The live Gist may fill missing hours, but must never revise old data.
       if (byHour.has(timestamp)) continue;
@@ -217,10 +253,12 @@ module.exports = async function handler(req, res) {
         fetch(url.toString(), {
           cache: 'no-store', signal: controller.signal,
           headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Cache-Control': 'no-cache' },
-        }),
-        getOfficeSource(FEEDS.office.url).catch(() => null),
+        }).catch(() => null),
+        combinedOffice(),
       ]);
-      if (!archiveResponse.ok) throw new Error('upstream ' + archiveResponse.status);
+      if (!archiveResponse?.ok && office?.hours?.length)
+        return sendFeed(res, name, mergeHistory({hours: []}, office, Date.now()).payload, Date.now(), office.transport || 'imac');
+      if (!archiveResponse?.ok) throw new Error('archive unavailable');
       let archive;
       try {
         archive = await archiveResponse.json();

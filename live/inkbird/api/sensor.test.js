@@ -45,7 +45,7 @@ test('only the three known feeds exist', () => {
 
 const handler = require('./sensor.js');
 
-async function office(primary, backup) {
+async function office(primary, backup, direct = null) {
   const originalFetch = global.fetch;
   const requests = [];
   const headers = {};
@@ -55,7 +55,7 @@ async function office(primary, backup) {
   };
   global.fetch = async url => {
     requests.push(url);
-    const value = url.includes('thinkpad') ? backup : primary;
+    const value = url.includes('workers.dev') ? direct : url.includes('thinkpad') ? backup : primary;
     return value instanceof Error ? Promise.reject(value) : Response.json(value);
   };
   try {
@@ -76,7 +76,7 @@ test('fresh iMac is preferred and bypasses the raw cache', async () => {
   const { res, headers, requests } = await office({ latest: reading(2) }, thinkpad([reading(1, 'at')]));
   assert.equal(res.statusCode, 200);
   assert.equal(headers['X-Sensor-Source'], 'imac');
-  assert.equal(requests.length, 1);
+  assert.equal(requests.length, 2);
   assert.match(requests[0], /_fresh=/);
 });
 
@@ -234,4 +234,16 @@ test('bedroom backfill is used even when latest reading is unchanged', async t =
     setHeader() {}, end(text) { body = JSON.parse(text); }
   });
   assert.deepEqual(body.hours, hours);
+});
+
+test('direct ingestion survives a GitHub outage and never counts duplicates twice', async () => {
+  const latest = {...reading(1), collector:'imac'};
+  const direct = {latest, collectors:{imac:{}}, recent:[latest], hours:[]};
+  const {res} = await office(new Error('offline'), null, direct);
+  assert.equal(res.body.transport, 'cloudflare');
+  assert.equal(res.body.latest.observed_at_utc, latest.observed_at_utc);
+  const both = await office({latest, recent:[latest], hours:[]}, null, direct);
+  assert.equal(both.res.body.recent.length, 1);
+  const newer = await office({latest:reading(8)}, null, direct);
+  assert.equal(newer.res.body.transport, 'cloudflare');
 });
