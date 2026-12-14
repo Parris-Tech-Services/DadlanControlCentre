@@ -12,21 +12,15 @@
     "dew_point_c": 13.97,
     "battery_percent": 99.0
   },
-  "published_at_utc": "2026-12-14T05:50:22+00:00",
+  "published_at_utc": "2026-12-14T06:00:17+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-14T05:00:00+00:00",
+  "updated_hour_utc": "2026-12-14T06:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 3001,
+    "age_seconds": 3596,
     "gap_hours_last_48h": []
   },
   "recent": [
-    {
-      "observed_at_utc": "2026-12-13T05:00:23+00:00",
-      "temperature_c": 26.7,
-      "humidity_percent": null,
-      "dew_point_c": null
-    },
     {
       "observed_at_utc": "2026-12-13T06:00:23+00:00",
       "temperature_c": 26.7,
