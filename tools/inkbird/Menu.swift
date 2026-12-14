@@ -1,6 +1,6 @@
 #!/usr/bin/env swift
 // Local AppKit menu bar companion; inspired by MIT BirdMenu.
-// No Bluetooth permissions or network access required by this viewer.
+// The viewer only reads local status; recovery actions run the installed Python companion.
 import AppKit
 import Foundation
 
@@ -8,11 +8,13 @@ final class MenuApp: NSObject, NSApplicationDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let root = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/DadLAN/Inkbird")
     var timer: Timer?
+    var recovering = false
     func applicationDidFinishLaunching(_ notification: Notification) {
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.refresh() }
     }
     func refresh() {
+        if recovering { return }
         let menu = NSMenu()
         let url = root.appendingPathComponent("status.json")
         let data = try? Data(contentsOf: url)
@@ -37,11 +39,79 @@ final class MenuApp: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         let open=menu.addItem(withTitle:"Open readings and reports",action:#selector(openFolder),keyEquivalent:"o")
         open.target=self
-        let recover=menu.addItem(withTitle:"Recover sensor history…",action:#selector(recoverHistory),keyEquivalent:"")
+        let recover=menu.addItem(withTitle:"Recover all sensor history",action:#selector(recoverAllHistory),keyEquivalent:"")
         recover.target=self
+        let importHistory=menu.addItem(withTitle:"Import Engbird CSV…",action:#selector(recoverHistory),keyEquivalent:"")
+        importHistory.target=self
         let quit=menu.addItem(withTitle:"Quit",action:#selector(quitApp),keyEquivalent:"q")
         quit.target=self
         item.menu=menu
+    }
+
+    @objc func recoverAllHistory() {
+        guard !recovering else { return }
+        recovering = true
+        item.button?.title = "Inkbird · recovering"
+        let process = Process()
+        process.executableURL = root.appendingPathComponent("venv/bin/python")
+        process.arguments = [root.appendingPathComponent("app/ble_history.py").path, "--root", root.path]
+        let outputPipe = Pipe()
+        let errorPipe = Pipe()
+        process.standardOutput = outputPipe
+        process.standardError = errorPipe
+        DispatchQueue.global(qos: .utility).async {
+            var output = ""
+            var errorText = ""
+            var success = false
+            do {
+                try process.run()
+                process.waitUntilExit()
+                output = String(data: outputPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+                errorText = String(data: errorPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+                success = process.terminationStatus == 0
+            } catch {
+                errorText = "Could not start local recovery. Install the approved collector update first."
+            }
+            DispatchQueue.main.async {
+                self.recovering = false
+                self.refresh()
+                let alert = NSAlert()
+                alert.messageText = success ? "Sensor history recovery" : "History recovery failed"
+                alert.informativeText = success ? self.recoverySummary(output: output) : (errorText.isEmpty ? output : errorText)
+                alert.addButton(withTitle: "OK")
+                alert.runModal()
+            }
+        }
+    }
+
+    func recoverySummary(output: String) -> String {
+        guard let data = output.data(using: .utf8),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let status = object["status"] as? String
+        else { return output.isEmpty ? "Recovery finished." : output }
+        if status == "no_new_history" {
+            return "No new unsynced history was found. The sensor's sync pointer is already up to date."
+        }
+        guard status == "restored" else { return output }
+        var lines: [String] = []
+        if let restore = object["restore"] as? [String: Any], let inserted = restore["inserted"] as? Int {
+            lines.append("Restored \(inserted) missing readings.")
+            if let kept = restore["conflicts"] as? Int, kept > 0 {
+                lines.append("Preserved \(kept) existing readings that differ from the sensor log.")
+            }
+        }
+        if let provenance = object["provenance"] as? [String: Any],
+           let count = provenance["sample_count"] as? Int,
+           let interval = provenance["interval"] as? Int {
+            lines.append("Validated \(count) measured samples at a \(interval / 60)-minute recording interval.")
+        }
+        if let url = object["public_url"] as? String, !url.isEmpty {
+            lines.append("The existing dashboard feed has been republished.")
+        }
+        if let publishError = object["publish_error"] as? String {
+            lines.append("The local restore succeeded, but publication failed (\(publishError)).")
+        }
+        return lines.isEmpty ? output : lines.joined(separator: "\n")
     }
 
     @objc func recoverHistory() {

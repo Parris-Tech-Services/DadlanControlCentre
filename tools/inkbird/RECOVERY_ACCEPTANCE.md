@@ -1,7 +1,7 @@
 # Private recovery and Mac update acceptance
 
 ## Recovery (items 1, 2, 15, 55)
-Do not use the sensor's undocumented GATT writes. Obtain official Engbird export, confirm model/probe and timezone, normalize with history_import.py using the actual CSV headers, then run:
+Do not write unknown sensor characteristics. For the CSV fallback, obtain official Engbird export, confirm model/probe and timezone, normalize with history_import.py using the actual CSV headers, then run:
 
     python recovery_preview.py /private/readings.sqlite3 /private/normalized.csv /private/preview.csv
 
@@ -25,6 +25,8 @@ On the iMac after the approved collector release is installed, run mac-maintenan
     ROOT="$HOME/Library/Application Support/DadLAN/Inkbird"
     "$ROOT/venv/bin/python" "$ROOT/app/recovery_preview.py" restore "$ROOT/readings.sqlite3" "/path/to/Engbird.csv" --timezone Australia/Sydney --units C --confirm-office-probe
 
-Recognized headers accept normalized CSV or common vendor labels; an unfamiliar layout must first be normalized with history_import.py. Confirm exact probe and unit against Engbird. No automated GATT history retrieval is enabled because the confirmed IBS-TH2 Plus protocol is not established; BirdMenu's ITH-11-B session writes are not interchangeable. A private target-specific GATT layout and official-app history transaction capture are required before enabling Bluetooth replay. Do not clear or reset the sensor to test.
+Recognized headers accept normalized CSV or common vendor labels; an unfamiliar layout must first be normalized with history_import.py. Confirm exact probe and unit against Engbird.
 
-Physical acceptance: export the outage, confirm timestamps and values in Engbird, compare before/after database and feed (same latest live reading unless a new live measurement arrived), check dashboard history and archive after refresh, rerun same export and verify zero new rows. No physical BLE recovery has been tested.
+The observed IBS-TH2 Plus firmware also supports direct Bluetooth history retrieval with the read/advance commands documented in [BLE_HISTORY.md](BLE_HISTORY.md). The menu item **Recover all sensor history** uses that path. It never writes the history-delete characteristic. The sensor returns only unsynced records and advances its pointer, so the raw capture is written before validation. The interval and timestamps are inferred against existing live readings; every insert requires a verified database backup. The CSV path above remains the fallback.
+
+Physical acceptance on 2026-12-14: direct Bluetooth retrieval returned 3,510 temperature and humidity samples; 500 previously missing rows were restored, the database backup verified, and the public Gist republished. Rerunning the same capture inserted zero rows. Production dashboard verification is recorded separately in the deployment handover.

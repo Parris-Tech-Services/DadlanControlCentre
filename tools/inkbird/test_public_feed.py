@@ -36,6 +36,24 @@ class PublicFeedTests(unittest.TestCase):
                     request.assert_not_called()
 
 
+class GistTokenTests(unittest.TestCase):
+    def test_token_command_is_used_without_storing_the_token(self):
+        from types import SimpleNamespace
+        with patch("public_feed.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="fake\n", stderr="")) as run:
+            self.assertEqual(public_feed._gist_token({"token_command": "gh auth token"}), "fake")
+            run.assert_called_once()
+
+    def test_failed_token_command_is_rejected(self):
+        from types import SimpleNamespace
+        with patch("public_feed.subprocess.run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="detail")):
+            with self.assertRaises(ValueError):
+                public_feed._gist_token({"token_command": "gh auth token"})
+
+    def test_missing_token_is_rejected(self):
+        with self.assertRaises(ValueError):
+            public_feed._gist_token({})
+
+
 class LatestReadingFeedTests(unittest.TestCase):
     def publish_at(self, c, root, config, now, gist_id="abc123"):
         result = {"public": True, "id": gist_id, "owner": {"login": "example"}, "html_url": "https://gist.github.com/example/" + gist_id}
