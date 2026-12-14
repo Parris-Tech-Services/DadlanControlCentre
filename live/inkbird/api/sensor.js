@@ -136,6 +136,64 @@ function sendFeed(res, name, payload, now, source) {
   });
 }
 
+function validHourlyAggregate(row, now) {
+  const timestamp = Date.parse(row?.hour_utc);
+  const validGroup = (group, minimum, maximum) => Number.isFinite(group?.min) &&
+    Number.isFinite(group?.mean) && Number.isFinite(group?.max) &&
+    minimum <= group.min && group.min <= group.mean && group.mean <= group.max && group.max <= maximum;
+  return Number.isFinite(timestamp) && timestamp <= now && timestamp % 3600000 === 0 &&
+    Number.isInteger(row?.samples) && row.samples > 0 && row.samples <= 3600 &&
+    validGroup(row.temp_c, -50, 100) && validGroup(row.humidity_pct, 0, 100);
+}
+
+function mergeHistory(archive, office, now) {
+  if (!Array.isArray(archive?.hours)) throw new Error('history archive has no hourly data');
+  const byHour = new Map();
+  const unkeyed = [];
+  for (const row of archive.hours) {
+    const timestamp = Date.parse(row?.hour_utc);
+    if (Number.isFinite(timestamp) && timestamp % 3600000 === 0) byHour.set(timestamp, row);
+    else unkeyed.push(row);
+  }
+
+  let mergedCount = 0;
+  let officeRows = 0;
+  if (office?.schema === 2 && office?.model === 'IBS-TH2 Plus' &&
+      Array.isArray(office.hours) && office.hours.length <= 744) {
+    for (const row of office.hours) {
+      if (!validHourlyAggregate(row, now) || Date.parse(row.hour_utc) < now - 30 * 86400000) continue;
+      officeRows += 1;
+      const timestamp = Date.parse(row.hour_utc);
+      const officeRow = { ...row, source: 'imac' };
+      // The archive is the durable source for any hour it already contains.
+      // The live Gist may fill missing hours, but must never revise old data.
+      if (byHour.has(timestamp)) continue;
+      mergedCount += 1;
+      byHour.set(timestamp, officeRow);
+    }
+  }
+
+  const officePublishedAt = Date.parse(office?.published_at_utc);
+  const archiveUpdatedAt = Date.parse(archive.updated_from_feed_at_utc);
+  const updatedAt = officeRows > 0 && Number.isFinite(officePublishedAt) && officePublishedAt <= now
+    ? Math.max(Number.isFinite(archiveUpdatedAt) ? archiveUpdatedAt : 0, officePublishedAt)
+    : archiveUpdatedAt;
+  return {
+    payload: {
+      ...archive,
+      ...(Number.isFinite(updatedAt) && updatedAt > 0
+        ? { updated_from_feed_at_utc: new Date(updatedAt).toISOString() }
+        : {}),
+      hours: [...byHour.values(), ...unkeyed].sort((left, right) => {
+        const a = Date.parse(left?.hour_utc), b = Date.parse(right?.hour_utc);
+        return (Number.isFinite(a) ? a : Infinity) - (Number.isFinite(b) ? b : Infinity);
+      }),
+    },
+    mergedCount,
+    officeRows,
+  };
+}
+
 module.exports = async function handler(req, res) {
   const name = String((req.query && req.query.feed) || '').trim();
   const feed = FEEDS[name];
@@ -153,7 +211,28 @@ module.exports = async function handler(req, res) {
     const url = new URL(feed.url);
     // Raw GitHub can serve a stale branch URL despite no-cache request headers.
     // Scope this change to the bedroom and bypass the upstream CDN cache key.
-    if (name === 'bedroom') url.searchParams.set('_fresh', String(Date.now()));
+    if (name === 'bedroom' || name === 'history') url.searchParams.set('_fresh', String(Date.now()));
+    if (name === 'history') {
+      const [archiveResponse, office] = await Promise.all([
+        fetch(url.toString(), {
+          cache: 'no-store', signal: controller.signal,
+          headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Cache-Control': 'no-cache' },
+        }),
+        getOfficeSource(FEEDS.office.url).catch(() => null),
+      ]);
+      if (!archiveResponse.ok) throw new Error('upstream ' + archiveResponse.status);
+      let archive;
+      try {
+        archive = await archiveResponse.json();
+      } catch (_) {
+        throw new Error('upstream returned non-JSON');
+      }
+      const now = Date.now();
+      const { payload, officeRows } = mergeHistory(archive, office, now);
+      const source = officeRows > 0
+        ? 'archive+imac' : 'archive';
+      return sendFeed(res, name, payload, now, source);
+    }
     const upstream = await fetch(url.toString(), {
       cache: 'no-store',
       signal: controller.signal,
@@ -202,4 +281,4 @@ module.exports = async function handler(req, res) {
   }
 };
 
-module.exports.__test = { freshness, newestTimestamp, FEEDS, NO_STORE };
+module.exports.__test = { freshness, newestTimestamp, mergeHistory, FEEDS, NO_STORE };
