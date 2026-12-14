@@ -37,17 +37,27 @@ class PublicFeedTests(unittest.TestCase):
 
 
 class GistTokenTests(unittest.TestCase):
-    def test_token_command_is_used_without_storing_the_token(self):
-        from types import SimpleNamespace
-        with patch("public_feed.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="fake\n", stderr="")) as run:
-            self.assertEqual(public_feed._gist_token({"token_command": "gh auth token"}), "fake")
-            run.assert_called_once()
-
-    def test_failed_token_command_is_rejected(self):
-        from types import SimpleNamespace
-        with patch("public_feed.subprocess.run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="detail")):
+    def test_command_and_target_changes_rejected(self):
+        with patch("public_feed.subprocess.run") as run:
             with self.assertRaises(ValueError):
                 public_feed._gist_token({"token_command": "gh auth token"})
+            for gist in [None, "b"*32, "../other"]:
+                with self.assertRaises(ValueError):
+                    public_feed._patch_existing_gist({"gist_id": "a"*32}, gist, {})
+            run.assert_not_called()
+
+    def test_cli_uses_stdin_and_does_not_export_token(self):
+        gist = "a"*32
+        with patch("public_feed.subprocess.run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = '{"id":"' + gist + '"}'
+            public_feed._patch_existing_gist({"gist_id": gist}, gist, {"sample": 5})
+            self.assertIn("gists/" + gist, run.call_args.args[0])
+            self.assertNotIn("token", run.call_args.args[0])
+            self.assertEqual(run.call_args.kwargs["input"], '{"sample": 5}')
+            run.return_value.returncode = 1
+            with self.assertRaises(ValueError):
+                public_feed._patch_existing_gist({"gist_id": gist}, gist, {})
 
     def test_missing_token_is_rejected(self):
         with self.assertRaises(ValueError):

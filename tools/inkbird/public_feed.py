@@ -2,7 +2,6 @@
 Credentials, device identifiers and location stay local."""
 import datetime as dt
 import json
-import shlex
 import subprocess
 import urllib.request
 from extensions import atomic_json, dew_point
@@ -66,23 +65,32 @@ def _is_due(prev, data, now, recovery_revision=0):
 
 
 def _gist_token(cfg):
-    """Resolve a Gist credential without requiring it to be stored in config.json."""
-    command = cfg.get("token_command")
-    if command is not None:
-        if not isinstance(command, str) or not command.strip():
-            raise ValueError("Gist token command is empty")
-        try:
-            result = subprocess.run(shlex.split(command), capture_output=True, text=True, timeout=30, check=False)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            raise ValueError("Gist token command failed") from exc
-        token = result.stdout.strip()
-        if result.returncode != 0 or not token or any(character.isspace() for character in token):
-            raise ValueError("Gist token command returned no usable token")
-        return token
+    if "token_command" in cfg:
+        raise ValueError("Credential commands are disabled")
     token = cfg.get("token")
     if not isinstance(token, str) or not token.strip():
         raise ValueError("Gist token missing")
     return token.strip()
+
+
+def _patch_existing_gist(cfg, gist, body):
+    """Keep authentication inside gh. No shell, token output or Gist creation."""
+    if (not isinstance(gist, str) or len(gist) != 32 or
+            any(ch not in "0123456789abcdef" for ch in gist) or cfg.get("gist_id") != gist):
+        raise ValueError("Expected the configured Inkbird Gist")
+    try:
+        response = subprocess.run(
+            ["/usr/local/bin/gh", "api", "--hostname", "github.com", "--method", "PATCH",
+             "gists/" + gist, "--input", "-", "--jq", "{id,public,html_url,owner:{login:.owner.login}}"],
+            input=json.dumps(body), text=True, capture_output=True, timeout=25, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        raise ValueError("Gist publication unavailable") from None
+    if response.returncode:
+        raise ValueError("GitHub CLI publication failed")
+    result = json.loads(response.stdout)
+    if result.get("id") != gist:
+        raise ValueError("Unexpected GitHub response")
+    return result
 
 
 def _publish_gist(c, root, config, now, zone):
@@ -98,7 +106,6 @@ def _publish_gist(c, root, config, now, zone):
     revision = int(recovery[0]) if recovery else 0
     if not _is_due(prev, data, now, revision):
         return prev.get("url")
-    token = _gist_token(cfg)
     gist = prev.get("id")
     if gist and (not isinstance(gist, str) or not gist.isalnum()):
         raise ValueError("Invalid gist identifier")
@@ -106,11 +113,15 @@ def _publish_gist(c, root, config, now, zone):
             "files": {"inkbird.json": {"content": json.dumps(data, separators=(",", ":"))}}}
     if not gist:
         body["public"] = True
-    req = urllib.request.Request("https://api.github.com/gists" + ("/" + gist if gist else ""), data=json.dumps(body).encode(), method="PATCH" if gist else "POST",
-                                 headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "Content-Type": "application/json",
-                                          "User-Agent": "DadLAN-Inkbird", "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(req, timeout=20) as response:
-        result = json.load(response)
+    if cfg.get("publisher") == "github_cli":
+        result = _patch_existing_gist(cfg, gist, body)
+    else:
+        token = _gist_token(cfg)
+        req = urllib.request.Request("https://api.github.com/gists" + ("/" + gist if gist else ""), data=json.dumps(body).encode(), method="PATCH" if gist else "POST",
+                                     headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "Content-Type": "application/json",
+                                              "User-Agent": "DadLAN-Inkbird", "X-GitHub-Api-Version": "2022-11-28"})
+        with urllib.request.urlopen(req, timeout=20) as response:
+            result = json.load(response)
     if not result.get("public") or not result.get("id"):
         raise ValueError("Public gist not confirmed")
     result_id = result["id"]

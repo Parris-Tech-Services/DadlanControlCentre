@@ -332,3 +332,5 @@ Operational continuity and recovery are recorded in [HANDOVER.md](HANDOVER.md).
 ## Current outstanding work
 
 The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older handover snapshots may contain superseded status notes.
+
+For the Intel Mac CLI publisher set public_gist.publisher to github_cli and public_gist.gist_id to the existing 32-character Gist ID matching public-feed.json. Remove token and token_command. The fixed GitHub CLI executable handles authentication and only patches that Gist. This uses the signed-in account permissions. Arbitrary credential commands are disabled.
