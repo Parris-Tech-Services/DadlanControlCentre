@@ -222,3 +222,16 @@ test('history proxy still serves the archive when the office feed is unreachable
     global.fetch = originalFetch;
   }
 });
+
+test('bedroom backfill is used even when latest reading is unchanged', async t => {
+  const hours = [0, 1, 2].map(i => ({ hour_utc: new Date(Date.now() - (2-i)*3600000).toISOString() }));
+  const full = { room: "Kids' bedroom", latest: { observed_at_utc: new Date().toISOString() }, hours };
+  t.mock.method(global, 'fetch', async url => new Response(JSON.stringify(
+    String(url).includes('api.github.com') ? full : { ...full, hours: [hours[0], hours[2]] }
+  )));
+  let body;
+  await require('./sensor.js')({ query: { feed: 'bedroom' } }, {
+    setHeader() {}, end(text) { body = JSON.parse(text); }
+  });
+  assert.deepEqual(body.hours, hours);
+});

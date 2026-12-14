@@ -247,8 +247,10 @@ module.exports = async function handler(req, res) {
       throw new Error('upstream returned non-JSON');
     }
     const now = Date.now();
-    if (name === 'bedroom' && freshness(payload, feed, now).stale) {
-      // Independent GitHub contents endpoint, used only when the raw response is stale.
+    const missingHours = rows => Array.isArray(rows) && rows.some((row, i) =>
+      i > 0 && Date.parse(row.hour_utc) - Date.parse(rows[i-1].hour_utc) > 3600000);
+    if (name === 'bedroom' && (freshness(payload, feed, now).stale || missingHours(payload.hours))) {
+      // Independent GitHub contents endpoint, used also check for backfills with unchanged latest time.
       // Keep the genuine source time; never manufacture a new measurement.
       try {
         const fallback = await fetch('https://api.github.com/repos/Parris-Tech-Services/DadlanControlCentre/contents/inkbird-bedroom/feed.json?ref=data&_fresh=' + now, {
@@ -260,7 +262,9 @@ module.exports = async function handler(req, res) {
           const candidate = JSON.parse(candidateText);
           const candidateAt = Date.parse(candidate?.latest?.observed_at_utc);
           const originalAt = Date.parse(payload?.latest?.observed_at_utc);
-          if (candidate.room === "Kids' bedroom" && Number.isFinite(candidateAt) && (!Number.isFinite(originalAt) || candidateAt > originalAt)) {
+          if (candidate.room === "Kids' bedroom" && Number.isFinite(candidateAt) && (!Number.isFinite(originalAt) || candidateAt > originalAt ||
+              (candidateAt === originalAt && Array.isArray(candidate.hours) &&
+               candidate.hours.length > (payload.hours?.length || 0) && !missingHours(candidate.hours)))) {
             payload = candidate;
           }
         }
