@@ -22,6 +22,8 @@ const FEEDS = {
   },
 };
 
+const THINKPAD_URL = 'https://gist.githubusercontent.com/joshualparris/8c7b9eb418c054aed836c8fb2a76650f/raw/inkbird-collector-thinkpad.json';
+
 const NO_STORE = {
   'Cache-Control': 'no-store, max-age=0, must-revalidate',
   'CDN-Cache-Control': 'no-store',
@@ -43,10 +45,10 @@ function newestTimestamp(payload) {
 }
 
 function freshness(payload, feed, now) {
-  const observed = feed === FEEDS.bedroom
+  const observed = feed === FEEDS.bedroom || feed === FEEDS.office
     ? Date.parse(payload && payload.latest && payload.latest.observed_at_utc)
     : newestTimestamp(payload);
-  if (!Number.isFinite(observed)) return { ageSeconds: null, stale: true, reason: 'no usable timestamp' };
+  if (!Number.isFinite(observed) || observed > now) return { ageSeconds: null, stale: true, reason: 'no usable timestamp' };
   const ageSeconds = Math.max(0, Math.round((now - observed) / 1000));
   const stale = ageSeconds > feed.maxAgeSeconds;
   return { ageSeconds, stale, reason: stale ? 'older than this feed tolerates' : 'within tolerance' };
@@ -59,6 +61,81 @@ function send(res, status, body, headers) {
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
 }
 
+function validOfficeReading(row, timeKey, now) {
+  const observed = Date.parse(row?.[timeKey]);
+  return Number.isFinite(observed) && observed <= now &&
+    Number.isFinite(row?.temperature_c) && Number.isFinite(row?.humidity_percent) &&
+    row.humidity_percent >= 0 && row.humidity_percent <= 100;
+}
+
+async function getOfficeSource(url) {
+  const requestUrl = new URL(url);
+  requestUrl.searchParams.set('_fresh', String(Date.now()));
+  const response = await fetch(requestUrl.toString(), {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(3500),
+    headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Cache-Control': 'no-cache' },
+  });
+  if (!response.ok) throw new Error('office upstream ' + response.status);
+  return response.json();
+}
+
+function newestBackup(payload, now) {
+  if (payload?.kind !== 'inkbird-collector' || payload.collector?.id !== 'thinkpad' ||
+      !Array.isArray(payload.readings)) return null;
+  let latest = null;
+  for (const row of payload.readings) {
+    if (validOfficeReading(row, 'at', now) && (!latest || Date.parse(row.at) > Date.parse(latest.at))) {
+      latest = row;
+    }
+  }
+  if (!latest) return null;
+  const result = {
+    observed_at_utc: latest.at,
+    temperature_c: latest.temperature_c,
+    humidity_percent: latest.humidity_percent,
+    source: 'thinkpad',
+  };
+  if (Number.isFinite(latest.battery_percent) && latest.battery_percent >= 0 && latest.battery_percent <= 100) {
+    result.battery_percent = latest.battery_percent;
+  }
+  return result;
+}
+
+async function officeResponse() {
+  const primary = await getOfficeSource(FEEDS.office.url).catch(() => null);
+  if (validOfficeReading(primary?.latest, 'observed_at_utc', Date.now()) &&
+      !freshness(primary, FEEDS.office, Date.now()).stale) return { payload: primary, source: 'imac' };
+
+  const candidate = await getOfficeSource(THINKPAD_URL).catch(() => null);
+  const now = Date.now();
+  const backup = newestBackup(candidate, now);
+  if (backup && !freshness({ latest: backup }, FEEDS.office, now).stale) {
+    const payload = {
+      ...primary,
+      primary_available: validOfficeReading(primary?.latest, 'observed_at_utc', now),
+      latest: backup,
+      hours: primary?.hours ?? [],
+      recent: primary?.recent ?? [],
+    };
+    return { payload, source: 'thinkpad' };
+  }
+  if (validOfficeReading(primary?.latest, 'observed_at_utc', now)) return { payload: primary, source: 'imac' };
+  throw new Error('No usable office observation from either collector');
+}
+
+function sendFeed(res, name, payload, now, source) {
+  const { ageSeconds, stale, reason } = freshness(payload, FEEDS[name], now);
+  return send(res, 200, payload, {
+    'X-Sensor-Feed': name,
+    'X-Sensor-Age-Seconds': ageSeconds === null ? 'unknown' : String(ageSeconds),
+    'X-Sensor-Stale': stale ? '1' : '0',
+    'X-Sensor-Stale-Reason': reason,
+    'X-Sensor-Fetched-At': new Date(now).toISOString(),
+    ...(source ? { 'X-Sensor-Source': source } : {}),
+  });
+}
+
 module.exports = async function handler(req, res) {
   const name = String((req.query && req.query.feed) || '').trim();
   const feed = FEEDS[name];
@@ -69,6 +146,10 @@ module.exports = async function handler(req, res) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
+    if (name === 'office') {
+      const { payload, source } = await officeResponse();
+      return sendFeed(res, name, payload, Date.now(), source);
+    }
     const url = new URL(feed.url);
     // Raw GitHub can serve a stale branch URL despite no-cache request headers.
     // Scope this change to the bedroom and bypass the upstream CDN cache key.
@@ -79,7 +160,7 @@ module.exports = async function handler(req, res) {
       headers: { 'User-Agent': 'dadlan-inkbird-proxy', 'Cache-Control': 'no-cache' },
     });
     if (!upstream.ok) throw new Error('upstream ' + upstream.status);
-    let text = await upstream.text();
+    const text = await upstream.text();
     let payload;
     try {
       payload = JSON.parse(text);
@@ -101,19 +182,12 @@ module.exports = async function handler(req, res) {
           const candidateAt = Date.parse(candidate?.latest?.observed_at_utc);
           const originalAt = Date.parse(payload?.latest?.observed_at_utc);
           if (candidate.room === "Kids' bedroom" && Number.isFinite(candidateAt) && (!Number.isFinite(originalAt) || candidateAt > originalAt)) {
-            text = candidateText; payload = candidate;
+            payload = candidate;
           }
         }
       } catch (_) { /* retain the honestly stale original observation */ }
     }
-    const { ageSeconds, stale, reason } = freshness(payload, feed, now);
-    return send(res, 200, text, {
-      'X-Sensor-Feed': name,
-      'X-Sensor-Age-Seconds': ageSeconds === null ? 'unknown' : String(ageSeconds),
-      'X-Sensor-Stale': stale ? '1' : '0',
-      'X-Sensor-Stale-Reason': reason,
-      'X-Sensor-Fetched-At': new Date(now).toISOString(),
-    });
+    return sendFeed(res, name, payload, now);
   } catch (error) {
     // Never fall back to a cached copy: an explicit failure beats stale data pretending
     // to be live.
