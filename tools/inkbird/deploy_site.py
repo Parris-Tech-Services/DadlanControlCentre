@@ -101,10 +101,12 @@ def link(staging):
 
 
 def deploy(staging, production, auth):
-    command = ["vercel", "deploy", str(staging), "--yes", "--token", auth]
+    command = ["vercel", "deploy", str(staging), "--yes"]
     if production:
         command.append("--prod")
-    result = subprocess.run(command, cwd=staging, capture_output=True, text=True, timeout=900)
+    environment = dict(os.environ, VERCEL_TOKEN=auth)
+    result = subprocess.run(command, cwd=staging, capture_output=True, text=True,
+                            timeout=900, env=environment)
     if result.returncode != 0:
         raise SystemExit("Deploy failed: " + (result.stderr or result.stdout)[-2000:])
     return result.stdout.strip().splitlines()[-1]
