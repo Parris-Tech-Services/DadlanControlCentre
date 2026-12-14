@@ -4,29 +4,23 @@
   "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
-  "summary": "Latest bedroom: 26.2 \u00b0C, 51.5 % RH at 2026-12-14T15:00:22+00:00.",
+  "summary": "Latest bedroom: 26.2 \u00b0C, 53.4 % RH at 2026-12-14T16:00:23+00:00.",
   "latest": {
-    "observed_at_utc": "2026-12-14T15:00:22+00:00",
+    "observed_at_utc": "2026-12-14T16:00:23+00:00",
     "temperature_c": 26.2,
-    "humidity_percent": 51.5,
-    "dew_point_c": 15.41,
+    "humidity_percent": 53.4,
+    "dew_point_c": 15.98,
     "battery_percent": 99.0
   },
-  "published_at_utc": "2026-12-14T15:50:30+00:00",
+  "published_at_utc": "2026-12-14T16:10:33+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-14T15:00:00+00:00",
+  "updated_hour_utc": "2026-12-14T16:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 3008,
+    "age_seconds": 610,
     "gap_hours_last_48h": []
   },
   "recent": [
-    {
-      "observed_at_utc": "2026-12-13T15:00:21+00:00",
-      "temperature_c": 27.5,
-      "humidity_percent": 54.8,
-      "dew_point_c": 17.59
-    },
     {
       "observed_at_utc": "2026-12-13T16:00:20+00:00",
       "temperature_c": 27.6,
@@ -182,6 +176,12 @@
       "temperature_c": 26.2,
       "humidity_percent": null,
       "dew_point_c": null
+    },
+    {
+      "observed_at_utc": "2026-12-14T16:00:23+00:00",
+      "temperature_c": 26.2,
+      "humidity_percent": 53.4,
+      "dew_point_c": 15.98
     }
   ],
   "hours": [
@@ -1877,6 +1877,20 @@
         "min": 51.5,
         "max": 51.5,
         "mean": 51.5
+      }
+    },
+    {
+      "hour_utc": "2026-12-14T16:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 26.2,
+        "max": 26.2,
+        "mean": 26.2
+      },
+      "humidity_pct": {
+        "min": 53.4,
+        "max": 53.4,
+        "mean": 53.4
       }
     }
   ],
