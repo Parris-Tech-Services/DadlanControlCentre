@@ -32,6 +32,8 @@ HERE = Path(__file__).resolve().parent
 # In a repo checkout the shared Mac modules live one folder up; in the installed package they sit beside this file.
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
+import direct_upload
+
 SLOT_SECONDS = 300
 SCAN_SECONDS = 20
 STALE_AFTER_SECONDS = 1200      # primary silent this long -> take over (feed itself calls >15 min stale)
@@ -344,6 +346,8 @@ def upload(http, db, token, payload):
             gist = None
     if not gist:
         status, result = http.request("POST", f"{API}/gists", token, {**body, "public": True})
+    if status in (401, 403):
+        raise PermissionError("GitHub upload denied")
     if status not in (200, 201) or not isinstance(result, dict) or not result.get("id"):
         return False
     set_state(db, "gist_id", result["id"])
@@ -430,18 +434,31 @@ def sync(ctx, now, power, mode, covered, force=False):
     unsynced = [r for r in rows if r[6] is None]
     wanted = force or (mode == "active" and rows) or unsynced or heartbeat_due(ctx, now, power)
     token = get_token()
-    if not wanted or not token:
-        return "idle" if token else "no_token"
+    if not token:
+        info = direct_upload.state(ctx.db, "github")
+        info.update(status="no_token")
+        direct_upload.save(ctx.db, "github", info)
+        return "no_token"
+    if not wanted:
+        return "idle"
+    info = direct_upload.state(ctx.db, "github")
+    if not force and info["retry_after"] > now:
+        return "offline"
     set_state(ctx.db, "last_upload_try", now)
     payload = build_payload(ctx.db, ctx.cfg, now, rows, power, mode, ctx.primary_state, ctx.last_rssi)
     try:
         ok = upload(ctx.http, ctx.db, token, payload)
-    except (OSError, ValueError):
+        reason = "unconfirmed"
+    except (OSError, ValueError) as exc:
         ok = False
+        reason = "authentication" if isinstance(exc, PermissionError) else "unconfirmed"
     if ok:
         mark_synced(ctx.db, rows, now)
-        return "synced"
-    return "offline"
+        direct_upload.succeeded(info, now)
+    else:
+        direct_upload.failed(info, now, reason)
+    direct_upload.save(ctx.db, "github", info)
+    return "synced" if ok else "offline"
 
 
 def cycle(ctx):
@@ -460,6 +477,7 @@ def cycle(ctx):
     if phase == "ok":
         set_state(ctx.db, "low_flag", False)
     outcome = collect(ctx, now)
+    direct_upload.run(ctx.db, ctx.root, ctx.cfg, "thinkpad")
     token = get_token()
     state, age, covered = primary_view(ctx.http, ctx.cfg, token, now)
     ctx.primary_state = state
@@ -475,6 +493,7 @@ def halt(ctx, now, power, phase):
     if phase == "critical":
         log_event(ctx.db, now, "critical_battery_halt", f"{power['percent']}%")
         set_state(ctx.db, "halted", True)
+        direct_upload.run(ctx.db, ctx.root, ctx.cfg, "thinkpad")
         result = sync(ctx, now, power, "active", None, force=True)
         ctx.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
     else:
@@ -489,6 +508,9 @@ def write_status(ctx, now, power, phase, mode, outcome, sync_result):
               "on_ac": power["on_ac"], "charging": power.get("charging"), "runtime_seconds": power.get("runtime_seconds"),
               "last_scan": outcome, "last_sync": sync_result, "primary_state": ctx.primary_state,
               "buffered": buffered_count(ctx.db), "last_reading_at": last, "rssi": ctx.last_rssi}
+    if ctx.cfg.get("cloudflare_enabled") is True:
+        direct_upload.diagnostics(ctx.db, ctx.root)
+        status["cloudflare"] = direct_upload.state(ctx.db, "cloudflare")
     tmp = ctx.root / "status.json.tmp"
     tmp.write_text(json.dumps(status, indent=1))
     tmp.replace(ctx.root / "status.json")
@@ -507,7 +529,7 @@ def run_forever(ctx):
             try:
                 cycle(ctx)
             except Exception as exc:  # never die on one bad cycle; launcher restarts us if we truly crash
-                print("cycle failed:", type(exc).__name__, exc, file=sys.stderr, flush=True)
+                print("cycle failed:", type(exc).__name__, file=sys.stderr, flush=True)
             wait_until(ctx, (int(ctx.clock()) // SLOT_SECONDS + 1) * SLOT_SECONDS + 5)
     finally:
         ctx.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -576,6 +598,11 @@ def cmd_set_token(args):
     return 0
 
 
+def cmd_provision(args):
+    print("Public verification key:", direct_upload.provision_thinkpad())
+    return 0
+
+
 def cmd_self_test(args):
     suite = unittest.defaultTestLoader.discover(str(HERE), pattern="test_*.py")
     return 0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1
@@ -588,7 +615,7 @@ def main(argv=None):
     run = sub.add_parser("run")
     run.add_argument("--once", action="store_true", help="one cycle then exit")
     run.set_defaults(func=cmd_run)
-    for name, func in (("status", cmd_status), ("discover", cmd_discover), ("set-token", cmd_set_token), ("self-test", cmd_self_test)):
+    for name, func in (("provision-direct", cmd_provision), ("status", cmd_status), ("discover", cmd_discover), ("set-token", cmd_set_token), ("self-test", cmd_self_test)):
         sub.add_parser(name).set_defaults(func=func)
     args = parser.parse_args(argv)
     return args.func(args)

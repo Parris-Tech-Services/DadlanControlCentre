@@ -12,6 +12,7 @@ from ble_history import (
     HistoryError,
     NoNewHistory,
     _anchor_end,
+    _database_rows,
     _decode_values,
     build_records,
     decode_capture,
@@ -33,6 +34,10 @@ class DecodeTests(unittest.TestCase):
     def test_empty_stream_is_no_new_history(self):
         with self.assertRaises(NoNewHistory):
             decode_capture({"temperature": [], "humidity": []})
+
+    def test_unequal_lengths_rejected_even_within_one_packet(self):
+        with self.assertRaises(HistoryError):
+            decode_capture({"temperature": [_pack([20.0,21.0],True)], "humidity": [_pack([45.0])]})
 
     def test_partial_stream_is_rejected(self):
         capture = {"temperature": [_pack([20.0], True)], "humidity": []}
@@ -109,6 +114,8 @@ class RecoveryIntegrationTests(unittest.TestCase):
                                  first["restore"]["inserted"])
             backup = root / "backups" / first["restore"]["backup"]
             self.assertTrue(backup.is_file())
+            self.assertEqual(len(_database_rows(database)), n - gap_end + gap_start)
+            self.assertEqual(first["provenance"]["timestamp_quality"], "unverified")
             second = recover(root, capture=capture, publish=False)
             self.assertEqual(second["status"], "restored")
             self.assertEqual(second["restore"]["inserted"], 0)

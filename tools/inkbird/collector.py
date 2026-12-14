@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 import nightly
 from extensions import export_csv, publish_ha, snapshot
+import direct_upload
 from public_feed import publish as publish_public_feed
 
 ROOT = Path.home() / "Library/Application Support/DadLAN/Inkbird"
@@ -705,6 +706,7 @@ def command_run(args):
             time.sleep(2)
             outcome = collect_sample(connection, config, int(time.time()))
         now = dt.datetime.now(ZONE)
+        direct_upload.run(connection, root, config, "imac")
         _publish_snapshot(connection, root, config, outcome, now)
         _publish_public_feed(connection, root, config, now)
         _run_alerts(connection, root, config, outcome, now)

@@ -166,7 +166,7 @@ def decode_capture(capture):
         raise NoNewHistory("The sensor returned no new temperature or humidity history")
     if missing:
         raise HistoryError("The sensor returned only " + missing[0] + " history; refusing to pair a partial block")
-    if abs(len(temperature) - len(humidity)) > 10:
+    if len(temperature) != len(humidity):
         raise HistoryError("Temperature and humidity history lengths disagree; refusing to pair samples")
     n = min(len(temperature), len(humidity))
     return temperature[:n], humidity[:n]
@@ -176,8 +176,12 @@ def _database_rows(database):
     with contextlib.closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         if db.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise HistoryError("Database integrity check failed")
+        # A prior inferred alignment must never become evidence for its own correctness.
+        query = "SELECT ts,temp,humidity FROM readings"
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recovered_history'").fetchone():
+            query += " WHERE ts NOT IN (SELECT ts FROM recovered_history)"
         return [(int(ts), float(temp), float(humidity))
-                for ts, temp, humidity in db.execute("SELECT ts,temp,humidity FROM readings ORDER BY ts")]
+                for ts, temp, humidity in db.execute(query + " ORDER BY ts")]
 
 
 def infer_interval(temperature, humidity, rows, now, intervals=INTERVALS):
@@ -241,10 +245,10 @@ def _anchor_end(now, interval, temperature, humidity, rows):
     floor = int(now.timestamp()) // interval * interval
     matches = []
     for ts, temp, hum in rows:
-        if abs(ts - floor) > interval:
+        if ts > int(now.timestamp()) or abs(ts - floor) > interval:
             continue
         if abs(temp - temperature[-1]) <= TRIM_TOLERANCE_TEMP and abs(hum - humidity[-1]) <= TRIM_TOLERANCE_HUMIDITY:
-            matches.append((abs(ts - floor), -abs(temp - temperature[-1]) - abs(hum - humidity[-1]) / 10, ts))
+            matches.append((abs(ts - floor), abs(temp - temperature[-1]) + abs(hum - humidity[-1]) / 10, ts))
     if matches:
         return min(matches)[2]
     return floor
@@ -262,7 +266,7 @@ def build_records(temperature, humidity, rows, now):
         records[timestamp] = (temperature[index], humidity[index])
     if not records:
         raise HistoryError("No history samples fell before the current time")
-    return records, {"interval": interval, "fit": fit, "newest_sample": end,
+    return records, {"timestamp_quality": "unverified", "interval": interval, "fit": fit, "newest_sample": end,
                      "oldest_sample": min(records), "sample_count": len(records)}
 
 

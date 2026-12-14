@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SHARED = ("collector.py", "extensions.py", "public_feed.py", "alerts.py")  # reused unchanged from the Mac collector
+SHARED = ("collector.py", "direct_upload.py", "extensions.py", "public_feed.py", "alerts.py")  # reused unchanged from the Mac collector
 OWN = ("VERSION", "backup_collector.py", "launcher.py", "updater.py", "bt_radio.ps1", "uninstall.ps1",
        "requirements-windows.txt", "test_backup_collector.py", "test_updater.py")
 

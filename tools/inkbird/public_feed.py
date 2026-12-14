@@ -1,6 +1,7 @@
 """Opt-in public feed for AI agents: latest reading plus 30 days of hourly aggregates.
 Credentials, device identifiers and location stay local."""
 import datetime as dt
+import direct_upload
 import json
 import subprocess
 import urllib.request
@@ -49,9 +50,23 @@ def payload(c, now, zone):
     rows = c.execute("SELECT (ts/3600)*3600 AS bucket,COUNT(*),MIN(temp),MAX(temp),AVG(temp),MIN(humidity),MAX(humidity),AVG(humidity) FROM readings WHERE ts>=? GROUP BY bucket ORDER BY bucket", (end - 30 * 86400,)).fetchall()
     latest = _latest(c)
     summary = f"Latest: {latest['temperature_c']} °C, {latest['humidity_percent']} % RH at {latest['observed_at_utc']}." if latest else "No readings yet."
-    return {"schema": 2, "about": ABOUT, "model": "IBS-TH2 Plus", "summary": summary, "latest": latest,
+    data = {"schema": 2, "about": ABOUT, "model": "IBS-TH2 Plus", "summary": summary, "latest": latest,
             "published_at_utc": _utc(int(now.timestamp())), "interval": "hourly aggregates",
             "updated_hour_utc": _utc(end), "recent": _recent(c, now), "hours": [_hour(row) for row in rows]}
+
+
+    if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recovered_history'").fetchone():
+        restored = {r[0] for r in c.execute("SELECT ts FROM recovered_history WHERE ts>=?", (end - 30*86400,))}
+        stamps = {_utc(t) for t in restored}
+        for reading in [latest, *data["recent"]]:
+            if reading and reading["observed_at_utc"] in stamps:
+                reading.update(source="recovered", timestamp_quality="unverified")
+        from collections import Counter
+        counts = Counter(_utc(ts//3600*3600) for ts in restored)
+        for hour in data["hours"]:
+            if hour["hour_utc"] in counts:
+                hour["recovered_samples"] = counts[hour["hour_utc"]]
+    return data
 
 
 def _is_due(prev, data, now, recovery_revision=0):
@@ -86,6 +101,8 @@ def _patch_existing_gist(cfg, gist, body):
     except (OSError, subprocess.TimeoutExpired):
         raise ValueError("Gist publication unavailable") from None
     if response.returncode:
+        if any(code in str(response.stderr) for code in ("HTTP 401", "HTTP 403")):
+            raise PermissionError("GitHub publication denied")
         raise ValueError("GitHub CLI publication failed")
     result = json.loads(response.stdout)
     if result.get("id") != gist:
@@ -98,6 +115,10 @@ def _publish_gist(c, root, config, now, zone):
     if cfg.get("enabled") is not True:
         return None
     data = payload(c, now, zone)
+    if config.get("cloudflare_enabled") is True:
+        info = direct_upload.state(c, "cloudflare")
+        data["cloudflare"] = {"last_success": info["last_success"], "queued": info.get("queued"),
+                              "status": "ok" if info["status"] == "ok" and not info.get("quarantined") else "pending"}
     if not data["latest"]:
         return None
     receipt = root / "public-feed.json"
@@ -265,4 +286,21 @@ def publish(c, root, config, now, zone):
         publish_networks(c, root, config, now)
     except Exception as exc:
         print("Public IoT failed (" + type(exc).__name__ + ")", file=sys.stderr)
-    return _publish_gist(c, root, config, now, zone)
+    if config.get("public_gist", {}).get("enabled") is not True:
+        return None
+    info = direct_upload.state(c, "github")
+    if info["retry_after"] > int(now.timestamp()):
+        return None
+    try:
+        url = _publish_gist(c, root, config, now, zone)
+        if url:
+            receipt = json.loads((root / "public-feed.json").read_text())
+            direct_upload.succeeded(info, int(receipt["published"]))
+        return url
+    except Exception as exc:
+        auth = isinstance(exc, PermissionError) or getattr(exc, "code", None) in (401, 403)
+        direct_upload.failed(info, int(now.timestamp()), "authentication" if auth else "unconfirmed")
+        raise
+    finally:
+        direct_upload.save(c, "github", info)
+        direct_upload.diagnostics(c, root)

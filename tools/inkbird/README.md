@@ -269,19 +269,7 @@ location unset or do not publish to that network.
    with an external Bluetooth collector. Do not substitute a different sensor model.
    Only after they confirm, use their assigned chip identifier, pin and two value types.
 
-On your Mac, update the existing installed collector module without replacing the
-local database, sensor ID or other configuration:
-
-```bash
-ROOT="$HOME/Library/Application Support/DadLAN/Inkbird"
-set -o pipefail
-TMP="$(mktemp)"
-gh api repos/Parris-Tech-Services/DadlanControlCentre/contents/tools/inkbird/public_feed.py --jq .content | base64 -D > "$TMP" &&
-test -s "$TMP" &&
-"$ROOT/venv/bin/python" -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$TMP" &&
-cp "$TMP" "$ROOT/app/public_feed.py"
-rm -f "$TMP"
-```
+Install the complete reviewed collector with the immutable updater. The public feed depends on the shared direct uploader, so a single-file update is insufficient.
 
 Add a top-level `public_iot` object to your existing private config.json
 (do not replace the rest of the file). Set each enabled flag to true only after
@@ -334,3 +322,17 @@ Operational continuity and recovery are recorded in [HANDOVER.md](HANDOVER.md).
 The numbered, deduplicated work queue is [TODO.md](TODO.md). Use its item IDs and acceptance evidence for follow-up; older handover snapshots may contain superseded status notes.
 
 For the Intel Mac CLI publisher set public_gist.publisher to github_cli and public_gist.gist_id to the existing 32-character Gist ID matching public-feed.json. Remove token and token_command. The fixed GitHub CLI executable handles authentication and only patches that Gist. This uses the signed-in account permissions. Arbitrary credential commands are disabled.
+
+## Independent office archive
+
+The optional direct uploader runs after the BLE scan and before GitHub. There is no separate GitHub read, relay or token on this route. Each machine has a distinct Ed25519 key. Keep all private keys out of the source directory, diagnostics, transcripts and backups shared with other people.
+
+1. On the iMac use the installed collector Python to call `direct_upload.provision_imac(root)` from the app directory with a Path to the private Inkbird root. Register only the returned public key as IMAC_PUBLIC in the office Worker.
+2. On the ThinkPad run `backup_collector.py provision-direct` from the approved Windows package using its Python environment and signed-in collector user. This creates a separate key in Windows Credential Manager. Register the returned public key as THINKPAD_PUBLIC in the Worker. See [Windows candidate](windows/CANDIDATE.md) for activation constraints. Never distribute the Mac credential.
+3. Set the top-level `cloudflare_enabled` flag to true in that collector's private config.json. Restart the Windows task to reload configuration. The iMac reads it every scheduled scan. Leave the flag false for unprovisioned collectors. See [Worker setup](office-worker/README.md).
+4. Verify the correct collector's recent observation and upload times on /health.json against the local DB and local publication-status.json. The latter contains only redacted upload status and Unix seconds. Inspect failures and quarantined counts. If the signer is missing or rejected verify the device clock and corresponding public binding before retrying. Never copy the other collector's credential.
+5. Stop delivery by disabling the flag and disabling the corresponding public binding. Do not delete the SQLite files. Keep the previous key until a replacement is independently verified.
+
+SQLite readings lacking a Cloudflare receipt remain queued even after a GitHub upload, restart or outage. Each retry signs a new nonce. The queue drains newest first in batches of up to 40, normally at most eight requests per cycle, with a maximum one-hour retry delay. A malformed or conflicting single row is retained locally and quarantined for review. The cloudflare_receipts table records accepted versus conflicting/rejected observations, never deletes source data, and never marks transport/authentication failures delivered. ThinkPad standby does not suppress direct uploads. Monitor shared free quotas before bulk replay.
+
+Mac rows imported via the recovery workflow are flagged in the Gist and excluded from direct live uploads. The BLE stream has no intrinsic wall-clock timestamps. Do not automatically recover history until independent timestamp and packet validation are complete.

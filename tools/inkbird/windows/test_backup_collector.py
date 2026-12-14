@@ -316,3 +316,22 @@ class Config(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DirectPublishing(Base):
+    def test_independent_even_in_standby_without_github(self):
+        from unittest.mock import patch, Mock
+        import direct_upload
+        ctx, http, clock = make_ctx(self.dir.name)
+        ctx.cfg["cloudflare_enabled"] = True
+        signer = Mock()
+        signer.sign.return_value = b"test"
+        with patch.object(bc, "get_token", return_value=None), \
+             patch.object(direct_upload, "_load_key", return_value=signer), \
+             patch.object(direct_upload, "_send", return_value=(200, {"ok": True, "accepted": 1, "inserted": 1})) as send:
+            status = bc.cycle(ctx)
+            self.assertEqual(status["mode"], "standby")
+            self.assertEqual(status["last_sync"], "no_token")
+            self.assertEqual(status["cloudflare"]["queued"], 0)
+            self.assertEqual(send.call_args.args[0].headers["X-inkbird-collector"],"thinkpad")
+            self.assertEqual(len(self.rows(ctx)), 1)
