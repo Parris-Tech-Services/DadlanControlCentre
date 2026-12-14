@@ -34,11 +34,14 @@ def token():
     value = os.environ.get("VERCEL_TOKEN", "").strip()
     if value:
         return value
-    auth = Path.home() / ".local/share/com.vercel.cli/auth.json"
-    if auth.exists():
-        candidate = json.loads(auth.read_text()).get("token")
-        if isinstance(candidate, str) and candidate:
-            return candidate
+    for auth in (
+        Path.home() / ".local/share/com.vercel.cli/auth.json",
+        Path.home() / "Library/Application Support/com.vercel.cli/auth.json",
+    ):
+        if auth.exists():
+            candidate = json.loads(auth.read_text()).get("token")
+            if isinstance(candidate, str) and candidate:
+                return candidate
     raise SystemExit("No Vercel token: set VERCEL_TOKEN or run `vercel login`.")
 
 

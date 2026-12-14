@@ -2,6 +2,8 @@
 Credentials, device identifiers and location stay local."""
 import datetime as dt
 import json
+import shlex
+import subprocess
 import urllib.request
 from extensions import atomic_json, dew_point
 
@@ -61,6 +63,28 @@ def _is_due(prev, data, now, recovery_revision=0):
     return now.timestamp() - prev.get("published", 0) >= PUBLISH_EVERY_SECONDS
 
 
+
+
+def _gist_token(cfg):
+    """Resolve a Gist credential without requiring it to be stored in config.json."""
+    command = cfg.get("token_command")
+    if command is not None:
+        if not isinstance(command, str) or not command.strip():
+            raise ValueError("Gist token command is empty")
+        try:
+            result = subprocess.run(shlex.split(command), capture_output=True, text=True, timeout=30, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ValueError("Gist token command failed") from exc
+        token = result.stdout.strip()
+        if result.returncode != 0 or not token or any(character.isspace() for character in token):
+            raise ValueError("Gist token command returned no usable token")
+        return token
+    token = cfg.get("token")
+    if not isinstance(token, str) or not token.strip():
+        raise ValueError("Gist token missing")
+    return token.strip()
+
+
 def _publish_gist(c, root, config, now, zone):
     cfg = config.get("public_gist", {})
     if cfg.get("enabled") is not True:
@@ -74,7 +98,7 @@ def _publish_gist(c, root, config, now, zone):
     revision = int(recovery[0]) if recovery else 0
     if not _is_due(prev, data, now, revision):
         return prev.get("url")
-    token = cfg["token"]
+    token = _gist_token(cfg)
     gist = prev.get("id")
     if gist and (not isinstance(gist, str) or not gist.isalnum()):
         raise ValueError("Invalid gist identifier")

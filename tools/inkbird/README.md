@@ -170,7 +170,7 @@ battery %, mains or battery, signal strength, buffered count, version) and a has
 **Not verified or not implemented:**
 
 - Unattended restart before Windows sign-in is unverified: the current task starts at user logon. Validate a least-privileged startup principal and credential/BLE access before replacing it. Do not weaken login security.
-- Recovery of history stored in the sensor: the IBS-TH2 Plus exposes a proprietary GATT service (`5833ff01-...`) whose history protocol is undocumented, and guessing writes to the device is unsafe. Gaps can still be filled from an Inkbird app CSV export with `history_import.py`.
+- History stored in the sensor can be retrieved directly over Bluetooth by `ble_history.py` on the observed IBS-TH2 Plus firmware. The sensor returns only unsynced history and advances its pointer; raw captures are preserved before validation. The menu item **Recover all sensor history** runs this path. The Engbird CSV export/importer (`history_import.py` and `recovery_preview.py`) remains available as a fallback. See [BLE_HISTORY.md](BLE_HISTORY.md) for the observed GATT layout, commands, timestamp alignment and evidence.
 
 ## Second room (Wi-Fi sensor)
 
@@ -183,7 +183,7 @@ what is and is not verified.
 
 Each `run` rewrites `status.json` in the data folder. It's derived from the database and never authoritative. It holds the latest reading with freshness, battery, signal strength, dew point and vapour pressure deficit.
 
-`Menu.swift` is a read-only menu bar viewer for that file. It needs no Bluetooth or network access. Build it with `swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o dadlan-inkbird-menu`.
+`Menu.swift` is a menu bar viewer for that file. The viewer itself only reads local status; the history recovery actions run the installed Python companion, which uses Bluetooth and the existing feed credentials. Build it with `swiftc -swift-version 5 -target x86_64-apple-macos13.0 Menu.swift -o dadlan-inkbird-menu`.
 
 Adding a `home_assistant` object to the config (`url` over HTTPS, `token`, optional `entity_prefix`) publishes fresh readings to Home Assistant. Updates are rate-limited.
 
