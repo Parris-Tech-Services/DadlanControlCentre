@@ -9,7 +9,7 @@ from extensions import atomic_json, dew_point
 PUBLISH_EVERY_SECONDS = 300
 RECENT_SECONDS = 86400
 ABOUT = ("Indoor temperature (°C) and relative humidity (% RH) measured by an Inkbird IBS-TH2 Plus, read every "
-         "2 minutes on a Mac and published about every 5 minutes. Times are UTC. 'recent' holds every individual "
+         "2 minutes on a Mac and published about every 5 minutes. Recovered sensor readings may have a different cadence. Times are UTC. 'recent' holds every individual "
          "reading from the last 24 hours; 'hours' holds 30 days of hourly aggregates. Dew point (°C) is calculated "
          "from temperature and humidity. If latest.observed_at_utc is more than 15 minutes old, the collector is "
          "offline and the reading is stale.")
@@ -53,10 +53,10 @@ def payload(c, now, zone):
             "updated_hour_utc": _utc(end), "recent": _recent(c, now), "hours": [_hour(row) for row in rows]}
 
 
-def _is_due(prev, data, now):
+def _is_due(prev, data, now, recovery_revision=0):
     if not prev.get("id"):
         return True
-    if prev.get("latest_at") == data["latest"]["observed_at_utc"]:
+    if prev.get("latest_at") == data["latest"]["observed_at_utc"] and prev.get("recovery_revision", 0) == recovery_revision:
         return False
     return now.timestamp() - prev.get("published", 0) >= PUBLISH_EVERY_SECONDS
 
@@ -70,7 +70,9 @@ def _publish_gist(c, root, config, now, zone):
         return None
     receipt = root / "public-feed.json"
     prev = json.loads(receipt.read_text()) if receipt.exists() else {}
-    if not _is_due(prev, data, now):
+    recovery = c.execute("SELECT value FROM state WHERE key='recovery_revision'").fetchone()
+    revision = int(recovery[0]) if recovery else 0
+    if not _is_due(prev, data, now, revision):
         return prev.get("url")
     token = cfg["token"]
     gist = prev.get("id")
@@ -91,7 +93,7 @@ def _publish_gist(c, root, config, now, zone):
     owner = result["owner"]["login"]
     url = "https://gist.githubusercontent.com/" + owner + "/" + result_id + "/raw/inkbird.json"
     atomic_json(receipt, {"id": result_id, "url": url, "page": result["html_url"], "hour": data["updated_hour_utc"],
-                          "latest_at": data["latest"]["observed_at_utc"], "published": now.timestamp()})
+                          "latest_at": data["latest"]["observed_at_utc"], "published": now.timestamp(), "recovery_revision": revision})
     return url
 
 

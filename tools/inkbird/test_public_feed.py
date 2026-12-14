@@ -135,3 +135,13 @@ class PublicIoTTests(unittest.TestCase):
             self.assertEqual(json.loads(raw)["status"], "failed")
             self.assertNotIn("private detail", raw)
         self.assertEqual(json.loads((self.root / "iot-sensor_community.json").read_text())["status"], "accepted")
+
+
+class RecoveryPublishTests(unittest.TestCase):
+    def test_recovery_revision_republishes_with_unchanged_latest(self):
+        now=dt.datetime(2026,12,14,10,0,tzinfo=dt.timezone.utc)
+        data={"latest":{"observed_at_utc":"same"}}
+        prev={"id":"abc","latest_at":"same","published":now.timestamp()-301}
+        self.assertFalse(public_feed._is_due(prev,data,now,0))
+        self.assertTrue(public_feed._is_due(prev,data,now,1))
+        self.assertFalse(public_feed._is_due({**prev,"published":now.timestamp()},data,now,1))

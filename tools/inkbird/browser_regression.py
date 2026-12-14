@@ -66,7 +66,13 @@ with sync_playwright() as p:
         page.locator("#surface").fill("30")
         assert "Above" in page.locator("#surfacestate").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),f"Page overflow at {width}px"
-        # Private room files: both share one measured hour; office has an extra unmatched hour.
+        # Recovery guidance is present without granting the web page local database access.
+        page.locator("#history-recovery summary").click()
+        expect(page.locator("#history-recovery details")).to_have_attribute("open","")
+        expect(page.locator("#history-recovery")).to_contain_text("Recover sensor history")
+        # Private room files: isolate them from the default live office comparison.
+        page.locator("#roomOffice").uncheck()
+        # Both share one measured hour; office has an extra unmatched hour.
         before=hour-dt.timedelta(hours=2)
         header="timestamp,temperature_c,humidity_percent\n"
         def csvfile(name,rows):
@@ -82,6 +88,7 @@ with sync_playwright() as p:
         page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('Conflicting duplicate')")
         page.locator("#clearRooms").click()
         assert page.locator("#roomRows tr").count()==0
+        page.locator("#roomOffice").check()
         page.wait_for_function("document.querySelector('#continuityState').textContent.includes('ThinkPad feed fetched')")
         assert page.locator("#continuityStrip span").count()==288
         # Deterministic storm gap: 16:30 to 17:26, two actual backup observations.

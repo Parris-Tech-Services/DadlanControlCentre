@@ -15,3 +15,16 @@ No Windows installed supervisor change, physical shutdown, credential change or 
 
 ## Windows release trust (item 20)
 The next stable supervisor source requires an owner-controlled approved-windows-release.json in the private collector root containing commit (40 lowercase hex), version (x.y.z) and sha256 (64 lowercase hex) obtained independently from the reviewed release. Without this file, production checks return approval_required and leave the running release alone. The immutable manifest must match all three approval fields and the exact archive filename before download; existing checksum, self-test, probation and rollback remain in force. Tests use synthetic archives. The installed 1.0.2 supervisor is unchanged; installing this supervisor requires an approved local maintenance window and tested installer, and must retain the known-good rollback version and rejected version history. Do not publish a new Windows ZIP using the old version number.
+
+
+## Owner-confirmed restore (Engbird CSV)
+The local Mac menu item **Recover sensor history…** selects an Engbird CSV, asks the owner to confirm office sensor/probe and timestamp/unit assumptions, backs up the existing SQLite database, and restores only measured rows older than the last live observation. Existing exact timestamps and nearby original live readings (within 120 seconds) are preserved. Conflicts are counted, not replaced. A private recovered_history table records source file digest and restore timestamp. Original export remains unchanged. The public Gist retries on its normal cadence when the recovery revision changes; no new publication destination is enabled. Old data outside the 30-day publication window stays local. Local import is not evidence that the dashboard mirror has caught up.
+
+On the iMac after the approved collector release is installed, run mac-maintenance.sh menu to rebuild the menu companion. For CLI use:
+
+    ROOT="$HOME/Library/Application Support/DadLAN/Inkbird"
+    "$ROOT/venv/bin/python" "$ROOT/app/recovery_preview.py" restore "$ROOT/readings.sqlite3" "/path/to/Engbird.csv" --timezone Australia/Sydney --units C --confirm-office-probe
+
+Recognized headers accept normalized CSV or common vendor labels; an unfamiliar layout must first be normalized with history_import.py. Confirm exact probe and unit against Engbird. No automated GATT history retrieval is enabled because the confirmed IBS-TH2 Plus protocol is not established; BirdMenu's ITH-11-B session writes are not interchangeable. A private target-specific GATT layout and official-app history transaction capture are required before enabling Bluetooth replay. Do not clear or reset the sensor to test.
+
+Physical acceptance: export the outage, confirm timestamps and values in Engbird, compare before/after database and feed (same latest live reading unless a new live measurement arrived), check dashboard history and archive after refresh, rerun same export and verify zero new rows. No physical BLE recovery has been tested.
