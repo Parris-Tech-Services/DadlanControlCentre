@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "DadLAN Control Centre", description: "DadLAN fleet orchestration dashboard" };
+export const metadata: Metadata = { title: "Parris Home Lab Control Centre", description: "Parris Home Lab fleet orchestration dashboard" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

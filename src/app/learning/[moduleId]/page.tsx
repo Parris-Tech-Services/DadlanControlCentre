@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ moduleId: string }> }): Promise<Metadata> {
   const { moduleId } = await params;
   const m = networkingCurriculum.find((x) => x.id === moduleId);
-  return { title: m ? `${m.title} | DadLAN Control Centre` : "Module not found" };
+  return { title: m ? `${m.title} | Parris Home Lab Control Centre` : "Module not found" };
 }
 
 function Kicker({ index, eyebrow, title }: { index: string; eyebrow: string; title: string }) {

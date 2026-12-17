@@ -1,4 +1,6 @@
-# DadLAN Inkbird collector
+# Parris Climate Monitor — Inkbird collector
+
+Part of Parris Home Lab. Existing deployment URLs, launch agents, scheduled tasks and storage paths retain their legacy identifiers for compatibility.
 
 ```text
 Engineering principles: v5.1

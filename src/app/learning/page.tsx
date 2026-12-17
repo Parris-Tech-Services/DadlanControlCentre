@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { networkingCurriculum } from "@/lib/learning/networkingCurriculum";
 
-export const metadata: Metadata = { title: "Networking modules | DadLAN Control Centre", description: "Ten MSP networking modules that follow the Subnet Lab." };
+export const metadata: Metadata = { title: "Networking modules | Parris Home Lab Control Centre", description: "Ten MSP networking modules that follow the Subnet Lab." };
 
 export default function LearningPage() {
   return (

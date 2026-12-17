@@ -1,4 +1,4 @@
-# DadLAN Inkbird Monitor for Windows
+# Parris Climate Monitor for Windows
 
 This is a separate, read-only companion app for the existing Windows collector. Its native Windows Forms window and notification-area icon show the latest local Inkbird sample, collector heartbeat and mode, ThinkPad battery/charging/runtime, queued sync count, sampled lightning state, nearest detected strike and official BOM warning-feed status. Closing the window hides it in the tray. Exiting the monitor does not stop the collector.
 

@@ -1,6 +1,8 @@
-# DadLAN Control Centre
+# Parris Home Lab Control Centre
 
-DadLAN Control Centre is the server-side orchestration dashboard for the DadLAN fleet. It is an observation and navigation layer over the systems that already own each workflow.
+Personal infrastructure maintained by Josh Parris, independent of DadLAN Australia. Legacy repository names, API URLs, installed service labels and storage paths are compatibility identifiers, not branding; do not rename without a verified migration.
+
+Parris Home Lab Control Centre is the server-side orchestration dashboard for the personal home lab fleet. It is an observation and navigation layer over the systems that already own each workflow.
 
 The September 2026 rollout expanded the tracked Windows fleet to **12 machines**: Laptop #01–#11 plus **JParrisDesktop**, which now hosts LANCommander Server v2.1.15. AVANCE-WS7 Fedora remains the control-plane workstation used for diagnostics and automation.
 
