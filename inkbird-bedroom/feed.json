@@ -4,20 +4,20 @@
   "room": "Kids' bedroom",
   "model": "IBS-TH3-WIFI",
   "source": "tuya-cloud report log (timestamped events only)",
-  "summary": "Latest bedroom: 26.9 \u00b0C, 45.8 % RH at 2026-12-17T22:00:22+00:00.",
+  "summary": "Latest bedroom: 26.7 \u00b0C, 43.2 % RH at 2026-12-17T23:00:22+00:00.",
   "latest": {
-    "observed_at_utc": "2026-12-17T22:00:22+00:00",
-    "temperature_c": 26.9,
-    "humidity_percent": 45.8,
-    "dew_point_c": 14.23,
+    "observed_at_utc": "2026-12-17T23:00:22+00:00",
+    "temperature_c": 26.7,
+    "humidity_percent": 43.2,
+    "dew_point_c": 13.15,
     "battery_percent": 96.0
   },
-  "published_at_utc": "2026-12-17T22:50:24+00:00",
+  "published_at_utc": "2026-12-17T23:00:26+00:00",
   "interval": "hourly aggregates",
-  "updated_hour_utc": "2026-12-17T22:00:00+00:00",
+  "updated_hour_utc": "2026-12-17T23:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 3002,
+    "age_seconds": 4,
     "gap_hours_last_48h": [
       {
         "hour_utc": "2026-12-17T09:00:00+00:00"
@@ -25,12 +25,6 @@
     ]
   },
   "recent": [
-    {
-      "observed_at_utc": "2026-12-16T22:00:25+00:00",
-      "temperature_c": 25.7,
-      "humidity_percent": null,
-      "dew_point_c": null
-    },
     {
       "observed_at_utc": "2026-12-16T23:00:24+00:00",
       "temperature_c": 25.7,
@@ -190,6 +184,12 @@
     {
       "observed_at_utc": "2026-12-17T22:00:22+00:00",
       "temperature_c": 26.9,
+      "humidity_percent": null,
+      "dew_point_c": null
+    },
+    {
+      "observed_at_utc": "2026-12-17T23:00:22+00:00",
+      "temperature_c": 26.7,
       "humidity_percent": null,
       "dew_point_c": null
     }
@@ -3091,6 +3091,20 @@
         "min": 45.8,
         "max": 45.8,
         "mean": 45.8
+      }
+    },
+    {
+      "hour_utc": "2026-12-17T23:00:00+00:00",
+      "samples": 1,
+      "temp_c": {
+        "min": 26.7,
+        "max": 26.7,
+        "mean": 26.7
+      },
+      "humidity_pct": {
+        "min": 43.2,
+        "max": 43.2,
+        "mean": 43.2
       }
     }
   ],
