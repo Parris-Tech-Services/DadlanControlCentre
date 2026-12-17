@@ -1,79 +1,79 @@
 {
  "schema": 1,
  "status": "available",
- "source_published_at_utc": "2026-12-17T03:19:49+00:00",
- "complete_hours_through_utc": "2026-12-17T03:00:00+00:00",
+ "source_published_at_utc": "2026-12-17T10:03:09+00:00",
+ "complete_hours_through_utc": "2026-12-17T10:00:00+00:00",
  "coverage_note": "Observed hourly buckets, not within-hour completeness. Means are sample-weighted from rounded published hourly means. No missing readings inferred.",
  "periods": {
   "daily": {
    "previous": {
-    "start_local": "2026-12-15T20:00:00+11:00",
-    "end_local": "2026-12-16T20:00:00+11:00",
+    "start_local": "2026-12-16T20:00:00+11:00",
+    "end_local": "2026-12-17T20:00:00+11:00",
     "complete_window": true,
     "expected_elapsed_hours": 24,
     "observed_hours": 24,
     "hour_coverage_percent": 100.0,
     "missing_elapsed_hours": 0,
     "primary": {
-     "samples": 597,
+     "samples": 575,
      "temp_c": {
-      "min": 25.68,
-      "max": 29.58,
-      "mean": 27.21
+      "min": 27.67,
+      "max": 35.78,
+      "mean": 31.28
      },
      "humidity_pct": {
-      "min": 36.12,
-      "max": 76.08,
-      "mean": 51.48
+      "min": 28.34,
+      "max": 66.28,
+      "mean": 41.03
      }
     },
     "combined": {
-     "samples": 597,
+     "samples": 575,
      "temp_c": {
-      "min": 25.68,
-      "max": 29.58,
-      "mean": 27.21
+      "min": 27.67,
+      "max": 35.78,
+      "mean": 31.28
      },
      "humidity_pct": {
-      "min": 36.12,
-      "max": 76.08,
-      "mean": 51.48
+      "min": 28.34,
+      "max": 66.28,
+      "mean": 41.03
      }
     },
     "backup_supplement_samples": 0
    },
    "current": {
-    "start_local": "2026-12-16T20:00:00+11:00",
-    "end_local": "2026-12-17T20:00:00+11:00",
+    "start_local": "2026-12-17T20:00:00+11:00",
+    "end_local": "2026-12-18T20:00:00+11:00",
     "complete_window": false,
-    "expected_elapsed_hours": 18,
-    "observed_hours": 18,
+    "expected_elapsed_hours": 1,
+    "observed_hours": 1,
     "hour_coverage_percent": 100.0,
     "missing_elapsed_hours": 0,
     "primary": {
-     "samples": 425,
+     "samples": 16,
      "temp_c": {
-      "min": 27.67,
-      "max": 34.45,
-      "mean": 30.18
+      "min": 32.08,
+      "max": 32.58,
+      "mean": 32.35
      },
      "humidity_pct": {
-      "min": 30.22,
-      "max": 66.28,
-      "mean": 44.64
+      "min": 28.2,
+      "max": 31.0,
+      "mean": 29.4
      }
     },
     "combined": {
-     "samples": 425,
+     "samples": 16,
      "temp_c": {
-      "min": 27.67,
-      "max": 34.45,
-      "mean": 30.18
+      "min": 32.08,
+      "max": 32.58,
+      "mean": 32.35
      },
      "humidity_pct": {
-      "min": 30.22,
-      "max": 66.28,
-      "mean": 44.64
+      "min": 28.2,
+      "max": 31.0,
+      "mean": 29.4
      }
     },
     "backup_supplement_samples": 0
@@ -120,34 +120,34 @@
     "start_local": "2026-12-13T18:00:00+11:00",
     "end_local": "2026-12-20T18:00:00+11:00",
     "complete_window": false,
-    "expected_elapsed_hours": 92,
-    "observed_hours": 92,
+    "expected_elapsed_hours": 99,
+    "observed_hours": 99,
     "hour_coverage_percent": 100.0,
     "missing_elapsed_hours": 0,
     "primary": {
-     "samples": 2216,
+     "samples": 2382,
      "temp_c": {
       "min": 24.91,
-      "max": 34.45,
-      "mean": 28.08
+      "max": 35.78,
+      "mean": 28.5
      },
      "humidity_pct": {
-      "min": 30.22,
+      "min": 28.2,
       "max": 79.69,
-      "mean": 50.75
+      "mean": 49.35
      }
     },
     "combined": {
-     "samples": 2216,
+     "samples": 2382,
      "temp_c": {
       "min": 24.91,
-      "max": 34.45,
-      "mean": 28.08
+      "max": 35.78,
+      "mean": 28.5
      },
      "humidity_pct": {
-      "min": 30.22,
+      "min": 28.2,
       "max": 79.69,
-      "mean": 50.75
+      "mean": 49.35
      }
     },
     "backup_supplement_samples": 0
@@ -178,34 +178,34 @@
     "start_local": "2026-12-01T00:00:00+11:00",
     "end_local": "2027-01-01T00:00:00+11:00",
     "complete_window": false,
-    "expected_elapsed_hours": 398,
-    "observed_hours": 355,
-    "hour_coverage_percent": 89.2,
+    "expected_elapsed_hours": 405,
+    "observed_hours": 362,
+    "hour_coverage_percent": 89.4,
     "missing_elapsed_hours": 43,
     "primary": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "combined": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "backup_supplement_samples": 0
@@ -236,34 +236,34 @@
     "start_local": "2026-12-01T00:00:00+11:00",
     "end_local": "2027-03-01T00:00:00+11:00",
     "complete_window": false,
-    "expected_elapsed_hours": 398,
-    "observed_hours": 355,
-    "hour_coverage_percent": 89.2,
+    "expected_elapsed_hours": 405,
+    "observed_hours": 362,
+    "hour_coverage_percent": 89.4,
     "missing_elapsed_hours": 43,
     "primary": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "combined": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "backup_supplement_samples": 0
@@ -294,34 +294,34 @@
     "start_local": "2026-01-01T00:00:00+11:00",
     "end_local": "2027-01-01T00:00:00+11:00",
     "complete_window": false,
-    "expected_elapsed_hours": 8414,
-    "observed_hours": 355,
-    "hour_coverage_percent": 4.2,
+    "expected_elapsed_hours": 8421,
+    "observed_hours": 362,
+    "hour_coverage_percent": 4.3,
     "missing_elapsed_hours": 8059,
     "primary": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "combined": {
-     "samples": 8528,
+     "samples": 8694,
      "temp_c": {
       "min": 21.57,
-      "max": 34.45,
-      "mean": 26.38
+      "max": 35.78,
+      "mean": 26.53
      },
      "humidity_pct": {
       "min": 19.86,
       "max": 79.69,
-      "mean": 48.8
+      "mean": 48.45
      }
     },
     "backup_supplement_samples": 0
