@@ -1,6 +1,6 @@
 # Inkbird canonical and compatibility addresses
 
-The canonical device app is https://dadlan-inkbird.vercel.app/ (project dadlan-inkbird). JoshHub remains the canonical super-app.
+The canonical human-facing device app is https://parris-climate-monitor.vercel.app/ (Parris Climate Monitor, part of Parris Home Lab). The legacy https://dadlan-inkbird.vercel.app/ remains a working compatibility alias on the same project; retain it for deployed collectors and API consumers. JoshHub remains the canonical super-app. Verified 17 December 2026: both aliases serve the rebranded dashboard and return HTTP 200 for office, bedroom, history and the Windows 1.0.2 manifest.
 
 The legacy claude-inkbird project is a compatibility redirect only. Its former raw-main proxy missed history and Fitbit routes. The reviewed config uses reversible temporary redirects to the existing canonical project, including paths and queries; no independent dashboard or duplicate API. Owner health sessions are established on the canonical origin, not transferred from an unrelated host. Preserve the original legacy deployment for rollback.
 

@@ -268,7 +268,7 @@ def compose_report(config, data):
 
 def report_subject(period, data):
     flag = " — LOW COVERAGE" if data["coverage_percent"] < LOW_COVERAGE_PERCENT else ""
-    return f"DadLAN Inkbird {period}{flag}"
+    return f"Parris Climate Monitor {period}{flag}"
 
 
 # --- Delivery ----------------------------------------------------------------

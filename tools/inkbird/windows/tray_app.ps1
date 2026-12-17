@@ -402,7 +402,7 @@ function Refresh-Data {
 Read-Settings
 
 $script:form = New-Object Windows.Forms.Form
-$script:form.Text = 'DadLAN Inkbird Monitor'
+$script:form.Text = 'Parris Climate Monitor'
 $script:form.Size = New-Object Drawing.Size(940, 785)
 $script:form.MinimumSize = New-Object Drawing.Size(800, 700)
 $script:form.StartPosition = 'CenterScreen'
@@ -454,16 +454,16 @@ New-Button 'I heard thunder / lightning' {
 } 190 | Out-Null
 New-Button 'Notification history' { Show-History } 165 | Out-Null
 New-Button 'Open JoshHub' { Open-Url 'https://joshhub-gold.vercel.app/monitoring/dubbo-iot' } 125 | Out-Null
-New-Button 'Open Inkbird' { Open-Url 'https://dadlan-inkbird.vercel.app/' } 120 | Out-Null
+New-Button 'Open Inkbird' { Open-Url 'https://parris-climate-monitor.vercel.app/' } 120 | Out-Null
 $outer.Controls.Add($buttons,0,2)
 
 $menu = New-Object Windows.Forms.ContextMenuStrip
 [void]$menu.Items.Add('Open Inkbird Monitor', $null, { $script:form.Show(); $script:form.WindowState='Normal'; $script:form.Activate() })
 [void]$menu.Items.Add('Open JoshHub Dubbo IoT', $null, { Open-Url 'https://joshhub-gold.vercel.app/monitoring/dubbo-iot' })
-[void]$menu.Items.Add('Open Inkbird dashboard', $null, { Open-Url 'https://dadlan-inkbird.vercel.app/' })
+[void]$menu.Items.Add('Open Inkbird dashboard', $null, { Open-Url 'https://parris-climate-monitor.vercel.app/' })
 [void]$menu.Items.Add('Exit monitor (collector keeps running)', $null, { $script:notify.Visible=$false; $script:timer.Stop(); $script:form.Close() })
 $script:notify = New-Object Windows.Forms.NotifyIcon
-$script:notify.Text = 'DadLAN Inkbird Monitor'
+$script:notify.Text = 'Parris Climate Monitor'
 $script:notify.Icon = Make-Icon 'GREY'
 $script:notify.ContextMenuStrip = $menu
 $script:notify.Visible = $true
