@@ -21,3 +21,11 @@
 {"metric":"temperature_c","ts":1797579389,"value":28.6}
 {"metric":"humidity_percent","ts":1797579389,"value":41.9}
 {"metric":"battery_percent","ts":1797579389,"value":95.0}
+{"metric":"temperature_c","ts":1797580494,"value":28.2}
+{"metric":"humidity_percent","ts":1797580495,"value":48.5}
+{"metric":"battery_percent","ts":1797580495,"value":96.0}
+{"metric":"temperature_c","ts":1797580784,"value":27.9}
+{"metric":"humidity_percent","ts":1797580784,"value":54.2}
+{"metric":"temperature_c","ts":1797580824,"value":27.8}
+{"metric":"humidity_percent","ts":1797580825,"value":51.2}
+{"metric":"battery_percent","ts":1797580825,"value":95.0}
