@@ -1,7 +1,7 @@
 {
-  "observed_at_utc": "2026-12-18T10:00:22+00:00",
-  "temperature_c": 24.3,
-  "humidity_percent": 62.9,
-  "dew_point_c": 16.78,
+  "observed_at_utc": "2026-12-18T10:36:46+00:00",
+  "temperature_c": 25.0,
+  "humidity_percent": 61.8,
+  "dew_point_c": 17.16,
   "battery_percent": 95.0
 }
