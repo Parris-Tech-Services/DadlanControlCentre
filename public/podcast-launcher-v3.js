@@ -186,6 +186,7 @@
   }
 
   launcher.addEventListener('click', openDock);
+  document.addEventListener('josh-podcast:ready', attemptExpand);
 
   document.addEventListener('josh-podcast:enabled-change', () => {
     setLauncherVisible();

@@ -7,12 +7,12 @@ const shell=fs.readFileSync(path.join(dir,fs.existsSync(dir+'/podcasts/career.js
 const tag=shell.match(/<script\s+src="\/?podcast-launcher-v3.js"[^>]*>/)[0].replace('/>','>')
 const p=await b.newPage({viewport:{width:360,height:740}}),errs=[]
 p.setDefaultTimeout(12000);p.on('pageerror',e=>errs.push(e.message))
-await p.route('**/*',r=>{
+await p.route('**/*',async r=>{
 const u=new URL(r.request().url())
 if(u.host!=='dock.test')return r.abort()
 if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<html><body>'+tag+'</script></body></html>'})
 if(u.pathname.endsWith('json')){
- const data=JSON.parse(fs.readFileSync(dir+u.pathname))
+ await new Promise(resolve=>setTimeout(resolve,400)); const data=JSON.parse(fs.readFileSync(dir+u.pathname))
  assert.equal(new Set(data.map(e=>e.id)).size,25)
  return r.fulfill({json:[null,{},data[0],...data]})
 }

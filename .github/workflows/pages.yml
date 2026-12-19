@@ -39,6 +39,10 @@ jobs:
           python -m py_compile tools/inkbird/setup_mac.py tools/inkbird/public_feed.py
           mkdir -p /tmp/inkbird-package/Inkbird-Mac live/inkbird
           cp tools/inkbird/*.py tools/inkbird/*.sh tools/inkbird/{Menu.swift,'Install Inkbird.command',README.md,requirements.txt} /tmp/inkbird-package/Inkbird-Mac/
+          # Web regressions require the source tree. Test them before staging the standalone Mac package.
+          python -m unittest discover -s tools/inkbird -p 'test_dashboard_bedroom.py'
+          python -m unittest discover -s tools/inkbird -p 'test_deploy_site.py'
+          rm /tmp/inkbird-package/Inkbird-Mac/{test_dashboard_bedroom,test_deploy_site,browser_regression,deploy_site,verify_reports}.py
           # Run the actual packaged self-test before publishing (BLE fixtures skip without dependencies).
           (cd /tmp/inkbird-package/Inkbird-Mac && python collector.py self-test)
           chmod +x '/tmp/inkbird-package/Inkbird-Mac/Install Inkbird.command'

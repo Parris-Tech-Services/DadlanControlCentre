@@ -194,7 +194,7 @@ class ReportTests(TempRoot):
 
     def test_subject_flags_low_coverage(self):
         self.assertTrue(collector.report_subject("daily-x", {"coverage_percent": 40}).endswith("LOW COVERAGE"))
-        self.assertEqual(collector.report_subject("daily-x", {"coverage_percent": 99}), "DadLAN Inkbird daily-x")
+        self.assertEqual(collector.report_subject("daily-x", {"coverage_percent": 99}), "Parris Climate Monitor daily-x")
 
 
 class AiTests(unittest.TestCase):

@@ -179,6 +179,7 @@
 
   const $ = (id) => dock.querySelector('#' + id);
   const main = $('jpd-main');
+  main.disabled = true;
   const toggle = $('jpd-toggle');
   const close = $('jpd-close');
   const select = $('jpd-topic');
@@ -430,5 +431,6 @@
     render(current());
     refreshVisibility();
     mountSettings();
+    document.dispatchEvent(new Event("josh-podcast:ready"));
   });
 })(typeof window !== 'undefined' ? window : globalThis);
