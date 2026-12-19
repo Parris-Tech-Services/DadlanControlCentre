@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d2c"><title>Parris Climate Monitor • Room climate</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1521;--panel:#152538;--border:#2a4055;--ink:#f1f7fb;--muted:#a3b9ca;--temp:#ffc07d;--rh:#69d9e6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#17364a 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 48px}header,.toolbar,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{letter-spacing:.15em;text-transform:uppercase;color:var(--rh);font-size:11px;font-weight:700}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:5px 0 0;line-height:1.1}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0;color:var(--muted)}a{color:var(--rh)}button,select{background:#1b3348;color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;min-height:44px}button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--rh);outline-offset:3px}button[aria-pressed=true]{background:var(--rh);color:#10232e;border-color:var(--rh);font-weight:700}.pill{border:1px solid var(--border);border-radius:30px;padding:8px 13px;color:var(--muted)}.pill.live{color:#a7f3c3;border-color:#408060}.pill.stale{color:#ffd398;border-color:#99703d}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.card,section{background:linear-gradient(140deg,#172a3c,#112032);border:1px solid var(--border);border-radius:18px;padding:20px}.card .label{color:var(--muted);font-size:13px}.value{font-size:clamp(25px,4.2vw,43px);font-weight:650;letter-spacing:-.045em;white-space:nowrap;line-height:1.35;font-variant-numeric:tabular-nums}.unit{font-size:16px;color:var(--muted);letter-spacing:0}.temp{color:var(--temp)}.rh{color:var(--rh)}small{color:var(--muted)}.toolbar{margin:20px 0}.seg{display:flex;gap:6px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{margin-bottom:14px;min-width:0}.chart{width:100%;display:block;aspect-ratio:2/1;min-height:180px}svg text{font-family:system-ui;fill:var(--muted);font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--border);padding-top:12px}.stats strong{display:block;font-size:21px}.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}th{position:sticky;top:0;background:#152538;color:var(--muted);font-size:12px}footer{color:var(--muted);font-size:13px}#error{color:#ffd398}#insight{color:var(--ink)}@media(max-width:700px){svg text{font-size:17px}.table-scroll{margin:0 -4px}main{padding:20px 14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,section{padding:14px}.charts{grid-template-columns:1fr}.value{font-size:32px}.toolbar{align-items:flex-start}.chart{min-height:160px}}@media(prefers-reduced-motion:no-preference){.card{transition:background .2s}} 
+input[type=number]{min-height:44px;max-width:100%;width:10rem;background:#1b3348;color:#fff;border:1px solid #567;border-radius:8px;padding:10px;font:inherit}.stats strong{overflow-wrap:anywhere}#roomFiles{max-width:100%;font:inherit}#roomRows td:first-child{white-space:normal;overflow-wrap:anywhere;max-width:16rem}.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.room-panel{min-width:0;margin:0;padding:16px;border-top:3px solid var(--temp)}.room-panel.bedroom{border-top-color:var(--rh)}.room-panel h2{font-size:20px;margin:0}.room-panel .value{font-size:clamp(23px,5vw,40px)}.room-panel .room-readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.room-panel .pill{display:inline-block;font-size:12px;padding:3px 9px;margin-top:8px}.room-panel p{font-size:12px;overflow-wrap:anywhere}.room-panel .label{font-size:12px;color:var(--muted)}.room-panel .bed-value{color:var(--rh)}.room-panel .office-value{color:var(--temp)}.room-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0}.office-detail{margin:12px 0}.office-detail .value{font-size:24px}@media(max-width:700px){.room-panel{padding:12px}.room-panel h2{font-size:17px}.room-panel .room-readings{grid-template-columns:1fr;gap:8px}.room-panel .value{font-size:clamp(22px,6.8vw,32px)}.room-panel .pill{font-size:11px}.room-panel .label{font-size:11px}}@media(max-width:310px){.room-grid{grid-template-columns:1fr}}</style></head><body><main><header><div><div class="eyebrow">Parris Home Lab · Parris Climate Monitor</div><h1>Room climate</h1><p>Office IBS-TH2 Plus · Kids' bedroom IBS-TH3-WIFI · Sydney time</p></div></header>
+<div class="room-grid" id="room-overview">
+<section class="room-panel"><h2 id="officeTitle">Office</h2><small id="officeModel">IBS-TH2 Plus · Bluetooth</small><div id="state" class="pill" role="status">Connecting…</div><div class="room-readings"><div><div class="label">Temperature</div><div class="value office-value" id="temp">—</div></div><div><div class="label">Humidity</div><div class="value office-value" id="rh">—</div></div></div><p id="last">Waiting for office sensor.</p></section>
+<section class="room-panel bedroom"><h2>Kids' bedroom</h2><small>IBS-TH3-WIFI · Wi-Fi</small><div id="bedroomState" class="pill" role="status">Connecting…</div><div class="room-readings"><div><div class="label">Temperature</div><div class="value bed-value" id="bedroomTemp">—</div></div><div><div class="label">Humidity</div><div class="value bed-value" id="bedroomRh">—</div></div></div><p id="bedroomLast">Waiting for bedroom sensor.</p></section>
+</div><p id="error" role="alert"></p>
+<div class="cards office-detail"><div class="card"><div class="label">Office dew point</div><div class="value" id="dew">—</div><small>Calculated from latest</small></div><div class="card"><div class="label">Office vapour pressure deficit</div><div class="value" id="vpd">—</div><small>Calculated from latest</small></div></div>
+<div class="toolbar"><div class="seg" aria-label="History range"><button data-hours="24" aria-pressed="true">24h</button><button data-hours="168" aria-pressed="false">7 days</button><button data-hours="720" aria-pressed="false">30 days</button></div><div><button id="refresh">↻ Refresh</button> <button id="csv" disabled>Export CSV</button> <button id="import">Open full CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden> <button id="live" hidden>Return to live</button></div></div>
+<div class="room-legend" id="chartLegend"><span style="color:var(--temp)">● Office</span><span style="color:var(--rh)">● Kids’ bedroom</span><span>Hourly measured values · gaps left blank</span></div><div class="charts"><section><div class="between"><h2>Room temperature comparison</h2><small>°C</small></div><svg class="chart" id="tc" viewBox="0 0 520 260" role="img" aria-label="Office and kids’ bedroom hourly temperature mean and range"></svg><div class="stats" id="ts"></div></section><section><div class="between"><h2>Room humidity comparison</h2><small>% RH</small></div><svg class="chart" id="hc" viewBox="0 0 520 260" role="img" aria-label="Office and kids’ bedroom hourly humidity mean and range"></svg><div class="stats" id="hs"></div></section></div>
+<section id="history-recovery"><h2>Recover missing office readings</h2><details><summary>Recover sensor history</summary><p>On the collector iMac, export the office IBS-TH2 Plus history from Engbird (Diagram → clock → export CSV), transfer the CSV to the Mac, and select <strong>Recover sensor history…</strong> in its Inkbird menu bar. Confirm the sensor and probe. The local collector keeps a database backup, skips existing readings and republishes recovered measurements via the existing feed. This web page cannot directly access the remote Mac Bluetooth radio or database. The existing feed covers the last 30 days; older restored data remains in the private Mac database.</p><p><a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/blob/main/tools/inkbird/RECOVERY_ACCEPTANCE.md">Collector recovery setup and verification</a> · <a href="https://community.inkbird.com/t/q-a-how-to-export-engbird-data/163">Engbird export instructions</a></p></details></section><section><h2>Office climate summary</h2><p id="insight">Waiting for measurements.</p><small id="coverage"></small></section>
+<section><h2>Office daily &amp; weekly reports</h2><div class="charts"><div><strong>Past 24 hours</strong><p id="daily">Waiting for data.</p></div><div><strong>Past seven days</strong><p id="weekly">Waiting for data.</p></div></div><small>Statistical reports, updated with the feed. These are not AI-generated.</small></section><section><div class="between"><h2>Office reading history</h2><small id="count">0 samples</small></div><div class="scroll"><div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table><thead><tr><th id="timeheading">Hour (Sydney)</th><th>Samples</th><th>Temp min / mean / max</th><th>RH min / mean / max</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+
+<section><h2>Thunderstorm monitoring</h2><p><a href="https://joshhub-gold.vercel.app/monitoring/dubbo-iot#lightning">Open Dubbo lightning, map and reconnection guidance in JoshHub</a>.</p></section><section id="collectors"><h2>Collectors &amp; failover</h2><p id="transport" role="status"></p><p id="provenance"></p><div class="stats"><div><small>Active collector</small><strong id="colActive">—</strong></div><div><small>Last successful reading</small><strong id="colReading">—</strong></div><div><small>Last backup sync</small><strong id="colSync">—</strong></div></div>
+<div class="scroll"><table aria-label="Collector availability"><thead><tr><th>Collector</th><th>Status</th><th>Last reading</th><th>Battery</th><th>Signal</th><th>Buffered</th><th>Version</th></tr></thead><tbody id="colRows"><tr><td colspan="7">Loading collector status.</td></tr></tbody></table></div>
+<h2 style="margin-top:18px">Failover &amp; failback history</h2><div class="scroll"><table aria-label="Failover history"><thead><tr><th>When (Sydney)</th><th>Collector</th><th>Event</th><th>Detail</th></tr></thead><tbody id="colEvents"><tr><td colspan="4">No events recorded yet.</td></tr></tbody></table></div>
+<h2 style="margin-top:18px">Data gaps · last 30 days</h2><div class="scroll"><table aria-label="Data gaps"><thead><tr><th>From (Sydney)</th><th>To (Sydney)</th><th>Duration</th></tr></thead><tbody id="colGaps"><tr><td colspan="3">Loading.</td></tr></tbody></table></div>
+<small id="colNote">The iMac is the primary collector; the ThinkPad takes over after 20 minutes of silence and hands back once the iMac reports again. Gaps are real: missing readings are never filled in. The iMac does not yet report its software version, signal strength or laptop-style battery.</small></section>
+<section id="continuity"><h2>Recording continuity · last 24 hours</h2><p>Compare the actual iMac and ThinkPad measurements, including sub-hour outages. This is coverage of received observations, not a mains-power or lightning-safety indicator.</p><div class="stats"><div><small>iMac occupied 5-minute slots</small><strong id="primarySlots">—</strong></div><div><small>Slots recovered by ThinkPad</small><strong id="recoveredSlots">—</strong></div><div><small>Slots without received data</small><strong id="emptySlots">—</strong></div></div><p id="continuityState" role="status">Waiting for collector feeds.</p><div id="continuityStrip" role="img" aria-label="Recording continuity timeline" style="display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:2px;margin:12px 0"></div><p><span style="color:#a7f3c3">■ iMac</span> · <span style="color:#7dd3fc">■ ThinkPad only</span> · <span style="color:#facc75">■ No received data</span> · <span style="color:#a3b9ca">■ Unknown</span></p><h3>iMac gaps of 10 minutes or longer</h3><div class="scroll"><table><thead><tr><th>Last iMac reading</th><th>Next iMac reading</th><th>Elapsed</th><th>Backup readings inside gap</th><th>Longest remaining interval</th><th>Expected iMac slots missed*</th></tr></thead><tbody id="continuityGaps"></tbody></table></div><p id="continuityDetail"></p><small>*Estimate using the current two-minute iMac schedule; shown only for gaps aligned to the two-minute cadence. A backup observation is a real separate reading, not an exact replacement for every missed iMac sample. The timeline covers 288 completed five-minute intervals; unreceived history is not proof that a local device failed to record. No values are interpolated.</small></section><section id="healthcheck"><h2>Collector health</h2><div class="stats"><div><small>Battery</small><strong id="battery">—</strong></div><div><small>Freshness</small><strong id="freshness">—</strong></div><div><small>Recent coverage</small><strong id="coverage10">—</strong></div></div><p id="healthnote">Awaiting live data.</p><small>Coverage uses occupied 10-minute slots in the last 24 hours, independent of the old and new sampling rates. This is time coverage, not expected sample completeness.</small></section>
+<section><h2>Office vs outdoor conditions</h2><div class="stats"><div><small>Outdoor model</small><strong id="outtemp">—</strong></div><div><small>Indoor minus outdoor</small><strong id="delta">—</strong></div><div><small>Indoor absolute humidity</small><strong id="absolute">—</strong></div></div><p id="weatheradvice">Waiting for weather model data.</p><p id="warming">Waiting for recent measurements.</p><small>Dubbo city-centre Open-Meteo model estimates; not a local outdoor sensor. A cooler outside temperature can favour cooling, but security, smoke, weather and ventilation needs also matter. <a href="https://open-meteo.com/">Weather source</a></small></section>
+<section><h2>Office heatmap · last 7 local dates</h2><div class="scroll"><table id="heatmap" aria-label="Hourly mean temperature by local date and hour"></table></div><small>Each cell shows measured hourly mean °C. A dash means missing; repeated daylight-saving hours are sample-weighted.</small></section>
+<section><h2>Kids’ bedroom heatmap · last 7 local dates</h2><div class="scroll"><table id="bedroomHeatmap" aria-label="Kids’ bedroom hourly mean temperature by local date and hour"></table></div><small id="bedroomHeatmapNote">Loading measured bedroom history…</small></section>
+<section><h2>Historical archive</h2><div class="stats"><div><small>Stored hourly buckets</small><strong id="archivecount">—</strong></div><div><small>30-day mean</small><strong id="monthmean">—</strong></div><div><small>365-day mean</small><strong id="yearmean">—</strong></div></div><p id="archivestatus">Loading existing climate history.</p><div class="scroll"><table><thead><tr><th>Month (Sydney)</th><th>Hours</th><th>Samples</th><th>Mean °C</th><th>Mean % RH</th></tr></thead><tbody id="monthly"></tbody></table></div><small>Archive contains only actually received hourly aggregates; incomplete periods are not extrapolated.</small> · <a href="/history.json">Archive JSON</a></section>
+<section><h2>Condensation &amp; unusual changes</h2><div class="stats"><div><small>Condensation threshold</small><strong id="condthreshold">—</strong></div><div><small>30-minute change</small><strong id="change30">—</strong></div><div><small>Surface comparison</small><strong id="surfacestate">—</strong></div></div><label for="surface">Measured surface temperature (°C, optional)</label> <input id="surface" type="number" min="-40" max="100" step="0.1" placeholder="Enter measurement" style="max-width:100%;background:#1b3348;color:#fff;border:1px solid #567;border-radius:8px;padding:10px;font:inherit"><p id="condnote">Enter a measured window or wall surface temperature to compare with dew point.</p><p id="anomaly" role="status">Waiting for recent data.</p><small>Condensation is possible at or below dew point; this is not a measured surface temperature or a mould prediction. A change of at least 2°C over approximately 30 minutes is flagged as a fixed screening threshold, not a diagnosis.</small></section>
+<section><h2>Seasonal trends</h2><div class="scroll"><table><thead><tr><th>Australian season</th><th>Measured hours</th><th>Samples</th><th>Mean °C</th><th>Mean RH</th></tr></thead><tbody id="seasons"></tbody></table></div><p id="seasonnote">Only recorded hours are included; partial seasons are not extrapolated.</p><small>Summer: December–February; autumn: March–May; winter: June–August; spring: September–November.</small></section>
+<section><h2>Connected health &amp; device tools</h2><p>Office climate is not bedroom exposure. Compare with daytime activity and personal trends only, without implying causation.</p><a href="/api/google-health/dashboard">Private HealthLens graphs</a> · <a href="https://github.com/Parris-Tech-Services/DadlanControlCentre/tree/main/tools/inkbird">Parris Climate Monitor collector &amp; maintenance</a></section><section><h2>Climate baseline &amp; data quality</h2><div class="toolbar"><label for="baselineRange">Compare period</label><select id="baselineRange"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select><label for="target">Warm-hour threshold (°C)</label><input id="target" type="number" value="28" min="0" max="50" step="0.5"></div><div class="stats"><div><small>Median hourly temperature</small><strong id="medianTemp">—</strong></div><div><small>10th–90th percentile</small><strong id="percentileTemp">—</strong></div><div><small>Change vs preceding period</small><strong id="periodDelta">—</strong></div></div><p id="periodCoverage"></p><p id="warmHours"></p><p id="baselineAnomaly"></p><p id="gapSummary"></p><div class="scroll"><table><thead><tr><th>Missing interval (Sydney)</th><th>Hours</th></tr></thead><tbody id="gapRows"></tbody></table></div><small>Percentiles describe hourly means, not individual samples. Comparisons require at least 75% of both equal-duration periods. Missing buckets do not imply sensor failure; current incomplete hour excluded. Threshold is a personal setting, not a health recommendation.</small></section><section id="rooms"><h2>Multi-room comparison</h2><p>The <strong>kids' bedroom</strong> sensor reports to its own feed and its own archive; the office sensor keeps its own. Observations are never merged across rooms by timestamp. The kids' bedroom is not your sleeping environment, so it is an indirect measure of the house rather than personal exposure.</p><p id="bedroomNote" role="status">Waiting for the kids' bedroom feed.</p><p>Optionally load a room history CSV to compare exports. Imported files stay in this browser; they are not uploaded.</p><p><label><input type="checkbox" id="roomOffice" checked> Include existing live office history (IBS-TH2 Plus)</label></p><label for="roomFiles">Choose a room history CSV to compare (optional)</label><p><input id="roomFiles" type="file" accept=".csv,text/csv" multiple> <button id="clearRooms">Clear files</button></p><p><label for="roomRange">Period ending at the latest selected observation</label> <select id="roomRange"><option value="24">24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></p><p id="roomStatus" role="status">No measured room hours yet.</p><div class="scroll"><table><thead><tr><th>Room</th><th>Observed hours</th><th>Shared hours</th><th>Mean °C · shared</th><th>Mean RH · shared</th></tr></thead><tbody id="roomRows"></tbody></table></div><p id="roomCompare"></p><small>Only hours present in every selected room are compared. Means are calculated from each room's observations within each common hour, then equally weighted across those hours. Missing periods are not filled. CSV file names are labels, not verified device identities; the two live feeds are separate collectors.</small></section><footer><p>Measurements collected every 2 minutes; public feed typically updates every 5 minutes. The feed retains 30 days of hourly aggregates and up to 24 hours of individual readings. All live charts show measured hourly values; missing hours are left blank. Open full CSV to view the original samples privately in this browser. No credentials are needed.</p><a href="/feed.json">AI-readable JSON</a> · <a href="/setup">Mac setup</a> · <a href="https://gist.github.com/joshualparris/e760b682317bb81cde09091f065a358f">Source Gist</a></footer>
+</main><script>
+"use strict";
+const RAW="https://gist.githubusercontent.com/joshualparris/e760b682317bb81cde09091f065a358f/raw/inkbird.json";
+const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):"—", date=t=>new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(t));
+let data=null, hours=24,busy=false,localMode=false,roomInputs=[],roomLoadVersion=0;
+const validGroup=g=>g&&["min","mean","max"].every(k=>Number.isFinite(g[k]))&&g.min<=g.mean&&g.mean<=g.max;
+function rows(range=hours){const cutoff=Date.now()-range*3600000;return (localMode?(data?.hours||[]):combinedHours()).filter(r=>Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)>=cutoff&&Date.parse(r.hour_utc)<=Date.now()&&Number.isInteger(r.samples)&&r.samples>0&&validGroup(r.temp_c)&&validGroup(r.humidity_pct)).sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc))}
+function stats(rs,key){if(!rs.length)return null;const n=rs.reduce((s,r)=>s+r.samples,0);return {min:Math.min(...rs.map(r=>r[key].min)),max:Math.max(...rs.map(r=>r[key].max)),mean:rs.reduce((s,r)=>s+r[key].mean*r.samples,0)/n,n}}
+function node(tag,attrs={},value){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(value!==undefined)el.textContent=value;return el}
+function niceStep(raw){const mag=10**Math.floor(Math.log10(raw));return [1,2,5,10].map(m=>m*mag).find(s=>s>=raw)}
+function graph(id,rs,key,color,secondary=[]){const svg=$(id);svg.replaceChildren();if(!rs.length&&!secondary.length){svg.append(node("text",{x:260,y:130,"text-anchor":"middle"},"No measured hours in this range"));return}const st=stats([...rs,...secondary],key), pad=Math.max((st.max-st.min)*.12,key==="temp_c"?1:3),step=niceStep((st.max-st.min+2*pad)/4),lo=Math.floor((st.min-pad)/step)*step,hi=Math.ceil((st.max+pad)/step)*step,start=Date.now()-hours*3600000,end=Date.now(),x=t=>49+(t-start)/(end-start)*452,y=v=>218-(v-lo)/(hi-lo)*191;
+for(let v=lo;v<=hi+step/2;v+=step){const yy=y(v);svg.append(node("line",{x1:49,x2:501,y1:yy,y2:yy,stroke:"#2b4257","stroke-dasharray":"3 5"}),node("text",{x:42,y:yy+4,"text-anchor":"end"},fmt(v,step<1?1:0)))}
+for(let i=0;i<=3;i++){const t=start+(end-start)*i/3;svg.append(node("text",{x:x(t),y:245,"text-anchor":i===0?"start":i===3?"end":"middle"},new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",...(hours===24?{hour:"numeric"}:{day:"numeric",month:"short"})}).format(new Date(t))))}
+for(const [series,ink,name] of [[rs,color,localMode?"Private CSV":"Office"],[secondary,"#69d9e6","Kids’ bedroom"]]){let prev=null;for(const r of series){const t=Date.parse(r.hour_utc),g=r[key],xx=x(t);svg.append(node("line",{x1:xx,x2:xx,y1:y(g.min),y2:y(g.max),stroke:ink,"stroke-opacity":.48,"stroke-width":Math.max(1,Math.min(9,350/hours)),"stroke-linecap":"round"}));if(prev&&t-prev.t<=(localMode?300000:3600000))svg.append(node("line",{x1:x(prev.t),x2:xx,y1:y(prev.g.mean),y2:y(g.mean),stroke:ink,"stroke-width":2.2}));const point=node("circle",{cx:xx,cy:y(g.mean),r:series.length>150?1.5:3,fill:ink});point.append(node("title",{},name+" · "+date(t)+" · "+fmt(g.mean)+" · "+r.samples+" samples"));svg.append(point);prev={t,g}}}
+}
+function statBox(id,s){const el=$(id);el.replaceChildren();for(const k of ["min","mean","max"]){const div=document.createElement("div"), label=document.createElement("small"),value=document.createElement("strong");label.textContent=k==="mean"?"Weighted mean":k==="min"?"Minimum":"Maximum";value.textContent=fmt(s?.[k]);div.append(label,value);el.append(div)}}
+function render(){if(!data)return;$("officeTitle").textContent=localMode?"Private CSV preview":"Office";$("officeModel").textContent=localMode?"Imported file · not live":"IBS-TH2 Plus · Bluetooth";try{renderCollectors()}catch(e){}const latest=data.latest, age=latest?Math.max(0,Math.floor((Date.now()-Date.parse(latest.observed_at_utc))/60000)):Infinity, state=$("state");state.className="pill "+(age<=15?"live":"stale");state.textContent=localMode?"● Private CSV preview":age<=15?"● Recent data":"◉ Stale / no recent data";if(latest&&Number.isFinite(latest.temperature_c)&&Number.isFinite(latest.humidity_percent)){let t=latest.temperature_c,h=latest.humidity_percent;$("temp").textContent=fmt(t,2)+" °C";$("rh").textContent=fmt(h,2)+" %";const a=17.62,b=243.12,g=Math.log(h/100)+a*t/(b+t);$("dew").textContent=h>0?fmt(b*g/(a-g))+" °C":"—";$("vpd").textContent=fmt(.6108*Math.exp(17.27*t/(t+237.3))*(1-h/100),2)+" kPa";$("last").textContent="Observed "+date(latest.observed_at_utc)+" · "+age+" min ago"+(latest.source==="thinkpad"?" · ThinkPad backup":data.published_at_utc?" · Published "+date(data.published_at_utc):"");}else{$("last").textContent="No individual latest reading supplied by this feed."}
+const rs=rows(),ts=stats(rs,"temp_c"),hs=stats(rs,"humidity_pct");$("timeheading").textContent=localMode?"Sample (Sydney)":"Hour (Sydney)";for(const [id,range] of [["daily",24],["weekly",168]]){const report=rows(range),t=stats(report,"temp_c"),h=stats(report,"humidity_pct");$(id).textContent=t? t.n+" samples · "+fmt(t.mean)+" °C mean ("+fmt(t.min)+"–"+fmt(t.max)+") · "+fmt(h.mean)+"% RH mean ("+fmt(h.min)+"–"+fmt(h.max)+"). Approx. "+Math.min(100,Math.round(report.length/range*100))+"% occupied hourly buckets.":"No measurements in this period.";}renderRoomCharts();statBox("ts",ts);statBox("hs",hs);$("count").textContent=(ts?.n||0)+" samples across "+rs.length+(localMode?" individual entries":" hours");$("coverage").textContent="Selected window: "+hours+" hours · "+rs.length+(localMode?" individual readings available. Missing samples are not treated as zero.":" hourly buckets available. Missing hours are not treated as zero.");$("insight").textContent=ts?"Temperature ranged from "+fmt(ts.min)+" to "+fmt(ts.max)+" °C, with a sample-weighted mean of "+fmt(ts.mean)+" °C. Relative humidity ranged from "+fmt(hs.min)+" to "+fmt(hs.max)+"%.":"No measured data in the selected window.";$("rows").replaceChildren(...rs.slice().reverse().map(r=>{const tr=document.createElement("tr");for(const s of [date(r.hour_utc),r.samples,[r.temp_c.min,r.temp_c.mean,r.temp_c.max].map(v=>fmt(v)).join(" / "),[r.humidity_pct.min,r.humidity_pct.mean,r.humidity_pct.max].map(v=>fmt(v)).join(" / ")]){const td=document.createElement("td");td.textContent=s;tr.append(td)}return tr}));$("csv").disabled=!rs.length}
+const BEDROOM_URL="/bedroom.json";
+let bedroom=null;
+function bedroomRoom(feed,now){
+ const buckets=new Map();let newest=-Infinity;
+ for(const r of (feed?.hours||[])){
+  const ts=Date.parse(r.hour_utc),t=r.temp_c?.mean,h=r.humidity_pct?.mean;
+  if(!Number.isFinite(ts)||ts%3600000!==0||ts+3600000>now||!Number.isInteger(r.samples)||r.samples<1||!Number.isFinite(t)||t< -50||t>100||!Number.isFinite(h)||h<0||h>100)continue;
+  buckets.set(ts,{n:1,t,h});newest=Math.max(newest,ts);
+ }
+ return {name:"Kids' bedroom · live feed",newest,buckets};
+}
+async function loadBedroom(){
+ try{const r=await fetch(BEDROOM_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!Array.isArray(j.hours))throw Error("Unexpected bedroom feed");if(!bedroom||!(Date.parse(j.latest?.observed_at_utc)<Date.parse(bedroom.latest?.observed_at_utc)))bedroom=j}catch{}
+ renderBedroom();renderRooms();
+}
+function renderRoomCharts(){const primary=data?rows():[],now=Date.now(),secondary=localMode?[]:(bedroom?.hours||[]).filter(r=>Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)>=now-hours*3600000&&Date.parse(r.hour_utc)<=now&&Number.isInteger(r.samples)&&r.samples>0&&validGroup(r.temp_c)&&validGroup(r.humidity_pct)).sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc));$("chartLegend").hidden=localMode;graph("tc",primary,"temp_c","#ffc07d",secondary);graph("hc",primary,"humidity_pct","#ffc07d",secondary);}
+function renderBedroom(){
+ const latest=bedroom?.latest,at=latest?Date.parse(latest.observed_at_utc):NaN,gaps=Array.isArray(bedroom?.status?.gap_hours_last_48h)?bedroom.status.gap_hours_last_48h.length:null;
+ $("bedroomTemp").textContent=Number.isFinite(latest?.temperature_c)?fmt(latest.temperature_c)+" °C":"—";
+ $("bedroomRh").textContent=Number.isFinite(latest?.humidity_percent)?fmt(latest.humidity_percent)+" %":"—";
+ const age=(Date.now()-at)/60000, fresh=!!bedroom&&Number.isFinite(age)&&age>=0&&age<=60&&!bedroom.status?.stale;
+ $("bedroomState").textContent=!bedroom?"Unavailable":fresh?"● Recent data":"◉ Stale / no recent data";
+ $("bedroomState").className="pill "+(fresh?"live":"stale");
+ $("bedroomLast").textContent=Number.isFinite(at)?"Observed "+date(at)+" · "+Math.max(0,Math.floor(age))+" min ago"+(Number.isFinite(latest?.battery_percent)?" · Battery "+fmt(latest.battery_percent,0)+"%":""):"No bedroom reading available.";
+ renderRoomCharts();renderBedroomHeatmap();
+ $("bedroomNote").textContent=!bedroom?"No kids' bedroom feed published yet. Nothing is shown rather than a guess.":
+  "Kids' bedroom last measured "+date(at)+" ("+ageText(ageMin(at))+"). "+(Number.isFinite(latest?.battery_percent)?"Battery "+fmt(latest.battery_percent)+"%. ":"Battery not reported. ")+(gaps===null?"":"Hours without a bedroom reading in the last 48 hours: "+gaps+". ")+"Source: the vendor cloud's own timestamped report log, collected independently of the office sensor.";
+}
+function bestOffice(sources){
+ const stamp=f=>Date.parse(f?.latest?.observed_at_utc);
+ const valid=sources.filter(f=>f&&stamp(f)<=Date.now()+120000&&Number.isFinite(f.latest.temperature_c)&&Number.isFinite(f.latest.humidity_percent));
+ if(!valid.length)return null;
+ if(continuityPrimary&&stamp(continuityPrimary)>Date.now()-86400000)valid.push(continuityPrimary);
+ valid.sort((a,b)=>stamp(b)-stamp(a));
+ const hours=new Map(),recent=new Map();
+ for(const feed of valid){
+  for(const row of feed.hours){
+   const t=Date.parse(row?.hour_utc);
+   if(t<=Date.now()&&Number.isInteger(row.samples)&&row.samples>(hours.get(t)?.samples||0)&&validGroup(row.temp_c)&&validGroup(row.humidity_pct))hours.set(t,row);
+  }
+  for(const row of feed.recent||[]){
+   const t=Date.parse(row?.observed_at_utc);
+   if(t>=Date.now()-86400000&&t<=Date.now()+120000&&!recent.has(t)&&Number.isFinite(row.temperature_c)&&Number.isFinite(row.humidity_percent))recent.set(t,row);
+  }
+ }
+ const ordered=m=>[...m.keys()].sort((a,b)=>a-b).map(t=>m.get(t));
+ const direct=valid.find(f=>f.collectors);
+ const github=valid.find(f=>!f.collectors);
+ return {...valid[0],collectors:direct?.collectors,github_upload:github?.published_at_utc||direct?.github_upload,hours:ordered(hours),recent:ordered(recent)};
+}
+async function refresh(){if(busy||localMode)return;busy=true;$("refresh").disabled=true;try{const sources=await Promise.all(["/feed.json",RAW,"https://dadlan-office-ingest.parris-neathaustralia.workers.dev/feed.json"].map(async url=>{
+ try{
+  const response=await fetch(url+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(8500)});
+  if(!response.ok)return null;
+  const feed=await response.json();
+  if(url.includes("workers.dev")){
+   feed.transport="cloudflare";
+   for(const row of [feed.latest,...feed.recent].filter(Boolean))if(row.collector==="thinkpad")row.source="thinkpad";
+  }
+  return Array.isArray(feed.hours)&&Array.isArray(feed.recent??[])?feed:null;
+ }catch{return null}
+}));
+let candidate=bestOffice(sources);
+continuityPrimaryFetched=!!candidate&&candidate.primary_available!==false;if(candidate)continuityPrimary=candidate;await loadBackup();if(!candidate&&!backup)throw Error("Could not reach the sensor feeds");candidate=withBackup(candidate||{hours:[]});if(localMode)return;data=candidate;$("error").textContent="";render()}catch(e){$("error").textContent="Feed unavailable. "+(data?"Showing last received data.":"No live values loaded.");if(data)render();else $("state").textContent="◉ Unavailable"}finally{busy=false;$("refresh").disabled=false}}
+document.querySelectorAll("[data-hours]").forEach(b=>b.addEventListener("click",()=>{hours=Number(b.dataset.hours);document.querySelectorAll("[data-hours]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render()}));$("refresh").addEventListener("click",()=>{refresh();loadBedroom()});$("import").addEventListener("click",()=>$("file").click());$("live").addEventListener("click",()=>{localMode=false;data=null;$("live").hidden=true;$("file").value="";refresh()});$("file").addEventListener("change",async()=>{try{const file=$("file").files[0];if(!file)return;if(file.size>20*1024*1024)throw Error("CSV too large (20 MB limit)");const lines=(await file.text()).trim().split(/\r?\n/),header=lines.shift().split(",");const i=header.indexOf("timestamp"),t=header.indexOf("temperature_c"),h=header.indexOf("humidity_percent");if([i,t,h].some(x=>x<0))throw Error("Expected the Mac collector history.csv");const byTime=new Map();for(const line of lines){const cols=line.split(","),time=Date.parse(cols[i]),temp=Number(cols[t]),rh=Number(cols[h]);if(!cols[t]||!cols[h]||!Number.isFinite(time)||!Number.isFinite(temp)||!Number.isFinite(rh)||rh<0||rh>100)continue;const stamp=new Date(time).toISOString();byTime.set(time,{hour_utc:stamp,samples:1,temp_c:{min:temp,mean:temp,max:temp},humidity_pct:{min:rh,mean:rh,max:rh}})}const readings=[...byTime.values()].sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc));if(!readings.length)throw Error("No valid samples");const last=readings[readings.length-1];localMode=true;data={latest:{observed_at_utc:last.hour_utc,temperature_c:last.temp_c.mean,humidity_percent:last.humidity_pct.mean},hours:readings};$("live").hidden=false;$("error").textContent="Private file opened in this browser only; it is not uploaded. Choose Return to live to resume automatic updates.";render()}catch(e){$("error").textContent=e.message}});$("csv").addEventListener("click",()=>{const lines=["hour_utc,samples,temp_min_c,temp_mean_c,temp_max_c,humidity_min_pct,humidity_mean_pct,humidity_max_pct",...rows().map(r=>[r.hour_utc,r.samples,r.temp_c.min,r.temp_c.mean,r.temp_c.max,r.humidity_pct.min,r.humidity_pct.mean,r.humidity_pct.max].join(","))];const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="inkbird-hourly.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});refresh();Promise.resolve().then(loadBedroom);setInterval(refresh,60000);setInterval(loadBedroom,300000);setInterval(renderBedroom,60000);setInterval(render,60000);
+
+const UPGRADE_VERSION="office-climate-2026-12-04-v5";
+let archiveRows=[],outdoor=null,archiveOK=false;
+const timeKey=(value,opts)=>new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",...opts}).format(new Date(value));
+function localParts(value){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date(value));return Object.fromEntries(p.map(x=>[x.type,x.value]));}
+function combinedHours(){const m=new Map();for(const r of [...archiveRows,...(localMode?[]:data?.hours||[])])if(Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)<=Date.now()&&r.samples>0&&validGroup(r.temp_c)&&validGroup(r.humidity_pct))m.set(Date.parse(r.hour_utc),r);return [...m.values()].sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc));}
+function addCell(tr,tag,value){const e=document.createElement(tag);e.textContent=value;tr.append(e);return e;}
+function renderHeatmap(id,rs,now=Date.now()){
+ const table=$(id);table.replaceChildren();const head=document.createElement("tr");addCell(head,"th","Date");for(let i=0;i<24;i++)addCell(head,"th",String(i).padStart(2,"0"));table.append(head);
+ const days=new Set();for(let i=6;i>=0;i--){const p=localParts(now-i*86400000);days.add(p.year+"-"+p.month+"-"+p.day);}
+ const grouped=new Map();for(const r of rs){const p=localParts(r.hour_utc),key=p.year+"-"+p.month+"-"+p.day+"-"+p.hour;const arr=grouped.get(key)||[];arr.push(r);grouped.set(key,arr);}
+ for(const d of days){const tr=document.createElement("tr");addCell(tr,"th",d);for(let i=0;i<24;i++){const values=grouped.get(d+"-"+String(i).padStart(2,"0"))||[],v=stats(values,"temp_c")?.mean;const cell=addCell(tr,"td",fmt(v));if(Number.isFinite(v)){cell.style.backgroundColor="hsl("+Math.max(0,Math.min(210,210-(v-10)*9))+" 55% 27%)";cell.style.color="#fff";}}table.append(tr);}
+}
+function renderBedroomHeatmap(){
+ const now=Date.now(),rows=(bedroom?.hours||[]).filter(r=>Number.isFinite(Date.parse(r.hour_utc))&&Date.parse(r.hour_utc)<=now&&Number.isInteger(r.samples)&&r.samples>0&&validGroup(r.temp_c));
+ renderHeatmap("bedroomHeatmap",rows,now);
+ $("bedroomHeatmapNote").textContent=rows.length?"Measured hourly mean °C, Sydney time. A dash means no measurement; both rooms use the same colour scale.":"No measured bedroom history available; missing hours are left blank.";
+}
+function renderExtended(){
+ if(!data||localMode){$("healthnote").textContent="Live collector status is available after returning to live mode.";return;}
+ const l=data.latest||{},stamp=Date.parse(l.observed_at_utc),age=(Date.now()-stamp)/60000,b=l.battery_percent;
+ $("battery").textContent=Number.isFinite(b)?fmt(b,0)+"%":"Not supplied";
+ $("freshness").textContent=Number.isFinite(age)&&age>=0?Math.floor(age)+" min":"Unknown";
+ const now=Date.now(), cutoff=now-86400000, first=Math.ceil(cutoff/600000),last=Math.floor(now/600000)-1;
+ const recent=(data.recent||[]).filter(r=>Number.isFinite(Date.parse(r.observed_at_utc))&&Date.parse(r.observed_at_utc)<=now&&Date.parse(r.observed_at_utc)>=cutoff&&Number.isFinite(r.temperature_c));
+ const slots=new Set(recent.map(r=>Math.floor(Date.parse(r.observed_at_utc)/600000)).filter(x=>x>=first&&x<=last));
+ $("coverage10").textContent=Array.isArray(data.recent)&&last>=first?Math.round(100*slots.size/(last-first+1))+"%":"Not supplied";
+ $("healthnote").textContent=(!Number.isFinite(age)||age<0||age>15?"Offline/stale or invalid timestamp. Check the home lab collector and Mac Bluetooth.":"Recent sensor data received.")+(Number.isFinite(b)&&b<=20?" Low battery — replace batteries soon.":"");
+ const t=l.temperature_c,h=l.humidity_percent;
+ if(Number.isFinite(t)&&Number.isFinite(h)&&h>=0&&h<=100){const ah=216.7*(h/100*6.112*Math.exp(17.67*t/(t+243.5)))/(t+273.15);$("absolute").textContent=fmt(ah)+" g/m³";}
+ if(outdoor&&Number.isFinite(outdoor.temperature_2m)&&Number.isFinite(t)){
+ const d=t-outdoor.temperature_2m;$("outtemp").textContent=fmt(outdoor.temperature_2m)+" °C";$("delta").textContent=(d>0?"+":"")+fmt(d)+" °C";
+ $("weatheradvice").textContent="Model time "+date(new Date(outdoor.time*1000))+". "+(age>15?"Indoor data is stale; no ventilation comparison.":d>1?"Outside model temperature is cooler; ventilation may help if conditions are safe.":d< -1?"Outside model temperature is warmer; opening windows may heat the room.":"Indoor and outdoor temperatures are similar.");
+ }
+ const points=recent.filter(r=>Date.parse(r.observed_at_utc)>=now-3600000).sort((a,b)=>Date.parse(a.observed_at_utc)-Date.parse(b.observed_at_utc));
+ if(age<=15&&points.length>=6&&Date.parse(points.at(-1).observed_at_utc)-Date.parse(points[0].observed_at_utc)>=1800000){
+ const xs=points.map(r=>(Date.parse(r.observed_at_utc)-now)/3600000),ys=points.map(r=>r.temperature_c),xm=xs.reduce((a,b)=>a+b,0)/xs.length,ym=ys.reduce((a,b)=>a+b,0)/ys.length,den=xs.reduce((s,x)=>s+(x-xm)**2,0);const slope=den?xs.reduce((s,x,i)=>s+(x-xm)*(ys[i]-ym),0)/den:NaN;
+ $("warming").textContent=Number.isFinite(slope)?"Measured last-hour trend: "+(slope>=0?"+":"")+fmt(slope)+" °C/hour ("+points.length+" readings). If unchanged, approximate next-hour temperature "+fmt(t+slope)+" °C; not a weather forecast.":"Insufficient trend data.";
+ }else $("warming").textContent="Insufficient fresh measurements for a heating/cooling estimate.";
+ const rs=combinedHours();renderHeatmap("heatmap",rs,now);
+ $("archivecount").textContent=rs.length.toLocaleString();$("archivestatus").textContent=(archiveOK?"Climate archive loaded. ":"Archive unavailable; showing live window only. ")+(rs.length?"First measured hour "+date(rs[0].hour_utc)+".":"No measured hours.");
+ for(const [id,days] of [["monthmean",30],["yearmean",365]]){const w=rs.filter(r=>Date.parse(r.hour_utc)>=now-days*86400000);const v=stats(w,"temp_c");$(id).textContent=v?fmt(v.mean)+" °C":"—";$(id).title=w.length+" measured hours; partial period possible";}
+ const months=new Map();for(const r of rs){const p=localParts(r.hour_utc),key=p.year+"-"+p.month;const arr=months.get(key)||[];arr.push(r);months.set(key,arr);}
+ $("monthly").replaceChildren();for(const [m,rr] of [...months].reverse()){const tr=document.createElement("tr"),s=stats(rr,"temp_c"),rh=stats(rr,"humidity_pct");for(const v of [m,rr.length,s.n,fmt(s.mean),fmt(rh.mean)])addCell(tr,"td",String(v));$("monthly").append(tr);}
+}
+const originalRender=render;render=function(){originalRender();renderExtended()};
+async function loadArchive(){try{const r=await fetch("/history.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const j=await r.json();if(!Array.isArray(j.hours))throw Error();archiveRows=j.hours;archiveOK=true;}catch{archiveOK=false;}if(data&&!localMode)render();else renderExtended();try{renderCollectors()}catch(e){}}
+async function loadWeather(){try{const r=await fetch("/outdoor.json",{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const j=await r.json();if(!Number.isFinite(j.current?.time)||Math.abs(Date.now()-j.current.time*1000)>3*3600000)throw Error();outdoor=j.current;renderExtended();}catch{outdoor=null;$("outtemp").textContent="Unavailable";$("delta").textContent="—";$("weatheradvice").textContent="Outdoor model unavailable; no ventilation comparison."}}
+/* ---- Collectors & failover (backup collector publishes its own public gist; the CSP already allows gist.githubusercontent.com) ---- */
+const BACKUP_URL="https://gist.githubusercontent.com/joshualparris/8c7b9eb418c054aed836c8fb2a76650f/raw/inkbird-collector-thinkpad.json";
+let backup=null;
+const ageMin=t=>Number.isFinite(t)?Math.max(0,Math.round((Date.now()-t)/60000)):NaN, ageText=m=>!Number.isFinite(m)?"—":m<1?"just now":m<120?m+" min ago":Math.round(m/60)+" h ago";
+async function loadBackup(){continuityBackupFetched=false;try{const r=await fetch(BACKUP_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const j=await r.json();if(j.kind!=="inkbird-collector"||!j.collector)throw Error();backup=j;continuityBackupFetched=true}catch{}return backup}
+function withBackup(feed){
+ const primary=feed.recent||[], slot=t=>Math.floor(Date.parse(t)/300000), hour=t=>Math.floor(Date.parse(t)/3600000)*3600000;
+ const have=new Set([...primary,feed.latest].filter(Boolean).map(r=>slot(r.observed_at_utc))), extra=new Map();
+ for(const r of backup?.readings||[]){
+  const t=Date.parse(r.at), key=slot(r.at);
+  if(!Number.isFinite(t)||t>Date.now()+120000||have.has(key)||!Number.isFinite(r.temperature_c)||
+     !Number.isFinite(r.humidity_percent)||r.humidity_percent<0||r.humidity_percent>100)continue;
+  if(!extra.has(key)||t>Date.parse(extra.get(key).observed_at_utc))
+   extra.set(key,{observed_at_utc:r.at,temperature_c:r.temperature_c,humidity_percent:r.humidity_percent,battery_percent:r.battery_percent,source:"thinkpad"});
+ }
+ const byHour=new Map();
+ const cutoff=Date.now()-30*864e5;
+ for(const r of archiveRows)if(hour(r.hour_utc)>=cutoff)byHour.set(hour(r.hour_utc),r);
+ for(const r of feed.hours){const t=hour(r.hour_utc);if(!(byHour.get(t)?.samples>r.samples))byHour.set(t,r);}
+ const groups=new Map();
+ for(const r of extra.values()){
+  const t=hour(r.observed_at_utc);
+  if(byHour.has(t)&&byHour.get(t).source!=="thinkpad")continue;
+  if(!groups.has(t))groups.set(t,[]);
+  groups.get(t).push(r);
+ }
+ const stats=xs=>({min:Math.min(...xs),max:Math.max(...xs),mean:xs.reduce((a,b)=>a+b,0)/xs.length});
+ for(const [t,rs] of groups){
+  if((byHour.get(t)?.samples||0)>rs.length)continue;
+  byHour.set(t,{hour_utc:new Date(t).toISOString(),samples:rs.length,source:"thinkpad",
+   temp_c:stats(rs.map(r=>r.temperature_c)),humidity_pct:stats(rs.map(r=>r.humidity_percent))});
+ }
+ const recent=[...primary,...[...extra.values()].filter(r=>Date.parse(r.observed_at_utc)>=Date.now()-864e5)]
+  .sort((a,b)=>Date.parse(a.observed_at_utc)-Date.parse(b.observed_at_utc));
+ const latest=[feed.latest,recent.at(-1)].filter(Boolean)
+  .sort((a,b)=>Date.parse(b.observed_at_utc)-Date.parse(a.observed_at_utc))[0];
+ return {...feed,recent,latest,hours:[...byHour.values()].sort((a,b)=>Date.parse(a.hour_utc)-Date.parse(b.hour_utc))};
+}
+function cell(tr,text){const td=document.createElement("td");td.textContent=text;tr.append(td);return td}
+function fill(id,rows,cols,empty){const body=$(id);body.replaceChildren();if(!rows.length){const tr=document.createElement("tr");const td=cell(tr,empty);td.colSpan=cols;body.append(tr);return}for(const r of rows){const tr=document.createElement("tr");r.forEach(v=>cell(tr,v));body.append(tr)}}
+function archiveGaps(){const hs=archiveRows.map(r=>Date.parse(r.hour_utc)).filter(Number.isFinite).sort((a,b)=>a-b),cut=Date.now()-30*864e5,out=[];for(let i=1;i<hs.length;i++){if(hs[i]<cut)continue;const gap=hs[i]-hs[i-1]-3600000;if(gap>=3600000)out.push([date(hs[i-1]+3600000),date(hs[i]),Math.round(gap/3600000)+" h"])}return out.reverse()}
+function renderCollectors(){if(!$("colRows"))return;const lat=data?.latest,imacAt=lat&&lat.source!=="thinkpad"?Date.parse(lat.observed_at_utc):NaN,imacAge=ageMin(Date.parse(data?.published_at_utc)),b=backup?.collector;
+const direct=data?.collectors, lastCloud=Math.max(...Object.values(direct||{}).map(x=>Date.parse(x.uploaded_at_utc)).filter(Number.isFinite));
+const upload=t=>Number.isFinite(t)?date(t)+" ("+ageText(ageMin(t))+")":"unavailable";
+const route=lat?.source==="thinkpad"&&!lat.collector?"ThinkPad Gist":data?.transport==="cloudflare"?"Cloudflare":"GitHub";
+$("transport").textContent=localMode?"Private preview":("Latest via "+route+" · Last uploads — GitHub "+upload(Date.parse(data?.github_upload||(!direct?data?.published_at_utc:null)))+" · Cloudflare "+upload(lastCloud));
+const recovered=(data?.hours||[]).reduce((n,r)=>n+(Number.isInteger(r.recovered_samples)?r.recovered_samples:0),0);
+$("provenance").textContent=localMode?"":(recovered?recovered+" reported recovered samples. ":"")+"Bluetooth recovery times are provisional. Direct archive includes live readings only. Upload errors are shown on the private Mac dashboard.";
+const imacReading=data?.recent?.filter(r=>r.source!=="thinkpad"&&r.source!=="recovered").map(r=>Date.parse(r.observed_at_utc)).filter(Number.isFinite).sort((a,c)=>c-a)[0]??imacAt;const imacLive=ageMin(imacReading)<=20;
+const tpReading=Math.max(...[Date.parse(b?.last_reading_at_utc),Date.parse(direct?.thinkpad?.observed_at_utc)].filter(Number.isFinite)),tpBeat=ageMin(Date.parse(b?.updated_at_utc)),tpLive=Number.isFinite(tpBeat)&&tpBeat<=45;
+const active=lat?.source==="thinkpad"&&ageMin(tpReading)<=20?"ThinkPad (backup)":imacLive?"iMac (primary)":"None reporting";$("colActive").textContent=active;
+const newest=Math.max(...[imacReading,tpReading].filter(Number.isFinite));$("colReading").textContent=Number.isFinite(newest)?ageText(ageMin(newest))+" · "+date(newest):"—";
+$("colSync").textContent=b?.last_sync_at_utc?ageText(ageMin(Date.parse(b.last_sync_at_utc)))+" · "+date(Date.parse(b.last_sync_at_utc)):"—";
+fill("colRows",[["iMac · primary",imacLive?"Online":"Not reporting",Number.isFinite(imacReading)?ageText(ageMin(imacReading)):"—",Number.isFinite(lat?.battery_percent)&&lat.source!=="thinkpad"?lat.battery_percent+"% (sensor)":"—","not reported","not reported","not reported"],
+["ThinkPad · backup",Number.isFinite(tpReading)&&ageMin(tpReading)<=20?"Online · measured":!b?"No data":tpLive?(b.mode==="active"?"Online · active":"Online · standby"):"Not reporting",Number.isFinite(tpReading)?ageText(ageMin(tpReading)):"—",Number.isFinite(b?.battery_percent)?b.battery_percent+"% laptop"+(b.on_ac===true?" · on mains":b.on_ac===false?" · on battery":""):"—",Number.isFinite(b?.rssi)?b.rssi+" dBm":"—",Number.isFinite(b?.buffered_readings)?String(b.buffered_readings):"—",b?.version||"—"]],7,"");
+const ev=(backup?.events||[]).filter(e=>Number.isFinite(Date.parse(e.at))).sort((a,c)=>Date.parse(c.at)-Date.parse(a.at)).slice(0,20);
+fill("colEvents",ev.map(e=>[date(Date.parse(e.at)),"ThinkPad",({failover:"Took over (iMac silent)",failback:"Handed back to iMac",low_battery:"Low battery",critical_battery_halt:"Stopped: battery critical",resumed:"Resumed",ble_error:"Bluetooth error",ble_recovered:"Bluetooth recovered",ble_radio_restarted:"Bluetooth radio restarted",sensor_unreachable:"Sensor not heard",sensor_back:"Sensor heard again"})[e.type]||e.type,e.detail||""]),4,"No events recorded yet.");
+const gaps=archiveGaps();fill("colGaps",gaps.slice(0,15),3,archiveOK?"No gaps of an hour or more in the stored archive.":"Archive unavailable.")}
+
+loadArchive();loadWeather();setInterval(loadArchive,900000);setInterval(loadWeather,900000);
+
+function renderAdditional(){
+ if(!data||localMode)return;
+ const l=data.latest||{},t=l.temperature_c,h=l.humidity_percent,now=Date.now(),stamp=Date.parse(l.observed_at_utc),fresh=Number.isFinite(stamp)&&stamp<=now&&now-stamp<=900000;
+ const dew=Number.isFinite(t)&&Number.isFinite(h)&&h>0&&h<=100?243.12*(Math.log(h/100)+17.62*t/(243.12+t))/(17.62-(Math.log(h/100)+17.62*t/(243.12+t))):NaN;
+ $("condthreshold").textContent=Number.isFinite(dew)?fmt(dew)+" °C":"—";
+ const input=$("surface"),surface=input.value.trim()===""?NaN:Number(input.value);
+ $("surfacestate").textContent=fresh&&Number.isFinite(dew)&&Number.isFinite(surface)&&surface>=-40&&surface<=100?(surface<=dew?"At/below dew point":"Above dew point"):"Not assessed";
+ $("condnote").textContent=!fresh?"Indoor reading is stale or invalid. Recheck before assessing a surface.":Number.isFinite(dew)?"Air may condense on surfaces at or below "+fmt(dew)+" °C. "+(Number.isFinite(surface)&&surface>=-40&&surface<=100?"Entered surface margin: "+fmt(surface-dew)+" °C.":"Measure the surface to assess its actual margin."):"Dew point unavailable.";
+ const candidates=(data.recent||[]).filter(r=>Number.isFinite(r.temperature_c)&&Math.abs(Date.parse(r.observed_at_utc)-(stamp-1800000))<=300000).sort((a,b)=>Math.abs(Date.parse(a.observed_at_utc)-(stamp-1800000))-Math.abs(Date.parse(b.observed_at_utc)-(stamp-1800000)));
+ const old=candidates[0],delta=fresh&&old&&Number.isFinite(t)?t-old.temperature_c:NaN;
+ $("change30").textContent=Number.isFinite(delta)?(delta>=0?"+":"")+fmt(delta)+" °C":"—";
+ $("anomaly").textContent=Number.isFinite(delta)?(Math.abs(delta)>=2?"Unusual change flagged: ":"No large 30-minute change detected: ")+fmt(Math.abs(delta))+" °C over "+Math.round((stamp-Date.parse(old.observed_at_utc))/60000)+" minutes.":"Insufficient fresh measurements for a 30-minute comparison.";
+ const seasons=new Map();for(const r of combinedHours()){const p=localParts(r.hour_utc),m=Number(p.month),y=Number(p.year);const key=m===12?(y+1)+" Summer":m<=2?y+" Summer":m<=5?y+" Autumn":m<=8?y+" Winter":y+" Spring";const list=seasons.get(key)||[];list.push(r);seasons.set(key,list);}
+ $("seasons").replaceChildren();for(const [s,rr] of [...seasons].reverse()){const tr=document.createElement("tr"),a=stats(rr,"temp_c"),b=stats(rr,"humidity_pct");for(const v of [s,rr.length,a.n,fmt(a.mean),fmt(b.mean)])addCell(tr,"td",String(v));$("seasons").append(tr);}
+}
+const previousExtended=renderExtended;renderExtended=function(){previousExtended();renderAdditional()};$("surface").addEventListener("input",renderAdditional);renderAdditional();
+
+// Adapted from simple-statistics/src/quantile_sorted.js, cc130a5adac67d13fe775d98739b6692aaee379a.
+// ISC License
+// 
+// Copyright (c) 2014, Tom MacWright
+// 
+// Permission to use, copy, modify, and/or distribute this software for any
+// purpose with or without fee is hereby granted, provided that the above
+// copyright notice and this permission notice appear in all copies.
+// 
+// THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+// REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+// INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+// LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+// OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+// PERFORMANCE OF THIS SOFTWARE.
+/**
+ * This is the internal implementation of quantiles: when you know
+ * that the order is sorted, you don't need to re-sort it, and the computations
+ * are faster.
+ *
+ * This implements the linear interpolation method (type=7 in R/numpy),
+ * which is the default in numpy.percentile and R's quantile.
+ *
+ * @param {Array<number>} x sample of one or more data points
+ * @param {number} p desired quantile: a number between 0 to 1, inclusive
+ * @returns {number} quantile value
+ * @throws {Error} if p ix outside of the range from 0 to 1
+ * @throws {Error} if x is empty
+ * @example
+ * quantileSorted([3, 6, 7, 8, 8, 9, 10, 13, 15, 16, 20], 0.5); // => 9
+ */
+function quantileSorted(x, p) {
+    // Use (n-1) * p for index, matching numpy's linear method (type=7)
+    const idx = (x.length - 1) * p;
+    if (x.length === 0) {
+        throw new Error("quantile requires at least one data point.");
+    } else if (p < 0 || p > 1) {
+        throw new Error("quantiles must be between 0 and 1");
+    } else if (p === 1) {
+        // If p is 1, directly return the last element
+        return x[x.length - 1];
+    } else if (p === 0) {
+        // If p is 0, directly return the first element
+        return x[0];
+    } else if (idx % 1 !== 0) {
+        // If idx is not integer, interpolate linearly between floor and ceil
+        const lower = Math.floor(idx);
+        const upper = Math.ceil(idx);
+        const fraction = idx - lower;
+        const lowerValue = x[lower];
+        const upperValue = x[upper];
+        const difference = upperValue - lowerValue;
+        if (
+            Number.isFinite(lowerValue) &&
+            Number.isFinite(upperValue) &&
+            !Number.isFinite(difference)
+        ) {
+            // Keep ordinary interpolation when subtraction is safe; finite
+            // extremes can overflow, so use a weighted average for those cases.
+            return lowerValue * (1 - fraction) + upperValue * fraction;
+        }
+        return lowerValue + fraction * difference;
+    } else {
+        // If idx is integer, type=7 returns the value at that index
+        return x[idx];
+    }
+}
+
+
+
+function renderBaseline(){
+ if(!data||localMode){for(const id of ["medianTemp","percentileTemp","periodDelta","periodCoverage","warmHours","baselineAnomaly","gapSummary"])$(id).textContent="Live data only";$("gapRows").replaceChildren();return;}
+ const size=Number($("baselineRange").value),end=Math.floor(Date.now()/3600000)*3600000,start=end-size*3600000,prev=start-size*3600000;
+ const map=new Map(combinedHours().filter(r=>Number.isInteger(r.samples)&&r.samples>0).map(r=>[Math.floor(Date.parse(r.hour_utc)/3600000)*3600000,r]));
+ const first=map.size?Math.min(...map.keys()):end;
+ const before=Math.max(0,Math.min(size,(first-start)/3600000));
+ const current=[],previous=[],gaps=[];let gap=null;
+ for(let t=prev;t<end;t+=3600000){if(t<first)continue;const r=map.get(t);if(t<start){if(r)previous.push(r);continue;}if(r){current.push(r);gap=null;}else{if(!gap){gap={start:t,hours:0};gaps.push(gap);}gap.hours++;}}
+ const vals=current.map(r=>r.temp_c.mean).sort((a,b)=>a-b);
+ const median=vals.length?quantileSorted(vals,.5):NaN;
+ $("medianTemp").textContent=vals.length?fmt(median)+" °C":"—";
+ $("percentileTemp").textContent=vals.length>=5?fmt(quantileSorted(vals,.1))+"–"+fmt(quantileSorted(vals,.9))+" °C":"Insufficient";
+ const a=stats(current,"temp_c"),b=stats(previous,"temp_c");
+ $("periodDelta").textContent=current.length>=size*.75&&previous.length>=size*.75&&a&&b?((a.mean-b.mean>=0?"+":"")+fmt(a.mean-b.mean)+" °C"):"Insufficient";
+ $("periodCoverage").textContent="Current: "+current.length+"/"+size+" hours · previous: "+previous.length+"/"+size+" hours. Sample-weighted mean comparison.";
+ const raw=$("target").value.trim(),target=raw===""?NaN:Number(raw);
+ $("warmHours").textContent=Number.isFinite(target)&&target>=0&&target<=50?current.filter(r=>r.temp_c.mean>=target).length+" of "+current.length+" observed hourly means at or above "+fmt(target)+" °C.":"Enter a threshold from 0–50°C.";
+ const l=data.latest||{},age=Date.now()-Date.parse(l.observed_at_utc),deviations=vals.map(v=>Math.abs(v-median)).sort((a,b)=>a-b),mad=deviations.length?quantileSorted(deviations,.5):NaN;
+ $("baselineAnomaly").textContent=vals.length>=12&&Number.isFinite(l.temperature_c)&&age>=0&&age<=900000&&Number.isFinite(mad)&&mad>0?("Latest vs hourly baseline: "+fmt(Math.abs(l.temperature_c-median)/(1.4826*mad))+" robust scale units. Exploratory only; time of day is not adjusted."):"Robust anomaly baseline unavailable or insufficient.";
+ $("gapSummary").textContent=!map.size?"History unavailable":gaps.length+" missing interval(s) across "+(size-before-current.length)+" hours."+(before?" "+before+" hours precede the available history.":"");
+ $("gapRows").replaceChildren();for(const g of gaps.slice(-30).reverse()){const tr=document.createElement("tr");addCell(tr,"td",date(g.start)+" – "+date(g.start+g.hours*3600000));addCell(tr,"td",String(g.hours));$("gapRows").append(tr);}
+}
+const baselinePrevious=renderExtended;renderExtended=function(){baselinePrevious();renderBaseline()};$("baselineRange").addEventListener("change",renderBaseline);$("target").addEventListener("input",renderBaseline);renderBaseline();
+
+
+function officeRoom(hours, now) {
+ const buckets=new Map();let newest=-Infinity;
+ for(const r of hours){
+  const ts=Date.parse(r.hour_utc),t=r.temp_c?.mean,h=r.humidity_pct?.mean;
+  if(!Number.isFinite(ts)||ts%3600000!==0||ts+3600000>now||!Number.isInteger(r.samples)||r.samples<1||!Number.isFinite(t)||t< -50||t>100||!Number.isFinite(h)||h<0||h>100)continue;
+  buckets.set(ts,{n:1,t,h});newest=Math.max(newest,ts);
+ }
+ return {name:"Office · existing feed",newest,buckets};
+}
+
+function readRoomCSV(raw){
+ const lines=raw.replace(/^\uFEFF/,"").trim().split(/\r?\n/),head=lines.shift().split(",").map(s=>s.trim());
+ const [i,t,h]=["timestamp","temperature_c","humidity_percent"].map(k=>head.indexOf(k));
+ if([i,t,h].some(x=>x<0))throw Error("Expected timestamp,temperature_c,humidity_percent columns.");
+ if(lines.length>200000)throw Error("Too many rows.");
+ const readings=new Map();
+ for(const line of lines){
+  const a=line.split(",");if(a.length!==head.length)throw Error("Invalid CSV row.");
+  const rawTime=a[i].trim(),ts=Date.parse(rawTime),temp=Number(a[t]),rh=Number(a[h]);
+  if(!/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(rawTime)||!Number.isFinite(ts)||ts>Date.now()+60000||!a[t].trim()||!a[h].trim()||!Number.isFinite(temp)||temp< -50||temp>100||!Number.isFinite(rh)||rh<0||rh>100)throw Error("Invalid timestamp, temperature or humidity; explicit timezone required.");
+  const old=readings.get(ts);if(old&&(old.t!==temp||old.h!==rh))throw Error("Conflicting duplicate timestamp.");
+  readings.set(ts,{t:temp,h:rh});
+ }
+ if(!readings.size)throw Error("No measured samples.");
+ const buckets=new Map();let newest=-Infinity;
+ for(const [ts,r] of readings){newest=Math.max(newest,ts);const hour=Math.floor(ts/3600000)*3600000,b=buckets.get(hour)||{n:0,t:0,h:0};b.n++;b.t+=r.t;b.h+=r.h;buckets.set(hour,b);}
+ return {newest,buckets,latest:readings.get(newest)};
+}
+function renderRooms(){
+ $("roomRows").replaceChildren();$("roomCompare").textContent="";
+ const selected=[];
+ const live=bedroom?bedroomRoom(bedroom,Date.now()):null;
+ if(live&&live.buckets.size)selected.push(live);
+ const includeOffice=$("roomOffice").checked;
+ if(includeOffice&&!localMode){const office=officeRoom(combinedHours(),Date.now());if(office.buckets.size)selected.push(office);}
+ selected.push(...roomInputs);
+ if(!selected.length){$("roomStatus").textContent="No measured room hours yet. The kids' bedroom feed appears once its collector publishes; you can also load a room CSV.";return;}
+ const end=Math.floor(Math.max(...selected.map(r=>r.newest))/3600000)*3600000,range=Number($("roomRange").value),start=end-range*3600000;
+ const active=selected.map(room=>({...room,hours:new Map([...room.buckets].filter(([hour])=>hour>=start&&hour<end))}));
+ const common=[...active[0].hours.keys()].filter(k=>active.every(r=>r.hours.has(k)));
+ for(const room of active){const tr=document.createElement("tr"),avg=key=>common.length?common.reduce((sum,k)=>sum+room.hours.get(k)[key]/room.hours.get(k).n,0)/common.length:NaN;for(const v of [room.name,room.hours.size,common.length,fmt(avg("t")),fmt(avg("h"))])addCell(tr,"td",String(v));$("roomRows").append(tr);}
+ $("roomStatus").textContent=active.length+" room(s) · "+roomInputs.length+" local file(s) · "+common.length+"/"+range+" shared measured hour buckets · ending "+date(end)+"."+(includeOffice&&!active.some(r=>r.name.startsWith("Office"))?" Office feed unavailable or in CSV preview mode.":"");
+ $("roomCompare").textContent=(active.length<2?"Include the office feed or load another room export to compare.":common.length?"Shared measured hours only; no assumptions about unobserved time.":"No overlapping measured hours in this window.")+(roomInputs.length===1?" Latest imported measurement: "+fmt(roomInputs[0].latest.t)+" °C, "+fmt(roomInputs[0].latest.h)+"% RH at "+date(roomInputs[0].newest)+" (CSV, not live).":"");
+}
+$("roomFiles").addEventListener("change",async()=>{
+ const generation=++roomLoadVersion,files=[...$("roomFiles").files];roomInputs=[];renderRooms();
+ if(!files.length)return;
+ try{
+ if(files.length>8||files.reduce((n,f)=>n+f.size,0)>20*1024*1024)throw Error("Choose up to eight files, 20 MB total.");
+ const next=[];for(const file of files)next.push({name:file.name,...readRoomCSV(await file.text())});
+ if(generation!==roomLoadVersion)return;
+ roomInputs=next;renderRooms();
+ }catch(e){if(generation!==roomLoadVersion)return;roomInputs=[];renderRooms();$("roomStatus").textContent="Files not loaded: "+e.message;}
+});
+$("clearRooms").addEventListener("click",()=>{roomLoadVersion++;roomInputs=[];$("roomFiles").value="";renderRooms()});
+$("roomRange").addEventListener("change",renderRooms);
+$("roomOffice").addEventListener("change",renderRooms);
+const roomsPrevious=renderExtended;renderExtended=function(){roomsPrevious();renderRooms()};
+
+let continuityPrimary=null,continuityPrimaryFetched=false,continuityBackupFetched=false;
+function continuitySamples(rows,key,now){
+ const out=new Map();
+ for(const r of Array.isArray(rows)?rows:[]){
+  const t=Date.parse(r?.[key]);
+  if(!Number.isFinite(t)||t>now||!Number.isFinite(r.temperature_c)||!Number.isFinite(r.humidity_percent)||r.humidity_percent<0||r.humidity_percent>100)continue;
+  out.set(t,r);
+ }
+ return [...out.keys()].sort((a,b)=>a-b);
+}
+function continuityAudit(primary,secondary,now,primaryOK,secondaryOK){
+ const slot=300000,end=Math.floor(now/slot)*slot,start=end-288*slot;
+ const p=continuitySamples([...(primary?.recent||[]),primary?.latest].filter(r=>r&&r.source!=="thinkpad"),"observed_at_utc",now);
+ const backupRows=[...(secondary?.readings||[]),...(primary?.recent||[]).filter(r=>r.source==="thinkpad").map(r=>({...r,at:r.observed_at_utc}))];
+ if(primary?.latest?.source==="thinkpad")backupRows.push({...primary.latest,at:primary.latest.observed_at_utc});
+ const b=continuitySamples(backupRows,"at",now);
+ const occupied=xs=>new Set(xs.filter(t=>t>=start&&t<end).map(t=>Math.floor(t/slot)*slot));
+ const ps=occupied(p),bs=occupied(b),states=[];
+ for(let t=start;t<end;t+=slot)states.push(ps.has(t)?"primary":bs.has(t)?"backup":primaryOK&&secondaryOK?"empty":"unknown");
+ const gaps=[];
+ for(let i=1;i<p.length;i++){
+  const a=p[i-1],z=p[i],duration=z-a;if(z<start||duration<600000)continue;
+  const recovered=b.filter(t=>t>a&&t<z),points=[a,...recovered,z];
+  const longest=Math.max(...points.slice(1).map((t,i)=>t-points[i]));
+  const missed=a%120000===0&&z%120000===0?duration/120000-1:null;
+  gaps.push({a,z,duration,recovered:recovered.length,longest,missed});
+ }
+ return {start,end,states,gaps:gaps.reverse(),lastPrimary:p.at(-1),lastBackup:b.at(-1)};
+}
+function renderContinuity(){
+ const body=$("continuityGaps"),strip=$("continuityStrip");body.replaceChildren();strip.replaceChildren();
+ if(localMode||!data){for(const id of ["primarySlots","recoveredSlots","emptySlots"])$(id).textContent="—";$("continuityState").textContent=localMode?"Return to live mode for collector continuity.":"Waiting for collector feeds.";$("continuityDetail").textContent="";return;}
+ const audit=continuityAudit(continuityPrimary,backup,Date.now(),continuityPrimaryFetched,continuityBackupFetched);
+ const count=s=>audit.states.filter(x=>x===s).length;
+ $("primarySlots").textContent=count("primary")+"/288";
+ $("recoveredSlots").textContent=String(count("backup"));
+ $("emptySlots").textContent=String(count("empty"))+(count("unknown")?" · "+count("unknown")+" unknown":"");
+ const colors={primary:"#55aa83",backup:"#66b9e8",empty:"#dba84f",unknown:"#586779"};
+ audit.states.forEach((s,i)=>{const el=document.createElement("span");el.style.cssText="height:9px;border-radius:1px;background:"+colors[s];el.title=date(audit.start+i*300000)+" · "+({primary:"iMac",backup:"ThinkPad only",empty:"No received data",unknown:"Unknown"})[s];strip.append(el)});
+ strip.setAttribute("aria-label","Last 24 hours: "+count("primary")+" iMac slots, "+count("backup")+" backup-only, "+count("empty")+" empty, "+count("unknown")+" unknown.");
+ const fmtTime=t=>Number.isFinite(t)?date(t):"No received observation";
+ $("continuityState").textContent=(continuityPrimaryFetched?"iMac feed fetched. ":"iMac feed unavailable; cached data only if available. ")+(continuityBackupFetched?"ThinkPad feed fetched. ":"ThinkPad feed unavailable; recovery counts may be incomplete. ")+"Latest iMac: "+fmtTime(audit.lastPrimary)+" · latest ThinkPad: "+fmtTime(audit.lastBackup)+".";
+ fill("continuityGaps",audit.gaps.slice(0,30).map(g=>[date(g.a),date(g.z),fmt(g.duration/60000,1)+" min",String(g.recovered)+(continuityBackupFetched?"":" (cached / unknown)"),fmt(g.longest/60000,1)+" min"+(continuityBackupFetched?"":" (provisional)"),g.missed===null?"Unknown":String(g.missed)]),6,audit.gaps.length?"":"No bounded iMac gap of 10 minutes or longer in the available recent observations.");
+ $("continuityDetail").textContent="Showing "+Math.min(30,audit.gaps.length)+" of "+audit.gaps.length+" bounded gaps. Ongoing silence is shown by the latest-observation timestamps above.";
+}
+const continuityPrevious=renderExtended;renderExtended=function(){continuityPrevious();renderContinuity()};renderContinuity();
+</script></body></html>

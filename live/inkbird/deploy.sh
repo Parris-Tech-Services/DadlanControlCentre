@@ -12,7 +12,7 @@ trap 'rm -rf "$root"' EXIT
 mkdir -p "$root/setup" "$root/api" "$root/windows"
 cp dashboard.html "$root/index.html"
 cp index.html "$root/setup/index.html"
-cp install.sh fitbit-install.sh fitbit-feed.html fitbit-connect.html vercel.json "$root/"
+cp climate-sw.js classic.html lab.css lab.js install.sh fitbit-install.sh fitbit-feed.html fitbit-connect.html vercel.json "$root/"
 cp api/sensor.js "$root/api/"
 cp windows/* "$root/windows/" 2>/dev/null || true
 vercel --prod --yes --project dadlan-inkbird "$root" "$@"

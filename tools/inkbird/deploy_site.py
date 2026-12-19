@@ -27,6 +27,7 @@ TEAM_ID = "team_jhrKVI18IfbwO9ChetbSH01p"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LIVE = REPO_ROOT / "live" / "inkbird"
 REPLACED = {"index.html": LIVE / "dashboard.html", "vercel.json": LIVE / "vercel.json",
+            **{name: LIVE / name for name in ("lab.js", "lab.css", "classic.html", "climate-sw.js")},
             "api/sensor.js": LIVE / "api" / "sensor.js"}
 
 

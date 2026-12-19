@@ -1,0 +1,188 @@
+:root {
+  --violet: #c6aeff;
+  --surface: #1b3348;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f0f5f7;
+  --panel: white;
+  --surface: #edf3f7;
+  --ink: #102e40;
+  --muted: #475f72;
+  --rh: #006b74;
+  --temp: #a74305;
+  --border: #c9d9e2;
+  --violet: #643db1;
+}
+.light body {
+  background: linear-gradient(175deg, #d9f2ee, transparent 450px), var(--bg);
+}
+.light :is(.card, section, th) {
+  background: white;
+}
+.light :is(button, select, input[type="number"]) {
+  background: var(--surface);
+  color: var(--ink);
+}
+.light button[aria-pressed="true"] {
+  color: white;
+  background: var(--rh);
+}
+.light .pill.live {
+  color: #116239;
+}
+.light :is(.pill.stale, #error) {
+  color: #984300;
+}
+.light #continuity span[style*="color:"] {
+  color: var(--ink) !important;
+}
+nav,
+.labHead,
+.projects {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+nav {
+  margin: 18px 0;
+}
+nav a {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  text-decoration: none;
+}
+#settings {
+  font-size: 22px;
+  padding: 5px 14px;
+}
+#settings span {
+  font: 14px system-ui;
+  vertical-align: middle;
+}
+.labHead {
+  justify-content: space-between;
+  margin: 48px 0 18px;
+}
+#lab ~ section article,
+.projects a {
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 16px;
+  min-width: 0;
+}
+#lab ~ section .charts {
+  margin: 18px 0;
+}
+#lab ~ section h3,
+dialog h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+#lab ~ section b {
+  color: var(--temp);
+}
+#lab ~ section em {
+  color: var(--rh);
+  font-weight: 600;
+  font-style: normal;
+}
+#lab ~ section svg {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+#lab ~ section svg text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#labBands {
+  padding: 10px 0;
+}
+#labBands div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+  min-width: 340px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+#labBands span {
+  display: flex;
+  gap: 0;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#labBands i {
+  flex: 1;
+}
+summary {
+  cursor: pointer;
+  color: var(--rh);
+  padding: 10px 0;
+}
+.projects a {
+  flex: 1 1 215px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+}
+.projects strong {
+  display: block;
+  font-size: 17px;
+  color: var(--rh);
+  margin-bottom: 4px;
+}
+.projects a:hover,
+nav a:hover {
+  outline: 2px solid var(--rh);
+}
+dialog {
+  width: min(440px, 94vw);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #04101bc9;
+}
+dialog label {
+  display: block;
+  margin: 16px 0;
+}
+input {
+  accent-color: var(--rh);
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  }
+  .seg {
+    flex-wrap: wrap;
+  }
+  select {
+    max-width: 100%;
+  }
+  #lab ~ section article {
+    padding: 10px;
+  }
+  #lab ~ section svg text {
+    font-size: 16px;
+  }
+  .toolbar > * {
+    max-width: 100%;
+  }
+  input[type="file"] {
+    max-width: 100%;
+  }
+}

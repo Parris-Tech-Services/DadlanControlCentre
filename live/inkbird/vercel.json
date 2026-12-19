@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/weather-hours.json",
+      "destination": "https://api.open-meteo.com/v1/forecast?latitude=-32.25&longitude=148.60&hourly=temperature_2m&past_days=30&forecast_days=1&timeformat=unixtime&timezone=GMT"
+    },
+    {
       "source": "/feed.json",
       "destination": "/api/sensor?feed=office"
     },
@@ -35,7 +39,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com https://dadlan-office-ingest.parris-neathaustralia.workers.dev; base-uri 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com https://dadlan-office-ingest.parris-neathaustralia.workers.dev; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     },
@@ -174,6 +178,19 @@
         {
           "key": "CDN-Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/classic.html",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://gist.githubusercontent.com https://dadlan-office-ingest.parris-neathaustralia.workers.dev; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     }
