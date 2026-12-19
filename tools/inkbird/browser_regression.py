@@ -24,7 +24,7 @@ with sync_playwright() as p:
     engine=os.environ.get('INKBIRD_BROWSER','chromium')
     if engine not in ('chromium','firefox','webkit'):
         raise ValueError('Unsupported browser engine')
-    browser=getattr(p,engine).launch()
+    browser=getattr(p,engine).launch(executable_path=os.environ.get("INKBIRD_BROWSER_PATH"))
     for width in (390,1280):
         page=browser.new_page(viewport={"width":width,"height":900})
         errors=[]
@@ -60,7 +60,19 @@ with sync_playwright() as p:
         assert "at or above 20.0" in page.locator("#warmHours").inner_text()
         page.locator("#baselineRange").select_option("168")
         assert "/168 hours" in page.locator("#periodCoverage").inner_text()
-        assert page.locator("#gapRows tr").count()>=1
+        # Hours before collection started are not missing observations.
+        assert page.locator("#gapRows tr").count()==0
+        page.evaluate("""() => {
+            const ts=Date.parse(data.hours[4].hour_utc);
+            window.beforeGap=[data.hours,archiveRows];
+            const keep=r=>Date.parse(r.hour_utc)!==ts;
+            data.hours=data.hours.filter(keep);
+            archiveRows=archiveRows.filter(keep);
+            renderBaseline();
+        }""")
+        assert page.locator("#gapRows tr").count()==1
+        page.evaluate("() => { [data.hours,archiveRows]=window.beforeGap; renderBaseline() }")
+        assert page.locator("#gapRows tr").count()==0
         page.locator("#surface").fill("5")
         assert "At/below" in page.locator("#surfacestate").inner_text()
         page.locator("#surface").fill("30")
@@ -144,7 +156,7 @@ with sync_playwright() as p:
 if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
     with sync_playwright() as p:
         engine = os.environ.get("INKBIRD_BROWSER", "chromium")
-        browser = getattr(p, engine).launch()
+        browser = getattr(p, engine).launch(executable_path=os.environ.get("INKBIRD_BROWSER_PATH"))
         for width in (390, 1280):
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []
@@ -165,7 +177,18 @@ if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
             response = page.goto("https://joshhub-gold.vercel.app/monitoring/dubbo-iot", wait_until="domcontentloaded", timeout=45000)
             assert response and response.ok, "JoshHub production route unavailable"
             page.get_by_role("heading", name="Dubbo IoT", exact=True).wait_for(timeout=30000)
-            page.get_by_role("group", name="Time range").wait_for(timeout=30000)
+            # The weather panel and its history controls may both be collapsed.
+            control = page.locator('[role="group"][aria-label="Time range"]')
+            control.wait_for(state="attached", timeout=30000)
+            for _ in range(5):
+                if control.is_visible():
+                    break
+                panels = control.locator("xpath=ancestor::details[not(@open)]")
+                if not panels.count():
+                    break
+                panels.first.locator(":scope > summary").click(timeout=10000)
+            expect(control).to_be_visible(timeout=10000)
+            expect(control.get_by_role("button", name="Last 24 h")).to_be_visible()
             assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "JoshHub production overflow"
             assert not errors, "JoshHub production page error"
             print(f"{engine} live JoshHub Dubbo IoT heading and time range: {width}px PASS")
