@@ -180,13 +180,9 @@ if os.environ.get("INKBIRD_LIVE_CHECK") == "1":
             # The weather panel and its history controls may both be collapsed.
             control = page.locator('[role="group"][aria-label="Time range"]')
             control.wait_for(state="attached", timeout=30000)
-            for _ in range(5):
-                if control.is_visible():
-                    break
-                panels = control.locator("xpath=ancestor::details[not(@open)]")
-                if not panels.count():
-                    break
-                panels.first.locator(":scope > summary").click(timeout=10000)
+            weather_toggle = page.locator('button[aria-controls="weather-content"]')
+            if not control.is_visible() and weather_toggle.get_attribute("aria-expanded") == "false":
+                weather_toggle.click()
             expect(control).to_be_visible(timeout=10000)
             expect(control.get_by_role("button", name="Last 24 h")).to_be_visible()
             assert page.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), "JoshHub production overflow"
