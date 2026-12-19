@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "live/**"
+      - "index.html"
+      - "public/podcast*.js"
+      - "public/podcasts/homelab.json"
       - ".github/workflows/pages.yml"
       - "tools/inkbird/**"
   workflow_dispatch:
@@ -41,6 +44,14 @@ jobs:
           chmod +x '/tmp/inkbird-package/Inkbird-Mac/Install Inkbird.command'
           (cd /tmp/inkbird-package && zip -qr "$GITHUB_WORKSPACE/live/inkbird/Inkbird-Mac.zip" Inkbird-Mac)
           unzip -t live/inkbird/Inkbird-Mac.zip
+      - name: Include the control centre and preserve the historical snapshot
+        run: |
+          mkdir -p live/live live/public/podcasts
+          mv live/index.html live/live/index.html
+          sed -i 's|href="./learning.html"|href="../learning.html"|g' live/live/index.html
+          cp index.html live/
+          cp public/podcast-dock.js public/podcast-launcher-v3.js live/public/
+          cp public/podcasts/homelab.json live/public/podcasts/
       - name: Upload static snapshot
         uses: actions/upload-pages-artifact@v4
         with:
