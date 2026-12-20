@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-20T18:37:57+00:00",
+ "updated_from_feed_at_utc": "2026-12-20T22:31:52+00:00",
  "fields": {},
  "hours": [
   {
@@ -7467,18 +7467,82 @@
   },
   {
    "hour_utc": "2026-12-20T18:00:00Z",
-   "samples": 16,
+   "samples": 25,
    "temp_c": {
-    "min": 29.43,
+    "min": 29.4,
     "max": 29.69,
-    "mean": 29.57
+    "mean": 29.53
    },
    "humidity_pct": {
     "min": 38.22,
-    "max": 38.51,
-    "mean": 38.34
+    "max": 38.68,
+    "mean": 38.41
    },
-   "dew_point_c_mean": 13.89,
+   "dew_point_c_mean": 13.88,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T19:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 29.21,
+    "max": 29.56,
+    "mean": 29.37
+   },
+   "humidity_pct": {
+    "min": 38.5,
+    "max": 38.82,
+    "mean": 38.68
+   },
+   "dew_point_c_mean": 13.84,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T20:00:00Z",
+   "samples": 26,
+   "temp_c": {
+    "min": 29.21,
+    "max": 29.69,
+    "mean": 29.44
+   },
+   "humidity_pct": {
+    "min": 38.82,
+    "max": 39.09,
+    "mean": 38.94
+   },
+   "dew_point_c_mean": 14.01,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T21:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 27.79,
+    "max": 29.81,
+    "mean": 29.12
+   },
+   "humidity_pct": {
+    "min": 38.73,
+    "max": 51.6,
+    "mean": 43.34
+   },
+   "dew_point_c_mean": 15.39,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T22:00:00Z",
+   "samples": 14,
+   "temp_c": {
+    "min": 28.18,
+    "max": 28.42,
+    "mean": 28.24
+   },
+   "humidity_pct": {
+    "min": 50.63,
+    "max": 52.53,
+    "mean": 51.4
+   },
+   "dew_point_c_mean": 17.26,
    "source": "imac"
   }
  ]
