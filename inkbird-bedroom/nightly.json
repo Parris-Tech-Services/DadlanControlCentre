@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generated_at_utc": "2026-12-20T12:50:30.111611+00:00",
+  "generated_at_utc": "2026-12-20T13:10:28.855266+00:00",
   "room": "Kids' bedroom",
   "note": "Onset is a fixed-time proxy (last reading before 21:00 local), not a measured sleep onset. This room is not the owner's sleeping environment, so these are indirect environmental values.",
   "nights": [
     {
       "night_ending": "2026-12-20",
-      "samples": 10,
-      "hours_covered": 10,
+      "samples": 9,
+      "hours_covered": 9,
       "onset_temp_c": 22.7,
-      "mean_temp_c": 23.29,
+      "mean_temp_c": 23.26,
       "min_temp_c": 22.7,
       "max_temp_c": 23.7,
       "range_c": 1.0,
       "swings": 0,
-      "mean_humidity_pct": 69.03,
+      "mean_humidity_pct": 68.64,
       "min_humidity_pct": 67.8,
-      "max_humidity_pct": 71.0,
-      "first_local": "2026-12-19T23:00:22+11:00",
+      "max_humidity_pct": 69.5,
+      "first_local": "2026-12-20T00:00:24+11:00",
       "last_local": "2026-12-20T08:00:25+11:00"
     },
     {
       "night_ending": "2026-12-21",
-      "samples": 6,
-      "hours_covered": 6,
-      "onset_temp_c": 25.8,
-      "mean_temp_c": 25.73,
+      "samples": 7,
+      "hours_covered": 7,
+      "onset_temp_c": 25.6,
+      "mean_temp_c": 25.71,
       "min_temp_c": 25.6,
       "max_temp_c": 25.9,
       "range_c": 0.3,
@@ -34,7 +34,7 @@
       "min_humidity_pct": 44.9,
       "max_humidity_pct": 47.8,
       "first_local": "2026-12-20T18:00:25+11:00",
-      "last_local": "2026-12-20T23:00:21+11:00"
+      "last_local": "2026-12-21T00:00:22+11:00"
     }
   ]
 }
