@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2026-12-20T06:37:38+00:00",
+ "updated_from_feed_at_utc": "2026-12-20T13:34:06+00:00",
  "fields": {},
  "hours": [
   {
@@ -7275,18 +7275,130 @@
   },
   {
    "hour_utc": "2026-12-20T06:00:00Z",
-   "samples": 16,
+   "samples": 25,
    "temp_c": {
-    "min": 31.07,
+    "min": 31.01,
     "max": 31.95,
-    "mean": 31.52
+    "mean": 31.42
    },
    "humidity_pct": {
     "min": 28.71,
     "max": 32.67,
-    "mean": 29.8
+    "mean": 29.69
    },
-   "dew_point_c_mean": 11.73,
+   "dew_point_c_mean": 11.59,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T07:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 30.75,
+    "max": 31.54,
+    "mean": 31.18
+   },
+   "humidity_pct": {
+    "min": 29.64,
+    "max": 30.83,
+    "mean": 30.24
+   },
+   "dew_point_c_mean": 11.67,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T08:00:00Z",
+   "samples": 23,
+   "temp_c": {
+    "min": 30.0,
+    "max": 30.82,
+    "mean": 30.3
+   },
+   "humidity_pct": {
+    "min": 30.0,
+    "max": 31.65,
+    "mean": 30.79
+   },
+   "dew_point_c_mean": 11.18,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T09:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 29.24,
+    "max": 30.07,
+    "mean": 29.76
+   },
+   "humidity_pct": {
+    "min": 30.27,
+    "max": 31.02,
+    "mean": 30.77
+   },
+   "dew_point_c_mean": 10.7,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T10:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 28.87,
+    "max": 29.43,
+    "mean": 29.19
+   },
+   "humidity_pct": {
+    "min": 29.87,
+    "max": 33.11,
+    "mean": 30.55
+   },
+   "dew_point_c_mean": 10.1,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T11:00:00Z",
+   "samples": 26,
+   "temp_c": {
+    "min": 29.19,
+    "max": 30.07,
+    "mean": 29.71
+   },
+   "humidity_pct": {
+    "min": 33.41,
+    "max": 35.23,
+    "mean": 34.71
+   },
+   "dew_point_c_mean": 12.48,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T12:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 30.0,
+    "max": 30.25,
+    "mean": 30.15
+   },
+   "humidity_pct": {
+    "min": 35.13,
+    "max": 35.49,
+    "mean": 35.3
+   },
+   "dew_point_c_mean": 13.13,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-20T13:00:00Z",
+   "samples": 15,
+   "temp_c": {
+    "min": 30.18,
+    "max": 30.37,
+    "mean": 30.26
+   },
+   "humidity_pct": {
+    "min": 35.29,
+    "max": 35.5,
+    "mean": 35.4
+   },
+   "dew_point_c_mean": 13.27,
    "source": "imac"
   }
  ]
