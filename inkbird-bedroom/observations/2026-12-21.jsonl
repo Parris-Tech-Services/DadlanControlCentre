@@ -49,3 +49,5 @@
 {"metric":"humidity_percent","ts":1797890423,"value":61.7}
 {"metric":"temperature_c","ts":1797893216,"value":24.1}
 {"metric":"humidity_percent","ts":1797893217,"value":66.8}
+{"metric":"temperature_c","ts":1797894024,"value":24.2}
+{"metric":"humidity_percent","ts":1797894024,"value":70.0}
