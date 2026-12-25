@@ -12,12 +12,12 @@
     "dew_point_c": 13.0,
     "battery_percent": 91.0
   },
-  "published_at_utc": "2026-12-25T16:10:43+00:00",
+  "published_at_utc": "2026-12-25T16:50:28+00:00",
   "interval": "hourly aggregates",
   "updated_hour_utc": "2026-12-25T16:00:00+00:00",
   "status": {
     "stale": false,
-    "age_seconds": 620,
+    "age_seconds": 3005,
     "gap_hours_last_48h": []
   },
   "recent": [
