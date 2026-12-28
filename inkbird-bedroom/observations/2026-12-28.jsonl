@@ -1,2 +1,4 @@
 {"metric":"temperature_c","ts":1798416024,"value":25.5}
 {"metric":"humidity_percent","ts":1798416025,"value":60.5}
+{"metric":"temperature_c","ts":1798418836,"value":26.2}
+{"metric":"humidity_percent","ts":1798418837,"value":59.4}
