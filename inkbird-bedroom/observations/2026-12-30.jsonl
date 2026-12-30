@@ -12,3 +12,5 @@
 {"metric":"temperature_c","ts":1798596023,"value":28.3}
 {"metric":"humidity_percent","ts":1798596023,"value":51.7}
 {"metric":"battery_percent","ts":1798596024,"value":90.0}
+{"metric":"temperature_c","ts":1798599623,"value":28.2}
+{"metric":"humidity_percent","ts":1798599624,"value":46.8}
