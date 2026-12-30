@@ -226,3 +226,7 @@ The highest-priority unresolved loose-stock identities are:
 ## Provenance note
 
 This reconstruction comes from user-visible ChatGPT conversations and hardware photos/screenshots supplied by Josh, plus DadLAN benchmark/diagnostic outputs discussed in those chats. Original photo binaries are not embedded in this repository by this commit; this document records what the photos and diagnostic screens established and distinguishes certainty from inference.
+
+## Historical label caution — 30 December 2026
+
+The old numbered inventory remains a dated historical record. Later physical labels may differ. In particular, never infer SSD ownership or device identity by reusing a numeric label alone; match the physical device and drive evidence. The current owner inventory is maintained privately. Historical evidence above is preserved unchanged.
