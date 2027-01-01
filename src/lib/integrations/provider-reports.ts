@@ -60,7 +60,25 @@ function metricsFor(p: Provider, data: Obj): Record<string, number> | undefined 
   if (p.kind === "action1") return action1(data);
   if (data.schema_version !== 1 || data.kind !== p.kind) return;
   if (p.kind === "provider-import") return imported(p,data);
-  if (p.id === "mac-doctor" && object(object(data.results)?.system)?.platform !== "darwin") return;
+  if (p.id === "mac-doctor") {
+    const results=object(data.results), system=object(results?.system);
+    if(system?.platform!=="darwin")return;
+    const metrics=engineCounts(data);
+    if(!metrics)return;
+    if(system.status==="observed"){
+      if(count(system.totalMemoryBytes)&&system.totalMemoryBytes>0)metrics.ram_total_MiB=Math.floor(system.totalMemoryBytes/1048576);
+      if(count(system.freeMemoryBytes)&&count(system.totalMemoryBytes)&&system.freeMemoryBytes<=system.totalMemoryBytes)metrics.ram_free_MiB=Math.floor(system.freeMemoryBytes/1048576);
+      if(count(system.logicalCpus)&&system.logicalCpus>0)metrics.logical_CPU_count=system.logicalCpus;
+    }
+    const output=(key:string)=>{const r=object(results?.[key]);return r?.status==="observed"&&typeof r.output==="string"?r.output:"";};
+    const pct=(value:string|undefined)=>{if(value===undefined)return;const n=Number(value);return Number.isInteger(n)&&n>=0&&n<=100?n:undefined;};
+    const memory=pct(output("memoryPressure").match(/System-wide memory free percentage:\s*(\d{1,3})%/i)?.[1]);
+    if(memory!==undefined)metrics.memory_free_percent=memory;
+    const dataLine=output("diskUsage").split("\n").find(line=>line.trimEnd().endsWith(" /System/Volumes/Data"));
+    const used=pct(dataLine?.match(/\s(\d{1,3})%\s/)?.[1]);
+    if(used!==undefined)metrics.data_volume_used_percent=used;
+    return metrics;
+  }
   return engineCounts(data);
 }
 export function summariseReport(p: Provider, value: unknown, receivedMs: number, now = Date.now()): ProviderReport {
