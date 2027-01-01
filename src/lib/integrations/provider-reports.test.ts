@@ -16,3 +16,19 @@ describe("provider evidence",()=>{
 });
 
 it("does not refresh a historical Fedora scan by importing it again",()=>{const fedora=providers.find(x=>x.id==="fedora-doctor")!;const data={schema_version:1,kind:"provider-import",provider:"fedora-doctor",generated:new Date(now).toISOString(),summary:{status:"unverified-import",counts:{critical:1,warning:4,info:5},sourceGenerated:new Date(now-172800000).toISOString()}};expect(summariseReport(fedora,data,now,now).state).toBe("stale");});
+
+it("shows only observed numeric Mac metrics; does not leak raw outputs",()=>{
+ const mac=providers.find(x=>x.id==="mac-doctor")!;
+ const d={schema_version:1,kind:"local-doctor",generated:new Date(now).toISOString(),results:{
+  system:{status:"observed",platform:"darwin",totalMemoryBytes:8589934592,freeMemoryBytes:1073741824,logicalCpus:4},
+  memoryPressure:{status:"observed",output:"System-wide memory free percentage: 62%"},
+  diskUsage:{status:"observed",output:"/dev/disk3 100G 30G 70G 30% 0 0 0% /System/Volumes/Data"},
+  processes:{status:"observed",output:"PRIVATE process name"}
+ }};
+ const r=summariseReport(mac,d,now,now);
+ expect(r.metrics).toMatchObject({ram_total_MiB:8192,ram_free_MiB:1024,logical_CPU_count:4,memory_free_percent:62,data_volume_used_percent:30});
+ expect(JSON.stringify(r)).not.toContain("PRIVATE");
+ d.results.memoryPressure.status="unknown";d.results.diskUsage.output="invalid 999% /System/Volumes/Data";
+ const missing=summariseReport(mac,d,now,now);
+ expect(missing.metrics.memory_free_percent).toBeUndefined();expect(missing.metrics.data_volume_used_percent).toBeUndefined();
+});
