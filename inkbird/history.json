@@ -1,7 +1,7 @@
 {
  "about": "Room temperature and humidity (Inkbird IBS-TH2 Plus), hourly. Every row ever published, oldest first; a later copy of the same row wins.",
  "source_latest": "https://raw.githubusercontent.com/Parris-Tech-Services/DadlanControlCentre/data/inkbird/latest.json",
- "updated_from_feed_at_utc": "2027-01-01T12:32:15+00:00",
+ "updated_from_feed_at_utc": "2027-01-02T01:15:19+00:00",
  "fields": {},
  "hours": [
   {
@@ -3958,7 +3958,7 @@
   },
   {
    "hour_utc": "2026-12-12T01:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 25.06,
     "max": 25.69,
@@ -3967,10 +3967,10 @@
    "humidity_pct": {
     "min": 58.87,
     "max": 62.83,
-    "mean": 60.37
+    "mean": 60.32
    },
-   "dew_point_c_mean": 17.22,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 17.21,
+   "recovered_samples": 8,
    "source": "imac"
   },
   {
@@ -3992,41 +3992,41 @@
   },
   {
    "hour_utc": "2026-12-12T03:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 27.04,
     "max": 27.41,
-    "mean": 27.21
+    "mean": 27.2
    },
    "humidity_pct": {
     "min": 51.92,
     "max": 53.37,
-    "mean": 52.65
+    "mean": 52.64
    },
-   "dew_point_c_mean": 16.69,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 16.68,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T04:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
-    "min": 26.69,
+    "min": 26.66,
     "max": 27.41,
-    "mean": 27.13
+    "mean": 27.12
    },
    "humidity_pct": {
     "min": 51.33,
     "max": 53.66,
-    "mean": 52.36
+    "mean": 52.38
    },
    "dew_point_c_mean": 16.53,
-   "recovered_samples": 5,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T05:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 26.6,
     "max": 27.23,
@@ -4035,49 +4035,49 @@
    "humidity_pct": {
     "min": 49.9,
     "max": 54.03,
-    "mean": 51.58
+    "mean": 51.57
    },
    "dew_point_c_mean": 16.1,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T06:00:00Z",
-   "samples": 28,
+   "samples": 33,
    "temp_c": {
     "min": 25.91,
     "max": 27.11,
-    "mean": 26.51
+    "mean": 26.46
    },
    "humidity_pct": {
     "min": 50.86,
     "max": 53.75,
-    "mean": 52.09
+    "mean": 52.21
    },
-   "dew_point_c_mean": 15.88,
-   "recovered_samples": 13,
+   "dew_point_c_mean": 15.86,
+   "recovered_samples": 18,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T07:00:00Z",
-   "samples": 27,
+   "samples": 31,
    "temp_c": {
     "min": 25.59,
     "max": 26.16,
-    "mean": 25.93
+    "mean": 25.92
    },
    "humidity_pct": {
     "min": 52.42,
     "max": 53.93,
-    "mean": 53.17
+    "mean": 53.21
    },
-   "dew_point_c_mean": 15.67,
-   "recovered_samples": 11,
+   "dew_point_c_mean": 15.66,
+   "recovered_samples": 15,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T08:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 25.27,
     "max": 25.78,
@@ -4086,10 +4086,10 @@
    "humidity_pct": {
     "min": 52.94,
     "max": 55.99,
-    "mean": 54.55
+    "mean": 54.58
    },
-   "dew_point_c_mean": 15.71,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 15.72,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -4111,19 +4111,19 @@
   },
   {
    "hour_utc": "2026-12-12T10:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 24.57,
     "max": 25.66,
-    "mean": 24.89
+    "mean": 24.9
    },
    "humidity_pct": {
     "min": 56.57,
     "max": 58.39,
-    "mean": 57.63
+    "mean": 57.6
    },
    "dew_point_c_mean": 15.96,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
@@ -4145,7 +4145,7 @@
   },
   {
    "hour_utc": "2026-12-12T12:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 26.94,
     "max": 27.73,
@@ -4154,15 +4154,15 @@
    "humidity_pct": {
     "min": 50.06,
     "max": 54.38,
-    "mean": 53.39
+    "mean": 53.4
    },
-   "dew_point_c_mean": 17.13,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 17.14,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T13:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 26.79,
     "max": 28.11,
@@ -4171,10 +4171,10 @@
    "humidity_pct": {
     "min": 50.17,
     "max": 52.23,
-    "mean": 50.88
+    "mean": 50.87
    },
-   "dew_point_c_mean": 16.71,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 16.7,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
@@ -4213,7 +4213,7 @@
   },
   {
    "hour_utc": "2026-12-12T16:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 24.91,
     "max": 25.59,
@@ -4225,29 +4225,29 @@
     "mean": 51.96
    },
    "dew_point_c_mean": 14.71,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T17:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 24.64,
     "max": 25.16,
-    "mean": 24.98
+    "mean": 24.97
    },
    "humidity_pct": {
     "min": 51.71,
     "max": 52.11,
-    "mean": 51.94
+    "mean": 51.95
    },
    "dew_point_c_mean": 14.42,
-   "recovered_samples": 3,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T18:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 24.42,
     "max": 24.91,
@@ -4256,15 +4256,15 @@
    "humidity_pct": {
     "min": 51.67,
     "max": 51.94,
-    "mean": 51.82
+    "mean": 51.81
    },
    "dew_point_c_mean": 14.12,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-12T19:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 24.53,
     "max": 24.71,
@@ -4272,164 +4272,164 @@
    },
    "humidity_pct": {
     "min": 51.2,
-    "max": 52.93,
-    "mean": 51.63
+    "max": 53.43,
+    "mean": 51.7
    },
-   "dew_point_c_mean": 13.99,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-12T20:00:00Z",
-   "samples": 28,
-   "temp_c": {
-    "min": 24.59,
-    "max": 24.91,
-    "mean": 24.73
-   },
-   "humidity_pct": {
-    "min": 50.93,
-    "max": 53.38,
-    "mean": 52.05
-   },
-   "dew_point_c_mean": 14.22,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-12T21:00:00Z",
-   "samples": 26,
-   "temp_c": {
-    "min": 24.77,
-    "max": 25.4,
-    "mean": 25.1
-   },
-   "humidity_pct": {
-    "min": 50.76,
-    "max": 51.24,
-    "mean": 50.99
-   },
-   "dew_point_c_mean": 14.25,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-12T22:00:00Z",
-   "samples": 28,
-   "temp_c": {
-    "min": 25.21,
-    "max": 25.66,
-    "mean": 25.47
-   },
-   "humidity_pct": {
-    "min": 51.0,
-    "max": 77.29,
-    "mean": 71.43
-   },
-   "dew_point_c_mean": 19.92,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-12T23:00:00Z",
-   "samples": 26,
-   "temp_c": {
-    "min": 25.63,
-    "max": 26.04,
-    "mean": 25.8
-   },
-   "humidity_pct": {
-    "min": 76.09,
-    "max": 77.61,
-    "mean": 76.9
-   },
-   "dew_point_c_mean": 21.44,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-13T00:00:00Z",
-   "samples": 28,
-   "temp_c": {
-    "min": 26.15,
-    "max": 26.71,
-    "mean": 26.36
-   },
-   "humidity_pct": {
-    "min": 74.95,
-    "max": 77.23,
-    "mean": 76.28
-   },
-   "dew_point_c_mean": 21.84,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-13T01:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 26.4,
-    "max": 27.04,
-    "mean": 26.7
-   },
-   "humidity_pct": {
-    "min": 64.94,
-    "max": 75.43,
-    "mean": 70.52
-   },
-   "dew_point_c_mean": 20.89,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-13T02:00:00Z",
-   "samples": 25,
-   "temp_c": {
-    "min": 26.6,
-    "max": 27.1,
-    "mean": 26.8
-   },
-   "humidity_pct": {
-    "min": 62.1,
-    "max": 66.49,
-    "mean": 64.59
-   },
-   "dew_point_c_mean": 19.56,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-13T03:00:00Z",
-   "samples": 29,
-   "temp_c": {
-    "min": 26.64,
-    "max": 27.67,
-    "mean": 27.06
-   },
-   "humidity_pct": {
-    "min": 60.33,
-    "max": 64.15,
-    "mean": 62.65
-   },
-   "dew_point_c_mean": 19.32,
+   "dew_point_c_mean": 14.02,
    "recovered_samples": 4,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-13T04:00:00Z",
+   "hour_utc": "2026-12-12T20:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 24.59,
+    "max": 24.91,
+    "mean": 24.72
+   },
+   "humidity_pct": {
+    "min": 50.93,
+    "max": 53.38,
+    "mean": 52.03
+   },
+   "dew_point_c_mean": 14.21,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-12T21:00:00Z",
+   "samples": 28,
+   "temp_c": {
+    "min": 24.77,
+    "max": 25.66,
+    "mean": 25.12
+   },
+   "humidity_pct": {
+    "min": 50.76,
+    "max": 70.89,
+    "mean": 51.7
+   },
+   "dew_point_c_mean": 14.48,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-12T22:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 25.21,
+    "max": 25.66,
+    "mean": 25.46
+   },
+   "humidity_pct": {
+    "min": 51.0,
+    "max": 77.29,
+    "mean": 71.58
+   },
+   "dew_point_c_mean": 19.95,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-12T23:00:00Z",
+   "samples": 28,
+   "temp_c": {
+    "min": 25.63,
+    "max": 26.13,
+    "mean": 25.81
+   },
+   "humidity_pct": {
+    "min": 76.09,
+    "max": 77.61,
+    "mean": 76.88
+   },
+   "dew_point_c_mean": 21.44,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-13T00:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 26.15,
+    "max": 26.71,
+    "mean": 26.37
+   },
+   "humidity_pct": {
+    "min": 74.95,
+    "max": 77.23,
+    "mean": 76.27
+   },
+   "dew_point_c_mean": 21.85,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-13T01:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 26.4,
+    "max": 27.04,
+    "mean": 26.72
+   },
+   "humidity_pct": {
+    "min": 64.94,
+    "max": 75.43,
+    "mean": 70.43
+   },
+   "dew_point_c_mean": 20.89,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-13T02:00:00Z",
    "samples": 27,
+   "temp_c": {
+    "min": 26.6,
+    "max": 27.1,
+    "mean": 26.79
+   },
+   "humidity_pct": {
+    "min": 62.1,
+    "max": 66.49,
+    "mean": 64.53
+   },
+   "dew_point_c_mean": 19.54,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-13T03:00:00Z",
+   "samples": 30,
+   "temp_c": {
+    "min": 26.64,
+    "max": 27.67,
+    "mean": 27.08
+   },
+   "humidity_pct": {
+    "min": 59.48,
+    "max": 64.15,
+    "mean": 62.55
+   },
+   "dew_point_c_mean": 19.31,
+   "recovered_samples": 5,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-13T04:00:00Z",
+   "samples": 28,
    "temp_c": {
     "min": 27.39,
     "max": 28.05,
-    "mean": 27.71
+    "mean": 27.72
    },
    "humidity_pct": {
     "min": 57.51,
     "max": 61.79,
-    "mean": 60.51
+    "mean": 60.45
    },
    "dew_point_c_mean": 19.37,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -4451,36 +4451,36 @@
   },
   {
    "hour_utc": "2026-12-13T06:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 27.55,
     "max": 28.67,
-    "mean": 27.86
+    "mean": 27.85
    },
    "humidity_pct": {
     "min": 55.5,
     "max": 59.25,
-    "mean": 57.99
+    "mean": 58.03
    },
    "dew_point_c_mean": 18.83,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T07:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 28.48,
     "max": 29.43,
-    "mean": 29.05
+    "mean": 29.04
    },
    "humidity_pct": {
-    "min": 43.71,
+    "min": 42.8,
     "max": 55.97,
-    "mean": 49.0
+    "mean": 48.7
    },
-   "dew_point_c_mean": 17.25,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 17.15,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -4536,24 +4536,24 @@
   },
   {
    "hour_utc": "2026-12-13T11:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 27.16,
     "max": 27.55,
-    "mean": 27.29
+    "mean": 27.28
    },
    "humidity_pct": {
     "min": 40.12,
     "max": 45.67,
-    "mean": 42.95
+    "mean": 42.99
    },
-   "dew_point_c_mean": 13.59,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 13.6,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T12:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 27.36,
     "max": 27.98,
@@ -4561,16 +4561,16 @@
    },
    "humidity_pct": {
     "min": 45.6,
-    "max": 46.46,
-    "mean": 46.0
+    "max": 46.62,
+    "mean": 46.02
    },
-   "dew_point_c_mean": 15.05,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 15.06,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T13:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 27.89,
     "max": 28.18,
@@ -4579,15 +4579,15 @@
    "humidity_pct": {
     "min": 46.26,
     "max": 47.88,
-    "mean": 47.11
+    "mean": 47.14
    },
-   "dew_point_c_mean": 15.66,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 15.67,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T14:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 27.93,
     "max": 28.18,
@@ -4595,16 +4595,16 @@
    },
    "humidity_pct": {
     "min": 47.93,
-    "max": 48.91,
-    "mean": 48.44
+    "max": 48.96,
+    "mean": 48.46
    },
-   "dew_point_c_mean": 16.13,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 16.14,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T15:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 27.93,
     "max": 28.2,
@@ -4616,16 +4616,16 @@
     "mean": 49.17
    },
    "dew_point_c_mean": 16.38,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-13T16:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 27.93,
     "max": 28.2,
-    "mean": 28.03
+    "mean": 28.04
    },
    "humidity_pct": {
     "min": 49.38,
@@ -4633,7 +4633,7 @@
     "mean": 49.61
    },
    "dew_point_c_mean": 16.51,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -4859,41 +4859,41 @@
   },
   {
    "hour_utc": "2026-12-14T06:00:00Z",
-   "samples": 31,
+   "samples": 37,
    "temp_c": {
     "min": 27.98,
     "max": 29.3,
-    "mean": 28.63
+    "mean": 28.57
    },
    "humidity_pct": {
     "min": 36.42,
     "max": 43.3,
-    "mean": 39.16
+    "mean": 38.91
    },
-   "dew_point_c_mean": 13.37,
-   "recovered_samples": 16,
+   "dew_point_c_mean": 13.23,
+   "recovered_samples": 22,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T07:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.32,
     "max": 28.18,
-    "mean": 27.78
+    "mean": 27.77
    },
    "humidity_pct": {
     "min": 35.71,
     "max": 37.17,
     "mean": 36.37
    },
-   "dew_point_c_mean": 11.5,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 11.48,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T08:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.16,
     "max": 28.18,
@@ -4905,29 +4905,29 @@
     "mean": 37.14
    },
    "dew_point_c_mean": 11.66,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T09:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.67,
     "max": 27.41,
-    "mean": 27.0
+    "mean": 26.99
    },
    "humidity_pct": {
     "min": 35.8,
     "max": 36.74,
     "mean": 36.19
    },
-   "dew_point_c_mean": 10.73,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 10.72,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T10:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.54,
     "max": 27.19,
@@ -4936,15 +4936,15 @@
    "humidity_pct": {
     "min": 36.14,
     "max": 38.82,
-    "mean": 37.07
+    "mean": 37.11
    },
-   "dew_point_c_mean": 10.95,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 10.97,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T11:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.92,
     "max": 27.41,
@@ -4953,32 +4953,32 @@
    "humidity_pct": {
     "min": 37.92,
     "max": 43.34,
-    "mean": 40.26
+    "mean": 40.36
    },
-   "dew_point_c_mean": 12.49,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 12.53,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T12:00:00Z",
-   "samples": 27,
+   "samples": 31,
    "temp_c": {
-    "min": 26.92,
+    "min": 26.79,
     "max": 27.15,
-    "mean": 27.02
+    "mean": 27.01
    },
    "humidity_pct": {
     "min": 42.16,
     "max": 46.76,
-    "mean": 44.03
+    "mean": 44.13
    },
-   "dew_point_c_mean": 13.73,
-   "recovered_samples": 9,
+   "dew_point_c_mean": 13.76,
+   "recovered_samples": 13,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T13:00:00Z",
-   "samples": 25,
+   "samples": 29,
    "temp_c": {
     "min": 26.68,
     "max": 27.11,
@@ -4987,27 +4987,27 @@
    "humidity_pct": {
     "min": 45.35,
     "max": 48.28,
-    "mean": 46.81
+    "mean": 46.88
    },
-   "dew_point_c_mean": 14.58,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 14.6,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T14:00:00Z",
-   "samples": 24,
+   "samples": 28,
    "temp_c": {
     "min": 26.66,
     "max": 27.11,
-    "mean": 26.83
+    "mean": 26.82
    },
    "humidity_pct": {
     "min": 47.76,
     "max": 49.82,
-    "mean": 48.53
+    "mean": 48.56
    },
-   "dew_point_c_mean": 15.06,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 15.07,
+   "recovered_samples": 9,
    "source": "imac"
   },
   {
@@ -5046,24 +5046,24 @@
   },
   {
    "hour_utc": "2026-12-14T17:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 26.16,
     "max": 26.66,
-    "mean": 26.47
+    "mean": 26.46
    },
    "humidity_pct": {
     "min": 51.23,
     "max": 53.14,
-    "mean": 51.86
+    "mean": 51.88
    },
    "dew_point_c_mean": 15.77,
-   "recovered_samples": 2,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T18:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 26.16,
     "max": 26.52,
@@ -5072,10 +5072,10 @@
    "humidity_pct": {
     "min": 52.54,
     "max": 53.86,
-    "mean": 53.15
+    "mean": 53.16
    },
    "dew_point_c_mean": 16.03,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -5097,7 +5097,7 @@
   },
   {
    "hour_utc": "2026-12-14T20:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 26.4,
     "max": 27.41,
@@ -5106,15 +5106,15 @@
    "humidity_pct": {
     "min": 54.57,
     "max": 64.8,
-    "mean": 55.33
+    "mean": 55.34
    },
    "dew_point_c_mean": 16.91,
-   "recovered_samples": 3,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T21:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 26.64,
     "max": 27.34,
@@ -5123,49 +5123,49 @@
    "humidity_pct": {
     "min": 55.43,
     "max": 76.98,
-    "mean": 64.24
+    "mean": 64.57
    },
-   "dew_point_c_mean": 19.63,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 19.71,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T22:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
-    "min": 26.53,
+    "min": 26.52,
     "max": 26.92,
-    "mean": 26.7
+    "mean": 26.69
    },
    "humidity_pct": {
     "min": 72.91,
     "max": 77.78,
-    "mean": 76.29
+    "mean": 76.33
    },
    "dew_point_c_mean": 22.18,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-14T23:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
-    "min": 26.53,
+    "min": 26.41,
     "max": 26.89,
-    "mean": 26.66
+    "mean": 26.65
    },
    "humidity_pct": {
     "min": 77.13,
     "max": 78.13,
-    "mean": 77.7
+    "mean": 77.71
    },
-   "dew_point_c_mean": 22.44,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 22.43,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T00:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 26.54,
     "max": 26.92,
@@ -5173,11 +5173,11 @@
    },
    "humidity_pct": {
     "min": 77.18,
-    "max": 78.89,
-    "mean": 78.19
+    "max": 79.32,
+    "mean": 78.21
    },
    "dew_point_c_mean": 22.58,
-   "recovered_samples": 2,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -5199,7 +5199,7 @@
   },
   {
    "hour_utc": "2026-12-15T02:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 26.92,
     "max": 27.28,
@@ -5208,15 +5208,15 @@
    "humidity_pct": {
     "min": 75.0,
     "max": 78.83,
-    "mean": 77.08
+    "mean": 77.06
    },
    "dew_point_c_mean": 22.7,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T03:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 26.72,
     "max": 27.29,
@@ -5225,10 +5225,10 @@
    "humidity_pct": {
     "min": 75.56,
     "max": 77.79,
-    "mean": 76.72
+    "mean": 76.7
    },
-   "dew_point_c_mean": 22.52,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 22.5,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
@@ -5250,109 +5250,109 @@
   },
   {
    "hour_utc": "2026-12-15T05:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 27.14,
     "max": 27.61,
-    "mean": 27.43
+    "mean": 27.44
    },
    "humidity_pct": {
     "min": 75.99,
     "max": 77.36,
-    "mean": 76.74
+    "mean": 76.75
    },
-   "dew_point_c_mean": 22.98,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 22.99,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T06:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
-    "min": 26.92,
+    "min": 26.79,
     "max": 27.39,
-    "mean": 27.19
+    "mean": 27.18
    },
    "humidity_pct": {
     "min": 76.02,
     "max": 77.14,
-    "mean": 76.56
+    "mean": 76.55
    },
-   "dew_point_c_mean": 22.71,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-15T07:00:00Z",
-   "samples": 29,
-   "temp_c": {
-    "min": 25.0,
-    "max": 26.92,
-    "mean": 26.26
-   },
-   "humidity_pct": {
-    "min": 72.61,
-    "max": 78.41,
-    "mean": 75.95
-   },
-   "dew_point_c_mean": 21.68,
+   "dew_point_c_mean": 22.7,
    "recovered_samples": 3,
    "source": "imac"
   },
   {
+   "hour_utc": "2026-12-15T07:00:00Z",
+   "samples": 30,
+   "temp_c": {
+    "min": 25.0,
+    "max": 26.92,
+    "mean": 26.25
+   },
+   "humidity_pct": {
+    "min": 72.61,
+    "max": 78.41,
+    "mean": 75.84
+   },
+   "dew_point_c_mean": 21.65,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
    "hour_utc": "2026-12-15T08:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 24.91,
-    "max": 26.6,
-    "mean": 25.23
+    "max": 26.79,
+    "mean": 25.28
    },
    "humidity_pct": {
     "min": 70.46,
     "max": 79.08,
-    "mean": 77.14
+    "mean": 76.96
    },
-   "dew_point_c_mean": 20.93,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 20.95,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T09:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 25.91,
     "max": 26.92,
-    "mean": 26.47
+    "mean": 26.45
    },
    "humidity_pct": {
-    "min": 44.76,
+    "min": 44.7,
     "max": 76.08,
-    "mean": 61.94
+    "mean": 61.34
    },
-   "dew_point_c_mean": 18.58,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 18.41,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T10:00:00Z",
-   "samples": 29,
+   "samples": 31,
    "temp_c": {
-    "min": 25.72,
+    "min": 25.7,
     "max": 26.16,
-    "mean": 25.95
+    "mean": 25.94
    },
    "humidity_pct": {
-    "min": 43.01,
+    "min": 42.96,
     "max": 48.08,
-    "mean": 44.38
+    "mean": 44.3
    },
-   "dew_point_c_mean": 12.89,
-   "recovered_samples": 8,
+   "dew_point_c_mean": 12.85,
+   "recovered_samples": 10,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T11:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 25.68,
     "max": 26.28,
@@ -5361,10 +5361,10 @@
    "humidity_pct": {
     "min": 43.0,
     "max": 55.99,
-    "mean": 48.87
+    "mean": 48.89
    },
-   "dew_point_c_mean": 14.42,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 14.43,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -5386,7 +5386,7 @@
   },
   {
    "hour_utc": "2026-12-15T13:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 26.54,
     "max": 26.72,
@@ -5398,41 +5398,41 @@
     "mean": 56.79
    },
    "dew_point_c_mean": 17.34,
-   "recovered_samples": 4,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T14:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
-    "min": 26.47,
+    "min": 26.41,
     "max": 26.76,
-    "mean": 26.61
+    "mean": 26.6
    },
    "humidity_pct": {
     "min": 57.11,
     "max": 58.09,
-    "mean": 57.62
+    "mean": 57.63
    },
    "dew_point_c_mean": 17.56,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T15:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
-    "min": 26.41,
-    "max": 26.65,
+    "min": 26.4,
+    "max": 26.66,
     "mean": 26.55
    },
    "humidity_pct": {
     "min": 58.01,
     "max": 58.84,
-    "mean": 58.32
+    "mean": 58.33
    },
    "dew_point_c_mean": 17.7,
-   "recovered_samples": 3,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
@@ -5454,36 +5454,36 @@
   },
   {
    "hour_utc": "2026-12-15T17:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
-    "min": 26.28,
+    "min": 26.27,
     "max": 26.6,
-    "mean": 26.41
+    "mean": 26.4
    },
    "humidity_pct": {
     "min": 58.85,
     "max": 59.41,
-    "mean": 59.1
+    "mean": 59.11
    },
    "dew_point_c_mean": 17.77,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T18:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 26.1,
     "max": 26.54,
-    "mean": 26.3
+    "mean": 26.29
    },
    "humidity_pct": {
     "min": 59.16,
     "max": 63.02,
-    "mean": 59.84
+    "mean": 59.91
    },
-   "dew_point_c_mean": 17.87,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 17.88,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -5505,75 +5505,75 @@
   },
   {
    "hour_utc": "2026-12-15T20:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 25.89,
-    "max": 26.1,
+    "max": 26.16,
     "mean": 25.98
    },
    "humidity_pct": {
-    "min": 63.8,
+    "min": 63.58,
     "max": 64.35,
-    "mean": 64.05
+    "mean": 64.03
    },
    "dew_point_c_mean": 18.65,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-15T21:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 26.1,
     "max": 26.54,
-    "mean": 26.32
+    "mean": 26.33
    },
    "humidity_pct": {
     "min": 57.76,
     "max": 64.27,
-    "mean": 61.83
+    "mean": 61.73
    },
-   "dew_point_c_mean": 18.42,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-15T22:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 26.41,
-    "max": 26.94,
-    "mean": 26.64
-   },
-   "humidity_pct": {
-    "min": 46.81,
-    "max": 59.0,
-    "mean": 57.2
-   },
-   "dew_point_c_mean": 17.48,
+   "dew_point_c_mean": 18.39,
    "recovered_samples": 2,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-15T23:00:00Z",
+   "hour_utc": "2026-12-15T22:00:00Z",
    "samples": 29,
+   "temp_c": {
+    "min": 26.41,
+    "max": 26.94,
+    "mean": 26.65
+   },
+   "humidity_pct": {
+    "min": 46.81,
+    "max": 59.0,
+    "mean": 56.97
+   },
+   "dew_point_c_mean": 17.42,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-15T23:00:00Z",
+   "samples": 30,
    "temp_c": {
     "min": 26.56,
     "max": 27.67,
-    "mean": 26.96
+    "mean": 26.98
    },
    "humidity_pct": {
     "min": 45.96,
     "max": 55.93,
-    "mean": 49.6
+    "mean": 49.55
    },
    "dew_point_c_mean": 15.53,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T00:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 27.39,
     "max": 28.44,
@@ -5582,27 +5582,27 @@
    "humidity_pct": {
     "min": 47.12,
     "max": 49.35,
-    "mean": 48.93
+    "mean": 48.94
    },
    "dew_point_c_mean": 16.04,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T01:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 27.98,
-    "max": 28.55,
-    "mean": 28.26
+    "max": 28.67,
+    "mean": 28.27
    },
    "humidity_pct": {
     "min": 39.36,
     "max": 48.73,
-    "mean": 47.09
+    "mean": 47.1
    },
-   "dew_point_c_mean": 15.9,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 15.92,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -5624,58 +5624,58 @@
   },
   {
    "hour_utc": "2026-12-16T03:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 27.93,
     "max": 29.19,
-    "mean": 28.11
+    "mean": 28.13
    },
    "humidity_pct": {
     "min": 38.87,
     "max": 42.15,
-    "mean": 39.57
+    "mean": 39.63
    },
-   "dew_point_c_mean": 13.07,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 13.11,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T04:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.41,
     "max": 29.42,
-    "mean": 28.97
+    "mean": 28.98
    },
    "humidity_pct": {
     "min": 40.83,
     "max": 42.4,
     "mean": 41.94
    },
-   "dew_point_c_mean": 14.74,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-16T05:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 29.19,
-    "max": 29.58,
-    "mean": 29.4
-   },
-   "humidity_pct": {
-    "min": 37.16,
-    "max": 42.04,
-    "mean": 40.97
-   },
-   "dew_point_c_mean": 14.76,
+   "dew_point_c_mean": 14.75,
    "recovered_samples": 2,
    "source": "imac"
   },
   {
+   "hour_utc": "2026-12-16T05:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 28.99,
+    "max": 29.58,
+    "mean": 29.38
+   },
+   "humidity_pct": {
+    "min": 37.14,
+    "max": 42.04,
+    "mean": 40.87
+   },
+   "dew_point_c_mean": 14.71,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
    "hour_utc": "2026-12-16T06:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.66,
     "max": 29.23,
@@ -5683,101 +5683,101 @@
    },
    "humidity_pct": {
     "min": 36.9,
-    "max": 39.95,
-    "mean": 37.82
+    "max": 40.15,
+    "mean": 37.9
    },
-   "dew_point_c_mean": 13.04,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-16T07:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 28.66,
-    "max": 29.19,
-    "mean": 28.88
-   },
-   "humidity_pct": {
-    "min": 36.12,
-    "max": 39.09,
-    "mean": 36.99
-   },
-   "dew_point_c_mean": 12.72,
+   "dew_point_c_mean": 13.07,
    "recovered_samples": 2,
    "source": "imac"
   },
   {
+   "hour_utc": "2026-12-16T07:00:00Z",
+   "samples": 29,
+   "temp_c": {
+    "min": 28.66,
+    "max": 29.19,
+    "mean": 28.9
+   },
+   "humidity_pct": {
+    "min": 36.12,
+    "max": 39.09,
+    "mean": 37.01
+   },
+   "dew_point_c_mean": 12.75,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
    "hour_utc": "2026-12-16T08:00:00Z",
-   "samples": 28,
+   "samples": 31,
    "temp_c": {
     "min": 28.66,
     "max": 29.91,
-    "mean": 29.03
+    "mean": 29.04
    },
    "humidity_pct": {
     "min": 33.03,
     "max": 38.49,
-    "mean": 36.98
+    "mean": 36.92
    },
-   "dew_point_c_mean": 12.85,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 12.84,
+   "recovered_samples": 10,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T09:00:00Z",
-   "samples": 26,
+   "samples": 30,
    "temp_c": {
     "min": 28.8,
-    "max": 30.18,
-    "mean": 29.75
+    "max": 30.19,
+    "mean": 29.79
    },
    "humidity_pct": {
-    "min": 30.98,
+    "min": 30.66,
     "max": 38.46,
-    "mean": 33.7
+    "mean": 33.43
    },
-   "dew_point_c_mean": 12.07,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 11.98,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T10:00:00Z",
-   "samples": 26,
+   "samples": 33,
    "temp_c": {
     "min": 29.74,
     "max": 31.07,
-    "mean": 30.23
+    "mean": 30.24
    },
    "humidity_pct": {
     "min": 30.48,
     "max": 35.15,
-    "mean": 32.12
+    "mean": 32.17
    },
-   "dew_point_c_mean": 11.76,
-   "recovered_samples": 16,
+   "dew_point_c_mean": 11.79,
+   "recovered_samples": 23,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T11:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 30.38,
     "max": 31.44,
-    "mean": 30.8
+    "mean": 30.81
    },
    "humidity_pct": {
     "min": 32.76,
     "max": 38.24,
-    "mean": 34.93
+    "mean": 34.94
    },
-   "dew_point_c_mean": 13.54,
-   "recovered_samples": 9,
+   "dew_point_c_mean": 13.55,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T12:00:00Z",
-   "samples": 27,
+   "samples": 30,
    "temp_c": {
     "min": 30.93,
     "max": 31.44,
@@ -5785,33 +5785,33 @@
    },
    "humidity_pct": {
     "min": 36.01,
-    "max": 39.05,
-    "mean": 37.38
+    "max": 39.84,
+    "mean": 37.55
    },
-   "dew_point_c_mean": 14.97,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 15.03,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T13:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 29.66,
     "max": 31.44,
-    "mean": 30.62
+    "mean": 30.6
    },
    "humidity_pct": {
     "min": 39.06,
     "max": 44.17,
-    "mean": 41.04
+    "mean": 41.09
    },
-   "dew_point_c_mean": 15.88,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 15.89,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T14:00:00Z",
-   "samples": 30,
+   "samples": 31,
    "temp_c": {
     "min": 29.21,
     "max": 30.18,
@@ -5820,10 +5820,10 @@
    "humidity_pct": {
     "min": 42.83,
     "max": 46.31,
-    "mean": 44.37
+    "mean": 44.39
    },
    "dew_point_c_mean": 16.21,
-   "recovered_samples": 5,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
@@ -5862,24 +5862,24 @@
   },
   {
    "hour_utc": "2026-12-16T17:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 28.62,
     "max": 28.93,
-    "mean": 28.77
+    "mean": 28.76
    },
    "humidity_pct": {
     "min": 47.39,
-    "max": 48.28,
-    "mean": 47.86
+    "max": 48.39,
+    "mean": 47.87
    },
    "dew_point_c_mean": 16.62,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T18:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.45,
     "max": 28.75,
@@ -5888,49 +5888,49 @@
    "humidity_pct": {
     "min": 48.31,
     "max": 49.26,
-    "mean": 48.66
+    "mean": 48.67
    },
    "dew_point_c_mean": 16.75,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-16T19:00:00Z",
-   "samples": 28,
-   "temp_c": {
-    "min": 27.7,
-    "max": 28.67,
-    "mean": 28.48
-   },
-   "humidity_pct": {
-    "min": 48.99,
-    "max": 65.34,
-    "mean": 50.55
-   },
-   "dew_point_c_mean": 17.22,
    "recovered_samples": 3,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-16T20:00:00Z",
-   "samples": 27,
+   "hour_utc": "2026-12-16T19:00:00Z",
+   "samples": 30,
    "temp_c": {
     "min": 27.67,
-    "max": 28.3,
-    "mean": 27.87
+    "max": 28.67,
+    "mean": 28.45
+   },
+   "humidity_pct": {
+    "min": 48.99,
+    "max": 65.34,
+    "mean": 50.9
+   },
+   "dew_point_c_mean": 17.3,
+   "recovered_samples": 5,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-16T20:00:00Z",
+   "samples": 28,
+   "temp_c": {
+    "min": 27.67,
+    "max": 28.66,
+    "mean": 27.89
    },
    "humidity_pct": {
     "min": 55.38,
     "max": 66.28,
-    "mean": 63.53
+    "mean": 63.58
    },
-   "dew_point_c_mean": 20.31,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 20.34,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T21:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 28.4,
     "max": 30.95,
@@ -5939,32 +5939,32 @@
    "humidity_pct": {
     "min": 45.15,
     "max": 65.97,
-    "mean": 55.99
+    "mean": 55.7
    },
-   "dew_point_c_mean": 19.58,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 19.49,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T22:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 29.95,
-    "max": 31.17,
-    "mean": 30.64
+    "max": 31.3,
+    "mean": 30.66
    },
    "humidity_pct": {
     "min": 44.4,
     "max": 46.2,
-    "mean": 44.97
+    "mean": 44.99
    },
-   "dew_point_c_mean": 17.33,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 17.36,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-16T23:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 31.14,
     "max": 31.7,
@@ -5973,10 +5973,10 @@
    "humidity_pct": {
     "min": 45.38,
     "max": 48.2,
-    "mean": 46.08
+    "mean": 46.09
    },
-   "dew_point_c_mean": 18.51,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 18.52,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -5998,87 +5998,87 @@
   },
   {
    "hour_utc": "2026-12-17T01:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 32.14,
     "max": 33.72,
-    "mean": 32.53
+    "mean": 32.57
    },
    "humidity_pct": {
     "min": 30.29,
     "max": 43.75,
-    "mean": 37.54
+    "mean": 37.46
    },
-   "dew_point_c_mean": 16.18,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-17T02:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 33.33,
-    "max": 34.98,
-    "mean": 33.84
-   },
-   "humidity_pct": {
-    "min": 30.17,
-    "max": 34.4,
-    "mean": 31.79
-   },
-   "dew_point_c_mean": 14.74,
-   "recovered_samples": 2,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-17T03:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 34.46,
-    "max": 35.34,
-    "mean": 34.95
-   },
-   "humidity_pct": {
-    "min": 31.3,
-    "max": 32.41,
-    "mean": 32.03
-   },
-   "dew_point_c_mean": 15.81,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-17T04:00:00Z",
-   "samples": 29,
-   "temp_c": {
-    "min": 35.21,
-    "max": 35.78,
-    "mean": 35.53
-   },
-   "humidity_pct": {
-    "min": 28.22,
-    "max": 31.37,
-    "mean": 30.33
-   },
-   "dew_point_c_mean": 15.46,
+   "dew_point_c_mean": 16.19,
    "recovered_samples": 4,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-17T05:00:00Z",
-   "samples": 27,
+   "hour_utc": "2026-12-17T02:00:00Z",
+   "samples": 29,
    "temp_c": {
-    "min": 34.59,
+    "min": 33.33,
+    "max": 34.98,
+    "mean": 33.88
+   },
+   "humidity_pct": {
+    "min": 30.17,
+    "max": 34.4,
+    "mean": 31.83
+   },
+   "dew_point_c_mean": 14.79,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-17T03:00:00Z",
+   "samples": 28,
+   "temp_c": {
+    "min": 34.46,
+    "max": 35.34,
+    "mean": 34.96
+   },
+   "humidity_pct": {
+    "min": 31.3,
+    "max": 32.41,
+    "mean": 32.01
+   },
+   "dew_point_c_mean": 15.81,
+   "recovered_samples": 2,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-17T04:00:00Z",
+   "samples": 30,
+   "temp_c": {
+    "min": 35.21,
+    "max": 35.85,
+    "mean": 35.54
+   },
+   "humidity_pct": {
+    "min": 28.15,
+    "max": 31.37,
+    "mean": 30.26
+   },
+   "dew_point_c_mean": 15.43,
+   "recovered_samples": 5,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-17T05:00:00Z",
+   "samples": 28,
+   "temp_c": {
+    "min": 34.45,
     "max": 35.74,
-    "mean": 35.3
+    "mean": 35.27
    },
    "humidity_pct": {
     "min": 28.22,
-    "max": 31.27,
-    "mean": 30.2
+    "max": 31.57,
+    "mean": 30.24
    },
    "dew_point_c_mean": 15.2,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -6100,24 +6100,24 @@
   },
   {
    "hour_utc": "2026-12-17T07:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 32.58,
     "max": 33.65,
-    "mean": 33.41
+    "mean": 33.4
    },
    "humidity_pct": {
     "min": 28.6,
     "max": 32.35,
-    "mean": 31.42
+    "mean": 31.34
    },
-   "dew_point_c_mean": 14.18,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 14.14,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T08:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 32.39,
     "max": 33.4,
@@ -6126,66 +6126,66 @@
    "humidity_pct": {
     "min": 28.35,
     "max": 30.79,
-    "mean": 29.39
+    "mean": 29.43
    },
-   "dew_point_c_mean": 12.68,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 12.7,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T09:00:00Z",
-   "samples": 24,
+   "samples": 31,
    "temp_c": {
-    "min": 32.08,
+    "min": 31.96,
     "max": 32.64,
-    "mean": 32.34
+    "mean": 32.33
    },
    "humidity_pct": {
     "min": 27.07,
     "max": 31.0,
-    "mean": 28.83
+    "mean": 28.71
    },
-   "dew_point_c_mean": 11.94,
-   "recovered_samples": 8,
+   "dew_point_c_mean": 11.87,
+   "recovered_samples": 15,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T10:00:00Z",
-   "samples": 26,
+   "samples": 29,
    "temp_c": {
     "min": 31.7,
     "max": 32.64,
-    "mean": 32.22
+    "mean": 32.24
    },
    "humidity_pct": {
-    "min": 27.12,
+    "min": 26.91,
     "max": 28.45,
-    "mean": 27.45
+    "mean": 27.41
    },
    "dew_point_c_mean": 11.09,
-   "recovered_samples": 11,
+   "recovered_samples": 14,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T11:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 31.13,
     "max": 32.08,
-    "mean": 31.58
+    "mean": 31.57
    },
    "humidity_pct": {
     "min": 26.93,
     "max": 33.83,
-    "mean": 29.38
+    "mean": 29.52
    },
-   "dew_point_c_mean": 11.58,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 11.64,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T12:00:00Z",
-   "samples": 29,
+   "samples": 33,
    "temp_c": {
     "min": 30.7,
     "max": 31.32,
@@ -6194,15 +6194,15 @@
    "humidity_pct": {
     "min": 31.83,
     "max": 36.21,
-    "mean": 34.64
+    "mean": 34.74
    },
-   "dew_point_c_mean": 13.65,
-   "recovered_samples": 14,
+   "dew_point_c_mean": 13.69,
+   "recovered_samples": 18,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T13:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 31.0,
     "max": 31.26,
@@ -6211,15 +6211,15 @@
    "humidity_pct": {
     "min": 35.46,
     "max": 37.22,
-    "mean": 36.15
+    "mean": 36.18
    },
-   "dew_point_c_mean": 14.35,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 14.37,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T14:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 31.06,
     "max": 31.31,
@@ -6228,10 +6228,10 @@
    "humidity_pct": {
     "min": 36.61,
     "max": 38.37,
-    "mean": 37.36
+    "mean": 37.38
    },
    "dew_point_c_mean": 14.91,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -6253,24 +6253,24 @@
   },
   {
    "hour_utc": "2026-12-17T16:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
-    "min": 30.88,
+    "min": 30.82,
     "max": 31.22,
-    "mean": 31.05
+    "mean": 31.04
    },
    "humidity_pct": {
     "min": 38.92,
-    "max": 39.92,
-    "mean": 39.47
+    "max": 40.22,
+    "mean": 39.5
    },
-   "dew_point_c_mean": 15.65,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 15.66,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T17:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 30.68,
     "max": 31.14,
@@ -6279,27 +6279,27 @@
    "humidity_pct": {
     "min": 39.87,
     "max": 41.15,
-    "mean": 40.5
+    "mean": 40.51
    },
    "dew_point_c_mean": 15.96,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T18:00:00Z",
-   "samples": 30,
+   "samples": 31,
    "temp_c": {
     "min": 30.57,
     "max": 30.95,
-    "mean": 30.86
+    "mean": 30.85
    },
    "humidity_pct": {
     "min": 40.91,
     "max": 42.09,
-    "mean": 41.36
+    "mean": 41.35
    },
    "dew_point_c_mean": 16.21,
-   "recovered_samples": 6,
+   "recovered_samples": 7,
    "source": "imac"
   },
   {
@@ -6338,109 +6338,109 @@
   },
   {
    "hour_utc": "2026-12-17T21:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 29.56,
     "max": 30.69,
-    "mean": 30.51
+    "mean": 30.48
    },
    "humidity_pct": {
-    "min": 34.02,
+    "min": 33.9,
     "max": 43.83,
-    "mean": 38.44
+    "mean": 38.25
    },
-   "dew_point_c_mean": 14.76,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 14.66,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T22:00:00Z",
-   "samples": 28,
+   "samples": 30,
    "temp_c": {
     "min": 28.93,
     "max": 30.13,
-    "mean": 29.45
+    "mean": 29.46
    },
    "humidity_pct": {
     "min": 32.68,
     "max": 34.86,
-    "mean": 33.8
+    "mean": 33.82
    },
-   "dew_point_c_mean": 11.85,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 11.87,
+   "recovered_samples": 9,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-17T23:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 28.55,
     "max": 29.41,
-    "mean": 28.86
+    "mean": 28.85
    },
    "humidity_pct": {
     "min": 31.91,
     "max": 34.0,
-    "mean": 32.67
+    "mean": 32.66
    },
-   "dew_point_c_mean": 10.83,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 10.81,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T00:00:00Z",
-   "samples": 29,
+   "samples": 30,
    "temp_c": {
     "min": 28.55,
     "max": 29.94,
-    "mean": 29.13
+    "mean": 29.12
    },
    "humidity_pct": {
     "min": 31.86,
     "max": 35.45,
-    "mean": 33.32
+    "mean": 33.3
    },
-   "dew_point_c_mean": 11.36,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 11.34,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T01:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.56,
     "max": 30.31,
-    "mean": 29.95
+    "mean": 29.96
    },
    "humidity_pct": {
     "min": 34.66,
     "max": 35.69,
-    "mean": 35.28
+    "mean": 35.29
    },
-   "dew_point_c_mean": 12.95,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-18T02:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 30.18,
-    "max": 31.02,
-    "mean": 30.63
-   },
-   "humidity_pct": {
-    "min": 35.59,
-    "max": 36.0,
-    "mean": 35.78
-   },
-   "dew_point_c_mean": 13.76,
+   "dew_point_c_mean": 12.96,
    "recovered_samples": 2,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-18T03:00:00Z",
+   "hour_utc": "2026-12-18T02:00:00Z",
    "samples": 29,
+   "temp_c": {
+    "min": 30.18,
+    "max": 31.07,
+    "mean": 30.64
+   },
+   "humidity_pct": {
+    "min": 35.59,
+    "max": 36.0,
+    "mean": 35.79
+   },
+   "dew_point_c_mean": 13.77,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-18T03:00:00Z",
+   "samples": 30,
    "temp_c": {
     "min": 30.95,
     "max": 31.7,
@@ -6452,7 +6452,7 @@
     "mean": 35.76
    },
    "dew_point_c_mean": 14.23,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -6474,109 +6474,109 @@
   },
   {
    "hour_utc": "2026-12-18T05:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
-    "min": 31.7,
+    "min": 31.64,
     "max": 32.15,
-    "mean": 31.92
+    "mean": 31.91
    },
    "humidity_pct": {
     "min": 32.33,
     "max": 36.04,
-    "mean": 35.24
+    "mean": 35.18
    },
-   "dew_point_c_mean": 14.66,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 14.62,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T06:00:00Z",
-   "samples": 28,
+   "samples": 32,
    "temp_c": {
     "min": 29.81,
-    "max": 31.82,
-    "mean": 31.5
+    "max": 31.95,
+    "mean": 31.47
    },
    "humidity_pct": {
     "min": 32.86,
     "max": 39.4,
-    "mean": 35.02
+    "mean": 35.29
    },
-   "dew_point_c_mean": 14.19,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 14.29,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T07:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 28.96,
     "max": 31.21,
-    "mean": 29.72
+    "mean": 29.73
    },
    "humidity_pct": {
     "min": 36.12,
     "max": 47.32,
-    "mean": 43.53
+    "mean": 43.44
    },
-   "dew_point_c_mean": 16.0,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 15.97,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T08:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 28.55,
     "max": 29.5,
-    "mean": 28.97
+    "mean": 28.98
    },
    "humidity_pct": {
     "min": 45.9,
     "max": 51.11,
-    "mean": 47.77
+    "mean": 47.73
    },
-   "dew_point_c_mean": 16.78,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 16.77,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T09:00:00Z",
-   "samples": 34,
+   "samples": 43,
    "temp_c": {
     "min": 28.55,
     "max": 29.69,
-    "mean": 28.9
+    "mean": 28.87
    },
    "humidity_pct": {
     "min": 48.27,
     "max": 51.11,
-    "mean": 49.88
+    "mean": 49.91
    },
-   "dew_point_c_mean": 17.4,
-   "recovered_samples": 30,
+   "dew_point_c_mean": 17.38,
+   "recovered_samples": 39,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T10:00:00Z",
-   "samples": 28,
+   "samples": 35,
    "temp_c": {
     "min": 28.94,
     "max": 30.98,
-    "mean": 29.95
+    "mean": 30.02
    },
    "humidity_pct": {
-    "min": 44.77,
+    "min": 44.62,
     "max": 50.72,
-    "mean": 46.94
+    "mean": 46.65
    },
-   "dew_point_c_mean": 17.39,
-   "recovered_samples": 15,
+   "dew_point_c_mean": 17.36,
+   "recovered_samples": 22,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T11:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 28.3,
     "max": 30.07,
@@ -6585,15 +6585,15 @@
    "humidity_pct": {
     "min": 45.72,
     "max": 49.3,
-    "mean": 47.43
+    "mean": 47.41
    },
    "dew_point_c_mean": 16.8,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T12:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.92,
     "max": 28.87,
@@ -6604,13 +6604,13 @@
     "max": 50.45,
     "mean": 49.47
    },
-   "dew_point_c_mean": 16.75,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 16.76,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T13:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.67,
     "max": 28.31,
@@ -6622,12 +6622,12 @@
     "mean": 50.48
    },
    "dew_point_c_mean": 16.74,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T14:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.45,
     "max": 28.11,
@@ -6639,12 +6639,12 @@
     "mean": 50.97
    },
    "dew_point_c_mean": 16.66,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T15:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.29,
     "max": 27.79,
@@ -6655,13 +6655,13 @@
     "max": 51.38,
     "mean": 51.18
    },
-   "dew_point_c_mean": 16.52,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 16.53,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T16:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 27.1,
     "max": 27.64,
@@ -6673,12 +6673,12 @@
     "mean": 51.31
    },
    "dew_point_c_mean": 16.4,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T17:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.91,
     "max": 27.36,
@@ -6690,12 +6690,12 @@
     "mean": 51.5
    },
    "dew_point_c_mean": 16.3,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T18:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.66,
     "max": 27.23,
@@ -6707,12 +6707,12 @@
     "mean": 51.7
    },
    "dew_point_c_mean": 16.16,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T19:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.56,
     "max": 27.04,
@@ -6721,36 +6721,36 @@
    "humidity_pct": {
     "min": 51.75,
     "max": 55.17,
-    "mean": 52.17
+    "mean": 52.12
    },
-   "dew_point_c_mean": 16.19,
-   "recovered_samples": 36,
+   "dew_point_c_mean": 16.17,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T20:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.19,
     "max": 26.92,
-    "mean": 26.53
+    "mean": 26.54
    },
    "humidity_pct": {
     "min": 51.95,
     "max": 56.78,
-    "mean": 55.21
+    "mean": 55.23
    },
    "dew_point_c_mean": 16.82,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T21:00:00Z",
-   "samples": 36,
+   "samples": 48,
    "temp_c": {
     "min": 26.19,
     "max": 26.7,
-    "mean": 26.37
+    "mean": 26.38
    },
    "humidity_pct": {
     "min": 56.12,
@@ -6758,126 +6758,126 @@
     "mean": 56.82
    },
    "dew_point_c_mean": 17.12,
-   "recovered_samples": 36,
+   "recovered_samples": 48,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T22:00:00Z",
-   "samples": 34,
+   "samples": 42,
    "temp_c": {
     "min": 26.28,
     "max": 29.19,
-    "mean": 27.23
+    "mean": 27.16
    },
    "humidity_pct": {
     "min": 51.07,
     "max": 57.19,
-    "mean": 55.35
+    "mean": 55.5
    },
-   "dew_point_c_mean": 17.5,
-   "recovered_samples": 29,
+   "dew_point_c_mean": 17.48,
+   "recovered_samples": 37,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-18T23:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 27.55,
     "max": 30.82,
-    "mean": 29.09
+    "mean": 29.14
    },
    "humidity_pct": {
     "min": 46.91,
     "max": 54.89,
-    "mean": 51.03
+    "mean": 50.86
    },
    "dew_point_c_mean": 17.93,
-   "recovered_samples": 4,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T00:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 26.4,
     "max": 31.1,
-    "mean": 29.85
+    "mean": 29.88
    },
    "humidity_pct": {
     "min": 46.12,
     "max": 65.93,
-    "mean": 51.1
+    "mean": 51.06
    },
-   "dew_point_c_mean": 18.65,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 18.67,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T01:00:00Z",
-   "samples": 26,
+   "samples": 29,
    "temp_c": {
     "min": 26.44,
     "max": 28.37,
-    "mean": 27.0
+    "mean": 27.06
    },
    "humidity_pct": {
     "min": 59.95,
-    "max": 66.48,
-    "mean": 64.29
+    "max": 66.91,
+    "mean": 64.33
    },
-   "dew_point_c_mean": 19.68,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 19.74,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T02:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 26.97,
-    "max": 28.67,
-    "mean": 28.24
+    "max": 28.71,
+    "mean": 28.27
    },
    "humidity_pct": {
     "min": 59.77,
     "max": 65.37,
-    "mean": 61.88
+    "mean": 61.77
    },
-   "dew_point_c_mean": 20.23,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 20.24,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T03:00:00Z",
-   "samples": 23,
+   "samples": 26,
    "temp_c": {
     "min": 28.42,
-    "max": 28.93,
-    "mean": 28.7
+    "max": 28.94,
+    "mean": 28.71
    },
    "humidity_pct": {
-    "min": 60.4,
+    "min": 60.28,
     "max": 62.22,
-    "mean": 61.27
+    "mean": 61.21
    },
-   "dew_point_c_mean": 20.51,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 20.5,
+   "recovered_samples": 7,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T04:00:00Z",
-   "samples": 23,
+   "samples": 25,
    "temp_c": {
-    "min": 28.66,
+    "min": 28.6,
     "max": 28.93,
-    "mean": 28.77
+    "mean": 28.76
    },
    "humidity_pct": {
     "min": 60.49,
     "max": 61.51,
-    "mean": 61.03
+    "mean": 61.01
    },
-   "dew_point_c_mean": 20.5,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 20.49,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
@@ -6899,92 +6899,92 @@
   },
   {
    "hour_utc": "2026-12-19T06:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
-    "min": 28.42,
+    "min": 28.3,
     "max": 29.66,
-    "mean": 28.7
+    "mean": 28.69
    },
    "humidity_pct": {
     "min": 57.06,
     "max": 60.86,
-    "mean": 60.13
+    "mean": 60.14
    },
-   "dew_point_c_mean": 20.2,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 20.19,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T07:00:00Z",
-   "samples": 26,
+   "samples": 30,
    "temp_c": {
     "min": 27.29,
     "max": 29.81,
-    "mean": 29.34
+    "mean": 29.3
    },
    "humidity_pct": {
     "min": 54.89,
     "max": 58.89,
-    "mean": 56.15
+    "mean": 56.08
    },
-   "dew_point_c_mean": 19.69,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 19.64,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T08:00:00Z",
-   "samples": 27,
+   "samples": 31,
    "temp_c": {
     "min": 25.88,
     "max": 29.06,
-    "mean": 27.35
+    "mean": 27.24
    },
    "humidity_pct": {
     "min": 54.12,
     "max": 61.6,
-    "mean": 58.59
+    "mean": 58.83
    },
-   "dew_point_c_mean": 18.52,
-   "recovered_samples": 7,
+   "dew_point_c_mean": 18.48,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T09:00:00Z",
-   "samples": 25,
+   "samples": 27,
    "temp_c": {
     "min": 25.85,
     "max": 29.12,
-    "mean": 27.06
+    "mean": 27.12
    },
    "humidity_pct": {
     "min": 51.65,
     "max": 61.69,
-    "mean": 58.13
+    "mean": 57.92
    },
    "dew_point_c_mean": 18.12,
-   "recovered_samples": 1,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T10:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.2,
     "max": 29.43,
-    "mean": 28.9
+    "mean": 28.91
    },
    "humidity_pct": {
-    "min": 50.05,
+    "min": 49.91,
     "max": 54.06,
-    "mean": 51.82
+    "mean": 51.75
    },
-   "dew_point_c_mean": 18.0,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 17.99,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T11:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.3,
     "max": 29.81,
@@ -6993,32 +6993,32 @@
    "humidity_pct": {
     "min": 47.75,
     "max": 49.98,
-    "mean": 48.81
+    "mean": 48.8
    },
    "dew_point_c_mean": 17.73,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T12:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.7,
-    "max": 30.01,
-    "mean": 29.85
+    "max": 30.16,
+    "mean": 29.86
    },
    "humidity_pct": {
-    "min": 46.93,
+    "min": 46.74,
     "max": 47.98,
-    "mean": 47.42
+    "mean": 47.4
    },
    "dew_point_c_mean": 17.46,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T13:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.81,
     "max": 30.16,
@@ -7027,19 +7027,19 @@
    "humidity_pct": {
     "min": 45.86,
     "max": 46.99,
-    "mean": 46.45
+    "mean": 46.44
    },
    "dew_point_c_mean": 17.23,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T14:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 29.73,
     "max": 29.97,
-    "mean": 29.86
+    "mean": 29.87
    },
    "humidity_pct": {
     "min": 45.5,
@@ -7047,29 +7047,29 @@
     "mean": 45.79
    },
    "dew_point_c_mean": 16.92,
-   "recovered_samples": 2,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T15:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.42,
     "max": 29.81,
-    "mean": 29.67
+    "mean": 29.66
    },
    "humidity_pct": {
-    "min": 45.4,
+    "min": 45.39,
     "max": 45.73,
-    "mean": 45.56
+    "mean": 45.55
    },
-   "dew_point_c_mean": 16.66,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 16.65,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T16:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 29.24,
     "max": 29.69,
@@ -7078,10 +7078,10 @@
    "humidity_pct": {
     "min": 44.98,
     "max": 45.57,
-    "mean": 45.35
+    "mean": 45.34
    },
-   "dew_point_c_mean": 16.43,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 16.42,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -7171,53 +7171,53 @@
   },
   {
    "hour_utc": "2026-12-19T22:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 29.19,
-    "max": 29.63,
+    "max": 29.74,
     "mean": 29.41
    },
    "humidity_pct": {
     "min": 41.78,
     "max": 43.84,
-    "mean": 42.63
+    "mean": 42.68
    },
-   "dew_point_c_mean": 15.38,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 15.41,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-19T23:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.43,
     "max": 30.13,
-    "mean": 29.71
+    "mean": 29.72
    },
    "humidity_pct": {
     "min": 43.24,
     "max": 43.71,
     "mean": 43.46
    },
-   "dew_point_c_mean": 15.96,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 15.97,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T00:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 29.88,
     "max": 30.38,
     "mean": 30.09
    },
    "humidity_pct": {
-    "min": 43.33,
+    "min": 43.28,
     "max": 43.67,
-    "mean": 43.48
+    "mean": 43.47
    },
    "dew_point_c_mean": 16.31,
-   "recovered_samples": 1,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -7256,24 +7256,24 @@
   },
   {
    "hour_utc": "2026-12-20T03:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 30.41,
     "max": 31.26,
-    "mean": 30.91
+    "mean": 30.92
    },
    "humidity_pct": {
     "min": 31.45,
     "max": 35.48,
-    "mean": 33.21
+    "mean": 33.18
    },
-   "dew_point_c_mean": 12.86,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 12.85,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T04:00:00Z",
-   "samples": 24,
+   "samples": 26,
    "temp_c": {
     "min": 30.97,
     "max": 31.67,
@@ -7281,16 +7281,16 @@
    },
    "humidity_pct": {
     "min": 30.62,
-    "max": 31.61,
-    "mean": 31.18
+    "max": 32.51,
+    "mean": 31.23
    },
-   "dew_point_c_mean": 12.21,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 12.23,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T05:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 31.32,
     "max": 31.82,
@@ -7299,44 +7299,44 @@
    "humidity_pct": {
     "min": 29.59,
     "max": 32.75,
-    "mean": 32.18
+    "mean": 32.2
    },
-   "dew_point_c_mean": 12.98,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 12.99,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T06:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 31.01,
     "max": 31.95,
-    "mean": 31.42
+    "mean": 31.41
    },
    "humidity_pct": {
     "min": 28.71,
     "max": 32.67,
     "mean": 29.65
    },
-   "dew_point_c_mean": 11.58,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 11.56,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T07:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
-    "min": 30.66,
+    "min": 30.13,
     "max": 31.54,
-    "mean": 31.14
+    "mean": 31.1
    },
    "humidity_pct": {
     "min": 29.64,
     "max": 30.83,
     "mean": 30.26
    },
-   "dew_point_c_mean": 11.64,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 11.61,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -7409,7 +7409,7 @@
   },
   {
    "hour_utc": "2026-12-20T12:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 30.0,
     "max": 30.31,
@@ -7421,12 +7421,12 @@
     "mean": 35.31
    },
    "dew_point_c_mean": 13.13,
-   "recovered_samples": 3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T13:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 30.16,
     "max": 30.37,
@@ -7435,31 +7435,32 @@
    "humidity_pct": {
     "min": 35.29,
     "max": 35.66,
-    "mean": 35.46
+    "mean": 35.47
    },
    "dew_point_c_mean": 13.3,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T14:00:00Z",
-   "samples": 24,
+   "samples": 27,
    "temp_c": {
-    "min": 30.07,
+    "min": 29.97,
     "max": 30.38,
-    "mean": 30.2
+    "mean": 30.19
    },
    "humidity_pct": {
     "min": 35.57,
-    "max": 36.34,
-    "mean": 35.96
+    "max": 36.6,
+    "mean": 36.01
    },
-   "dew_point_c_mean": 13.45,
+   "dew_point_c_mean": 13.47,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T15:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.92,
     "max": 30.2,
@@ -7468,27 +7469,27 @@
    "humidity_pct": {
     "min": 36.32,
     "max": 37.22,
-    "mean": 36.7
+    "mean": 36.71
    },
-   "dew_point_c_mean": 13.66,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 13.67,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T16:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
-    "min": 29.75,
+    "min": 29.74,
     "max": 30.13,
-    "mean": 29.94
+    "mean": 29.93
    },
    "humidity_pct": {
     "min": 36.92,
-    "max": 37.75,
-    "mean": 37.29
+    "max": 37.99,
+    "mean": 37.32
    },
-   "dew_point_c_mean": 13.78,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 13.79,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -7527,7 +7528,7 @@
   },
   {
    "hour_utc": "2026-12-20T19:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 29.21,
     "max": 29.56,
@@ -7535,16 +7536,16 @@
    },
    "humidity_pct": {
     "min": 38.5,
-    "max": 38.82,
+    "max": 38.83,
     "mean": 38.69
    },
-   "dew_point_c_mean": 13.85,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 13.86,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T20:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 29.21,
     "max": 29.69,
@@ -7556,57 +7557,58 @@
     "mean": 38.94
    },
    "dew_point_c_mean": 14.01,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T21:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 27.79,
     "max": 29.81,
-    "mean": 29.08
+    "mean": 29.07
    },
    "humidity_pct": {
     "min": 38.73,
     "max": 52.62,
-    "mean": 43.7
+    "mean": 43.93
    },
-   "dew_point_c_mean": 15.48,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 15.55,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T22:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 28.18,
     "max": 29.19,
-    "mean": 28.29
+    "mean": 28.3
    },
    "humidity_pct": {
     "min": 50.63,
     "max": 54.34,
-    "mean": 52.28
+    "mean": 52.35
    },
-   "dew_point_c_mean": 17.58,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 17.61,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-20T23:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
-    "min": 28.42,
+    "min": 28.05,
     "max": 29.19,
-    "mean": 29.01
+    "mean": 28.97
    },
    "humidity_pct": {
     "min": 53.27,
-    "max": 54.41,
-    "mean": 53.66
+    "max": 58.37,
+    "mean": 53.82
    },
-   "dew_point_c_mean": 18.65,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 18.67,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -7645,19 +7647,19 @@
   },
   {
    "hour_utc": "2026-12-21T02:00:00Z",
-   "samples": 25,
+   "samples": 27,
    "temp_c": {
     "min": 28.55,
-    "max": 29.21,
-    "mean": 28.82
+    "max": 29.37,
+    "mean": 28.84
    },
    "humidity_pct": {
     "min": 54.54,
-    "max": 57.4,
-    "mean": 55.75
+    "max": 57.44,
+    "mean": 55.83
    },
-   "dew_point_c_mean": 19.1,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 19.14,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
@@ -7696,36 +7698,36 @@
   },
   {
    "hour_utc": "2026-12-21T05:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 29.37,
     "max": 29.69,
-    "mean": 29.47
+    "mean": 29.48
    },
    "humidity_pct": {
-    "min": 52.48,
+    "min": 52.36,
     "max": 54.94,
-    "mean": 53.37
+    "mean": 53.34
    },
-   "dew_point_c_mean": 19.0,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 18.99,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T06:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
-    "min": 29.06,
+    "min": 28.94,
     "max": 29.47,
-    "mean": 29.25
+    "mean": 29.23
    },
    "humidity_pct": {
-    "min": 51.91,
+    "min": 51.03,
     "max": 53.3,
-    "mean": 52.54
+    "mean": 52.48
    },
-   "dew_point_c_mean": 18.54,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 18.51,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -7747,28 +7749,28 @@
   },
   {
    "hour_utc": "2026-12-21T08:00:00Z",
-   "samples": 25,
+   "samples": 27,
    "temp_c": {
     "min": 28.18,
     "max": 28.8,
-    "mean": 28.54
+    "mean": 28.55
    },
    "humidity_pct": {
     "min": 50.06,
     "max": 51.62,
-    "mean": 50.69
+    "mean": 50.65
    },
    "dew_point_c_mean": 17.32,
-   "recovered_samples": 2,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T09:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 27.86,
     "max": 28.62,
-    "mean": 28.3
+    "mean": 28.31
    },
    "humidity_pct": {
     "min": 48.79,
@@ -7776,573 +7778,573 @@
     "mean": 50.02
    },
    "dew_point_c_mean": 16.89,
-   "recovered_samples": 4,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T10:00:00Z",
-   "samples": 25,
+   "samples": 29,
    "temp_c": {
     "min": 27.95,
-    "max": 28.81,
-    "mean": 28.5
+    "max": 29.19,
+    "mean": 28.54
    },
    "humidity_pct": {
     "min": 48.66,
     "max": 49.79,
-    "mean": 49.11
+    "mean": 49.09
    },
-   "dew_point_c_mean": 16.78,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 16.81,
+   "recovered_samples": 8,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T11:00:00Z",
-   "samples": 24,
+   "samples": 29,
    "temp_c": {
     "min": 28.71,
-    "max": 30.07,
-    "mean": 29.19
+    "max": 30.19,
+    "mean": 29.31
    },
    "humidity_pct": {
-    "min": 45.62,
+    "min": 45.33,
     "max": 49.05,
-    "mean": 48.19
+    "mean": 47.78
    },
-   "dew_point_c_mean": 17.12,
-   "recovered_samples": 11,
+   "dew_point_c_mean": 17.09,
+   "recovered_samples": 16,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.43,
     "max": 30.19,
-    "mean": 29.78
+    "mean": 29.76
    },
    "humidity_pct": {
-    "min": 45.33,
+    "min": 45.31,
     "max": 46.78,
-    "mean": 45.93
+    "mean": 45.96
    },
    "dew_point_c_mean": 16.89,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.43,
-    "max": 30.32,
-    "mean": 30.02
+    "max": 30.33,
+    "mean": 30.06
    },
    "humidity_pct": {
-    "min": 44.56,
+    "min": 44.53,
     "max": 46.78,
-    "mean": 45.19
+    "mean": 45.07
    },
    "dew_point_c_mean": 16.85,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.94,
+    "min": 29.88,
     "max": 30.33,
-    "mean": 30.11
+    "mean": 30.09
    },
    "humidity_pct": {
-    "min": 44.31,
+    "min": 44.14,
     "max": 44.72,
-    "mean": 44.54
+    "mean": 44.5
    },
-   "dew_point_c_mean": 16.71,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.87,
     "max": 30.18,
     "mean": 30.04
    },
    "humidity_pct": {
-    "min": 43.71,
+    "min": 43.52,
     "max": 44.48,
-    "mean": 44.03
+    "mean": 43.97
    },
-   "dew_point_c_mean": 16.46,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.69,
     "max": 30.16,
-    "mean": 29.9
+    "mean": 29.87
    },
    "humidity_pct": {
-    "min": 43.44,
+    "min": 43.39,
     "max": 43.79,
-    "mean": 43.65
+    "mean": 43.64
    },
-   "dew_point_c_mean": 16.2,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.17,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.56,
+    "min": 29.43,
     "max": 29.94,
-    "mean": 29.71
+    "mean": 29.69
    },
    "humidity_pct": {
-    "min": 43.09,
+    "min": 43.08,
     "max": 43.7,
-    "mean": 43.35
+    "mean": 43.32
    },
-   "dew_point_c_mean": 15.92,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.89,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.43,
+    "min": 29.3,
     "max": 29.69,
-    "mean": 29.55
+    "mean": 29.54
    },
    "humidity_pct": {
     "min": 42.86,
     "max": 43.36,
-    "mean": 43.12
+    "mean": 43.1
    },
-   "dew_point_c_mean": 15.69,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.67,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.06,
+    "min": 28.71,
     "max": 29.56,
-    "mean": 29.35
+    "mean": 29.3
    },
    "humidity_pct": {
-    "min": 40.21,
+    "min": 38.35,
     "max": 44.65,
-    "mean": 42.98
+    "mean": 42.58
    },
-   "dew_point_c_mean": 15.46,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.27,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.67,
     "max": 29.19,
-    "mean": 28.86
+    "mean": 28.87
    },
    "humidity_pct": {
     "min": 38.35,
-    "max": 40.79,
-    "mean": 39.31
+    "max": 42.88,
+    "mean": 39.61
    },
-   "dew_point_c_mean": 13.64,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.77,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.93,
+    "min": 28.79,
     "max": 29.74,
-    "mean": 29.34
+    "mean": 29.35
    },
    "humidity_pct": {
     "min": 40.74,
-    "max": 43.35,
-    "mean": 42.65
+    "max": 51.72,
+    "mean": 43.04
    },
-   "dew_point_c_mean": 15.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.48,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.14,
+    "min": 26.92,
     "max": 29.69,
-    "mean": 28.13
+    "mean": 27.92
    },
    "humidity_pct": {
     "min": 43.08,
     "max": 62.14,
-    "mean": 55.44
+    "mean": 56.46
    },
-   "dew_point_c_mean": 18.36,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.46,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-21T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.28,
+    "min": 25.9,
     "max": 27.23,
-    "mean": 26.7
+    "mean": 26.6
    },
    "humidity_pct": {
-    "min": 41.37,
+    "min": 40.4,
     "max": 59.05,
-    "mean": 49.84
+    "mean": 48.31
    },
-   "dew_point_c_mean": 15.36,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.79,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.59,
     "max": 26.28,
-    "mean": 25.83
+    "mean": 25.84
    },
    "humidity_pct": {
     "min": 39.58,
-    "max": 41.37,
-    "mean": 40.3
+    "max": 44.38,
+    "mean": 40.45
    },
-   "dew_point_c_mean": 11.32,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.38,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.71,
-    "max": 26.72,
-    "mean": 26.33
+    "max": 27.04,
+    "mean": 26.4
    },
    "humidity_pct": {
     "min": 39.89,
     "max": 50.13,
-    "mean": 46.24
+    "mean": 46.97
    },
-   "dew_point_c_mean": 13.86,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.17,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.63,
-    "max": 27.55,
-    "mean": 27.08
+    "max": 27.69,
+    "mean": 27.15
    },
    "humidity_pct": {
     "min": 49.51,
-    "max": 51.08,
-    "mean": 50.28
+    "max": 51.2,
+    "mean": 50.41
    },
-   "dew_point_c_mean": 15.85,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.95,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.29,
-    "max": 28.2,
-    "mean": 27.81
+    "max": 28.4,
+    "mean": 27.87
    },
    "humidity_pct": {
-    "min": 50.77,
-    "max": 51.2,
-    "mean": 50.97
+    "min": 50.57,
+    "max": 51.22,
+    "mean": 50.94
    },
-   "dew_point_c_mean": 16.73,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.78,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.05,
-    "max": 28.87,
-    "mean": 28.42
+    "max": 28.93,
+    "mean": 28.47
    },
    "humidity_pct": {
     "min": 50.57,
     "max": 53.69,
-    "mean": 52.16
+    "mean": 52.41
    },
-   "dew_point_c_mean": 17.66,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.78,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.62,
-    "max": 29.3,
-    "mean": 28.97
+    "max": 29.42,
+    "mean": 29.02
    },
    "humidity_pct": {
-    "min": 51.83,
+    "min": 51.18,
     "max": 53.69,
-    "mean": 52.69
+    "mean": 52.51
    },
-   "dew_point_c_mean": 18.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.32,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.19,
-    "max": 29.69,
-    "mean": 29.45
+    "max": 29.88,
+    "mean": 29.49
    },
    "humidity_pct": {
-    "min": 50.61,
+    "min": 50.25,
     "max": 51.83,
-    "mean": 51.07
+    "mean": 50.97
    },
-   "dew_point_c_mean": 18.27,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.28,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.53,
-    "max": 29.95,
-    "mean": 29.81
+    "max": 30.07,
+    "mean": 29.83
    },
    "humidity_pct": {
-    "min": 49.55,
+    "min": 49.43,
     "max": 50.8,
-    "mean": 50.01
+    "mean": 49.93
    },
-   "dew_point_c_mean": 18.27,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.26,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.74,
+    "min": 29.71,
     "max": 30.07,
-    "mean": 29.91
+    "mean": 29.9
    },
    "humidity_pct": {
-    "min": 46.07,
+    "min": 43.96,
     "max": 49.65,
-    "mean": 49.07
+    "mean": 48.59
    },
-   "dew_point_c_mean": 18.06,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.89,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.69,
+    "min": 29.49,
     "max": 30.07,
-    "mean": 29.78
+    "mean": 29.76
    },
    "humidity_pct": {
     "min": 43.96,
-    "max": 46.53,
-    "mean": 45.21
+    "max": 47.34,
+    "mean": 45.46
    },
-   "dew_point_c_mean": 16.65,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.71,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.33,
+    "min": 29.19,
     "max": 29.88,
-    "mean": 29.56
+    "mean": 29.54
    },
    "humidity_pct": {
     "min": 46.53,
-    "max": 48.39,
-    "mean": 47.64
+    "max": 48.75,
+    "mean": 47.79
    },
-   "dew_point_c_mean": 17.27,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.3,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.99,
     "max": 29.56,
-    "mean": 29.31
+    "mean": 29.28
    },
    "humidity_pct": {
     "min": 48.3,
-    "max": 49.45,
-    "mean": 48.88
+    "max": 49.58,
+    "mean": 48.96
    },
    "dew_point_c_mean": 17.45,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.88,
+    "min": 28.8,
     "max": 29.31,
-    "mean": 29.09
+    "mean": 29.07
    },
    "humidity_pct": {
     "min": 49.29,
-    "max": 49.91,
-    "mean": 49.6
+    "max": 50.07,
+    "mean": 49.65
    },
    "dew_point_c_mean": 17.47,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.62,
+    "min": 28.42,
     "max": 29.06,
-    "mean": 28.83
+    "mean": 28.8
    },
    "humidity_pct": {
     "min": 49.74,
     "max": 50.11,
     "mean": 49.97
    },
-   "dew_point_c_mean": 17.35,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.33,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.3,
     "max": 28.74,
-    "mean": 28.54
+    "mean": 28.52
    },
    "humidity_pct": {
     "min": 49.83,
     "max": 50.12,
     "mean": 50.0
    },
-   "dew_point_c_mean": 17.1,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.08,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.18,
     "max": 28.55,
-    "mean": 28.36
+    "mean": 28.34
    },
    "humidity_pct": {
     "min": 49.83,
-    "max": 50.54,
-    "mean": 50.17
+    "max": 50.94,
+    "mean": 50.23
    },
    "dew_point_c_mean": 16.99,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.93,
     "max": 28.41,
-    "mean": 28.2
+    "mean": 28.19
    },
    "humidity_pct": {
     "min": 50.34,
-    "max": 51.74,
-    "mean": 51.15
+    "max": 52.41,
+    "mean": 51.27
    },
-   "dew_point_c_mean": 17.15,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.17,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.9,
     "max": 28.18,
-    "mean": 28.05
+    "mean": 28.04
    },
    "humidity_pct": {
     "min": 51.61,
-    "max": 53.11,
-    "mean": 52.49
+    "max": 53.59,
+    "mean": 52.63
    },
-   "dew_point_c_mean": 17.42,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.45,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.7,
     "max": 28.18,
-    "mean": 27.92
+    "mean": 27.9
    },
    "humidity_pct": {
     "min": 53.01,
-    "max": 54.47,
-    "mean": 53.93
+    "max": 54.76,
+    "mean": 54.05
    },
-   "dew_point_c_mean": 17.73,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.74,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.67,
     "max": 27.99,
@@ -8351,423 +8353,423 @@
    "humidity_pct": {
     "min": 54.43,
     "max": 55.65,
-    "mean": 55.09
+    "mean": 55.19
    },
-   "dew_point_c_mean": 17.96,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.99,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.67,
     "max": 28.11,
-    "mean": 27.83
+    "mean": 27.84
    },
    "humidity_pct": {
-    "min": 55.42,
+    "min": 55.32,
     "max": 55.87,
     "mean": 55.64
    },
    "dew_point_c_mean": 18.15,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.73,
-    "max": 28.18,
-    "mean": 27.98
+    "max": 28.29,
+    "mean": 28.01
    },
    "humidity_pct": {
     "min": 55.24,
-    "max": 56.92,
-    "mean": 55.84
+    "max": 57.08,
+    "mean": 55.98
    },
-   "dew_point_c_mean": 18.34,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.41,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.05,
-    "max": 28.55,
-    "mean": 28.27
+    "max": 28.74,
+    "mean": 28.31
    },
    "humidity_pct": {
     "min": 56.73,
     "max": 57.31,
-    "mean": 57.07
+    "mean": 57.1
    },
-   "dew_point_c_mean": 18.96,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.01,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-22T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.41,
-    "max": 28.93,
-    "mean": 28.7
+    "max": 29.21,
+    "mean": 28.76
    },
    "humidity_pct": {
-    "min": 56.77,
+    "min": 56.49,
     "max": 57.26,
-    "mean": 57.07
+    "mean": 57.02
    },
-   "dew_point_c_mean": 19.36,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.93,
     "max": 29.31,
-    "mean": 29.16
+    "mean": 29.17
    },
    "humidity_pct": {
-    "min": 56.25,
+    "min": 56.17,
     "max": 56.94,
-    "mean": 56.51
+    "mean": 56.48
    },
    "dew_point_c_mean": 19.63,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.79,
+    "min": 28.65,
     "max": 29.3,
-    "mean": 29.07
+    "mean": 29.03
    },
    "humidity_pct": {
     "min": 56.11,
-    "max": 56.6,
-    "mean": 56.39
+    "max": 56.91,
+    "mean": 56.43
    },
-   "dew_point_c_mean": 19.51,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.49,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.42,
+    "min": 28.41,
     "max": 29.04,
-    "mean": 28.69
+    "mean": 28.66
    },
    "humidity_pct": {
     "min": 56.53,
-    "max": 57.29,
-    "mean": 56.97
+    "max": 57.51,
+    "mean": 57.03
    },
-   "dew_point_c_mean": 19.32,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.31,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.18,
     "max": 28.65,
-    "mean": 28.38
+    "mean": 28.36
    },
    "humidity_pct": {
     "min": 57.2,
-    "max": 58.16,
-    "mean": 57.7
+    "max": 58.76,
+    "mean": 57.8
    },
-   "dew_point_c_mean": 19.24,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.25,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.11,
+    "min": 27.93,
     "max": 28.4,
-    "mean": 28.26
+    "mean": 28.24
    },
    "humidity_pct": {
     "min": 58.03,
-    "max": 59.33,
-    "mean": 58.85
+    "max": 59.79,
+    "mean": 58.96
    },
-   "dew_point_c_mean": 19.44,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.46,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.93,
     "max": 28.3,
-    "mean": 28.11
+    "mean": 28.1
    },
    "humidity_pct": {
     "min": 59.33,
     "max": 60.01,
-    "mean": 59.79
+    "mean": 59.81
    },
    "dew_point_c_mean": 19.56,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.73,
+    "min": 27.66,
     "max": 28.18,
-    "mean": 27.97
+    "mean": 27.94
    },
    "humidity_pct": {
     "min": 59.7,
-    "max": 60.09,
-    "mean": 59.87
+    "max": 60.53,
+    "mean": 59.92
    },
-   "dew_point_c_mean": 19.44,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.43,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.36,
+    "min": 27.23,
     "max": 27.93,
-    "mean": 27.6
+    "mean": 27.57
    },
    "humidity_pct": {
     "min": 59.23,
     "max": 60.53,
-    "mean": 60.13
+    "mean": 60.05
    },
-   "dew_point_c_mean": 19.17,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.11,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.94,
     "max": 27.55,
-    "mean": 27.24
+    "mean": 27.21
    },
    "humidity_pct": {
-    "min": 59.23,
+    "min": 59.21,
     "max": 59.82,
-    "mean": 59.57
+    "mean": 59.55
    },
-   "dew_point_c_mean": 18.68,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.65,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.66,
+    "min": 26.54,
     "max": 27.16,
-    "mean": 26.96
+    "mean": 26.93
    },
    "humidity_pct": {
-    "min": 59.02,
+    "min": 58.98,
     "max": 59.46,
-    "mean": 59.23
+    "mean": 59.21
    },
-   "dew_point_c_mean": 18.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.29,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.41,
+    "min": 26.27,
     "max": 26.89,
-    "mean": 26.61
+    "mean": 26.58
    },
    "humidity_pct": {
-    "min": 58.8,
+    "min": 58.79,
     "max": 59.16,
-    "mean": 58.99
+    "mean": 58.97
    },
-   "dew_point_c_mean": 17.94,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.9,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.04,
+    "min": 25.91,
     "max": 26.6,
-    "mean": 26.25
+    "mean": 26.22
    },
    "humidity_pct": {
-    "min": 58.49,
+    "min": 58.34,
     "max": 58.95,
-    "mean": 58.73
+    "mean": 58.68
    },
-   "dew_point_c_mean": 17.53,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.49,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.66,
+    "min": 25.59,
     "max": 26.16,
-    "mean": 25.92
+    "mean": 25.89
    },
    "humidity_pct": {
-    "min": 58.04,
+    "min": 57.95,
     "max": 58.58,
-    "mean": 58.3
+    "mean": 58.26
    },
-   "dew_point_c_mean": 17.1,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.06,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.21,
+    "min": 25.15,
     "max": 25.91,
-    "mean": 25.58
+    "mean": 25.54
    },
    "humidity_pct": {
-    "min": 57.58,
+    "min": 57.43,
     "max": 58.17,
-    "mean": 57.88
+    "mean": 57.83
    },
-   "dew_point_c_mean": 16.67,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.62,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.96,
+    "min": 24.84,
     "max": 25.43,
-    "mean": 25.2
+    "mean": 25.16
    },
    "humidity_pct": {
-    "min": 57.18,
+    "min": 57.0,
     "max": 57.75,
-    "mean": 57.42
+    "mean": 57.37
    },
-   "dew_point_c_mean": 16.18,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.14,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.53,
+    "min": 24.39,
     "max": 25.03,
-    "mean": 24.8
+    "mean": 24.76
    },
    "humidity_pct": {
-    "min": 56.66,
+    "min": 56.55,
     "max": 57.27,
-    "mean": 56.98
+    "mean": 56.94
    },
-   "dew_point_c_mean": 15.69,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.64,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.14,
+    "min": 24.02,
     "max": 24.66,
-    "mean": 24.41
+    "mean": 24.37
    },
    "humidity_pct": {
     "min": 56.34,
     "max": 56.86,
-    "mean": 56.54
+    "mean": 56.52
    },
-   "dew_point_c_mean": 15.21,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.17,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.7,
+    "min": 23.67,
     "max": 24.27,
-    "mean": 24.04
+    "mean": 24.01
    },
    "humidity_pct": {
-    "min": 56.27,
-    "max": 56.58,
-    "mean": 56.45
+    "min": 54.91,
+    "max": 56.62,
+    "mean": 56.41
    },
-   "dew_point_c_mean": 14.84,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.8,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.52,
+    "min": 23.26,
     "max": 24.03,
-    "mean": 23.71
+    "mean": 23.67
    },
    "humidity_pct": {
     "min": 54.86,
     "max": 56.62,
     "mean": 55.95
    },
-   "dew_point_c_mean": 14.39,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.36,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.16,
+    "min": 23.12,
     "max": 23.65,
-    "mean": 23.37
+    "mean": 23.35
    },
    "humidity_pct": {
-    "min": 55.6,
+    "min": 55.38,
     "max": 56.26,
-    "mean": 55.98
+    "mean": 55.92
    },
-   "dew_point_c_mean": 14.09,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.05,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.11,
     "max": 23.39,
@@ -8776,134 +8778,134 @@
    "humidity_pct": {
     "min": 54.59,
     "max": 55.81,
-    "mean": 55.16
+    "mean": 55.09
    },
-   "dew_point_c_mean": 13.74,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.72,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.11,
-    "max": 23.39,
-    "mean": 23.24
+    "max": 23.52,
+    "mean": 23.25
    },
    "humidity_pct": {
-    "min": 54.42,
+    "min": 54.16,
     "max": 55.14,
-    "mean": 54.82
+    "mean": 54.77
    },
    "dew_point_c_mean": 13.64,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.2,
     "max": 23.65,
-    "mean": 23.41
+    "mean": 23.42
    },
    "humidity_pct": {
-    "min": 53.53,
+    "min": 53.42,
     "max": 54.56,
-    "mean": 54.15
+    "mean": 54.08
    },
-   "dew_point_c_mean": 13.61,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.6,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-23T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.26,
-    "max": 23.65,
-    "mean": 23.48
+    "max": 23.67,
+    "mean": 23.5
    },
    "humidity_pct": {
     "min": 53.42,
-    "max": 53.92,
-    "mean": 53.7
+    "max": 53.93,
+    "mean": 53.72
    },
-   "dew_point_c_mean": 13.55,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.57,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.5,
     "max": 23.9,
-    "mean": 23.64
+    "mean": 23.65
    },
    "humidity_pct": {
-    "min": 52.96,
+    "min": 52.2,
     "max": 53.93,
-    "mean": 53.49
+    "mean": 53.38
    },
-   "dew_point_c_mean": 13.64,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.62,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.65,
-    "max": 23.92,
-    "mean": 23.77
+    "max": 23.95,
+    "mean": 23.78
    },
    "humidity_pct": {
-    "min": 51.93,
+    "min": 51.62,
     "max": 52.96,
-    "mean": 52.44
+    "mean": 52.38
    },
-   "dew_point_c_mean": 13.45,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.65,
     "max": 24.02,
     "mean": 23.82
    },
    "humidity_pct": {
-    "min": 49.93,
+    "min": 49.85,
     "max": 52.52,
-    "mean": 51.34
+    "mean": 51.17
    },
-   "dew_point_c_mean": 13.17,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.12,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.65,
-    "max": 23.9,
+    "max": 23.95,
     "mean": 23.79
    },
    "humidity_pct": {
-    "min": 49.5,
+    "min": 48.62,
     "max": 50.78,
-    "mean": 49.93
+    "mean": 49.82
    },
-   "dew_point_c_mean": 12.72,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.65,
     "max": 24.02,
@@ -8912,661 +8914,661 @@
    "humidity_pct": {
     "min": 48.58,
     "max": 49.73,
-    "mean": 49.08
+    "mean": 49.06
    },
-   "dew_point_c_mean": 12.48,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.47,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.58,
+    "min": 23.45,
     "max": 23.93,
-    "mean": 23.76
+    "mean": 23.74
    },
    "humidity_pct": {
     "min": 48.41,
-    "max": 49.21,
-    "mean": 48.8
+    "max": 49.48,
+    "mean": 48.84
    },
    "dew_point_c_mean": 12.34,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.26,
     "max": 23.7,
-    "mean": 23.53
+    "mean": 23.51
    },
    "humidity_pct": {
     "min": 48.75,
     "max": 49.51,
     "mean": 49.18
    },
-   "dew_point_c_mean": 12.25,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.23,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.26,
+    "min": 23.2,
     "max": 23.65,
-    "mean": 23.45
+    "mean": 23.44
    },
    "humidity_pct": {
     "min": 48.88,
-    "max": 49.64,
-    "mean": 49.36
+    "max": 49.88,
+    "mean": 49.4
    },
    "dew_point_c_mean": 12.23,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.89,
+    "min": 22.86,
     "max": 23.39,
-    "mean": 23.18
+    "mean": 23.14
    },
    "humidity_pct": {
     "min": 49.4,
-    "max": 50.89,
-    "mean": 50.2
+    "max": 51.66,
+    "mean": 50.36
    },
-   "dew_point_c_mean": 12.24,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.26,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.63,
+    "min": 22.61,
     "max": 23.08,
-    "mean": 22.9
+    "mean": 22.88
    },
    "humidity_pct": {
     "min": 50.86,
-    "max": 52.31,
-    "mean": 51.71
+    "max": 52.33,
+    "mean": 51.79
    },
    "dew_point_c_mean": 12.44,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.37,
+    "min": 22.31,
     "max": 22.89,
-    "mean": 22.6
+    "mean": 22.57
    },
    "humidity_pct": {
     "min": 52.01,
-    "max": 52.59,
-    "mean": 52.35
+    "max": 52.9,
+    "mean": 52.4
    },
-   "dew_point_c_mean": 12.34,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.33,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.13,
     "max": 22.62,
-    "mean": 22.35
+    "mean": 22.33
    },
    "humidity_pct": {
     "min": 52.48,
-    "max": 53.55,
-    "mean": 53.1
+    "max": 53.77,
+    "mean": 53.19
    },
-   "dew_point_c_mean": 12.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.34,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.01,
     "max": 22.37,
-    "mean": 22.2
+    "mean": 22.18
    },
    "humidity_pct": {
     "min": 53.51,
-    "max": 54.21,
-    "mean": 53.88
+    "max": 54.38,
+    "mean": 53.94
    },
    "dew_point_c_mean": 12.41,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.88,
     "max": 22.16,
-    "mean": 22.06
+    "mean": 22.05
    },
    "humidity_pct": {
     "min": 54.15,
-    "max": 54.76,
-    "mean": 54.45
+    "max": 54.95,
+    "mean": 54.51
    },
-   "dew_point_c_mean": 12.44,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.45,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.65,
     "max": 22.13,
-    "mean": 21.87
+    "mean": 21.85
    },
    "humidity_pct": {
     "min": 54.69,
-    "max": 55.35,
-    "mean": 55.05
+    "max": 55.54,
+    "mean": 55.11
    },
-   "dew_point_c_mean": 12.44,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.43,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 21.56,
+    "min": 21.36,
     "max": 21.88,
-    "mean": 21.73
+    "mean": 21.71
    },
    "humidity_pct": {
     "min": 55.22,
-    "max": 55.87,
-    "mean": 55.57
+    "max": 56.0,
+    "mean": 55.62
    },
-   "dew_point_c_mean": 12.45,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 21.24,
+    "min": 21.18,
     "max": 21.69,
-    "mean": 21.48
+    "mean": 21.46
    },
    "humidity_pct": {
     "min": 55.77,
-    "max": 56.23,
-    "mean": 55.98
+    "max": 56.27,
+    "mean": 56.01
    },
-   "dew_point_c_mean": 12.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.31,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.13,
     "max": 21.51,
-    "mean": 21.29
+    "mean": 21.28
    },
    "humidity_pct": {
     "min": 56.11,
-    "max": 56.54,
-    "mean": 56.3
+    "max": 56.62,
+    "mean": 56.33
    },
    "dew_point_c_mean": 12.23,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 20.88,
+    "min": 20.86,
     "max": 21.37,
-    "mean": 21.11
+    "mean": 21.08
    },
    "humidity_pct": {
     "min": 56.4,
     "max": 56.95,
-    "mean": 56.67
+    "mean": 56.69
    },
-   "dew_point_c_mean": 12.16,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.15,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.68,
     "max": 21.13,
-    "mean": 20.88
+    "mean": 20.87
    },
    "humidity_pct": {
-    "min": 56.19,
+    "min": 55.81,
     "max": 56.95,
-    "mean": 56.63
+    "mean": 56.56
    },
-   "dew_point_c_mean": 11.95,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.91,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.68,
     "max": 21.13,
-    "mean": 20.88
+    "mean": 20.9
    },
    "humidity_pct": {
-    "min": 55.06,
+    "min": 54.94,
     "max": 56.32,
-    "mean": 55.68
+    "mean": 55.59
    },
-   "dew_point_c_mean": 11.69,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.88,
-    "max": 21.24,
-    "mean": 21.07
+    "max": 21.25,
+    "mean": 21.09
    },
    "humidity_pct": {
     "min": 54.1,
     "max": 55.38,
-    "mean": 54.73
+    "mean": 54.64
    },
-   "dew_point_c_mean": 11.6,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.59,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.99,
     "max": 21.57,
-    "mean": 21.27
+    "mean": 21.29
    },
    "humidity_pct": {
     "min": 54.13,
     "max": 54.68,
-    "mean": 54.44
+    "mean": 54.46
    },
-   "dew_point_c_mean": 11.7,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.73,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-24T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.24,
-    "max": 21.63,
-    "mean": 21.41
+    "max": 21.69,
+    "mean": 21.43
    },
    "humidity_pct": {
     "min": 53.66,
     "max": 54.64,
-    "mean": 54.42
+    "mean": 54.38
    },
-   "dew_point_c_mean": 11.83,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 11.84,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.37,
-    "max": 21.89,
-    "mean": 21.69
+    "max": 22.13,
+    "mean": 21.73
    },
    "humidity_pct": {
     "min": 53.66,
-    "max": 54.51,
-    "mean": 54.18
+    "max": 54.7,
+    "mean": 54.23
    },
-   "dew_point_c_mean": 12.03,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.07,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.75,
-    "max": 22.25,
-    "mean": 22.05
+    "max": 22.36,
+    "mean": 22.08
    },
    "humidity_pct": {
     "min": 54.38,
     "max": 54.97,
     "mean": 54.79
    },
-   "dew_point_c_mean": 12.53,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.55,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.13,
-    "max": 22.64,
-    "mean": 22.39
+    "max": 22.75,
+    "mean": 22.43
    },
    "humidity_pct": {
-    "min": 54.27,
+    "min": 54.15,
     "max": 54.82,
-    "mean": 54.51
+    "mean": 54.47
    },
-   "dew_point_c_mean": 12.77,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.79,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.41,
     "max": 22.89,
-    "mean": 22.65
+    "mean": 22.66
    },
    "humidity_pct": {
-    "min": 53.26,
+    "min": 52.69,
     "max": 54.39,
-    "mean": 54.04
+    "mean": 53.94
    },
-   "dew_point_c_mean": 12.87,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.86,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.63,
     "max": 23.08,
-    "mean": 22.82
+    "mean": 22.84
    },
    "humidity_pct": {
-    "min": 52.49,
+    "min": 51.94,
     "max": 53.53,
-    "mean": 52.9
+    "mean": 52.8
    },
-   "dew_point_c_mean": 12.71,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.69,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.63,
     "max": 23.08,
-    "mean": 22.81
+    "mean": 22.8
    },
    "humidity_pct": {
     "min": 51.94,
-    "max": 53.16,
-    "mean": 52.49
+    "max": 54.7,
+    "mean": 52.66
    },
-   "dew_point_c_mean": 12.58,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.62,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.62,
+    "min": 22.52,
     "max": 23.02,
-    "mean": 22.74
+    "mean": 22.73
    },
    "humidity_pct": {
     "min": 53.16,
     "max": 57.69,
-    "mean": 55.84
+    "mean": 56.08
    },
-   "dew_point_c_mean": 13.46,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.52,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.41,
+    "min": 22.36,
     "max": 22.76,
     "mean": 22.6
    },
    "humidity_pct": {
     "min": 56.17,
-    "max": 56.56,
-    "mean": 56.39
+    "max": 56.67,
+    "mean": 56.42
    },
    "dew_point_c_mean": 13.49,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.25,
     "max": 22.69,
-    "mean": 22.49
+    "mean": 22.47
    },
    "humidity_pct": {
     "min": 56.44,
     "max": 56.99,
-    "mean": 56.73
+    "mean": 56.75
    },
-   "dew_point_c_mean": 13.47,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.46,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.13,
+    "min": 22.01,
     "max": 22.44,
-    "mean": 22.28
+    "mean": 22.26
    },
    "humidity_pct": {
     "min": 56.11,
     "max": 56.93,
-    "mean": 56.59
+    "mean": 56.54
    },
-   "dew_point_c_mean": 13.23,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.21,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 21.88,
+    "min": 21.75,
     "max": 22.37,
-    "mean": 22.12
+    "mean": 22.1
    },
    "humidity_pct": {
-    "min": 55.91,
+    "min": 55.89,
     "max": 56.37,
-    "mean": 56.14
+    "mean": 56.12
    },
-   "dew_point_c_mean": 12.97,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.94,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.63,
     "max": 22.13,
-    "mean": 21.88
+    "mean": 21.86
    },
    "humidity_pct": {
     "min": 55.7,
-    "max": 56.1,
-    "mean": 55.94
+    "max": 56.6,
+    "mean": 55.97
    },
-   "dew_point_c_mean": 12.69,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.38,
     "max": 21.94,
-    "mean": 21.66
+    "mean": 21.64
    },
    "humidity_pct": {
     "min": 55.84,
     "max": 56.6,
-    "mean": 56.2
+    "mean": 56.17
    },
-   "dew_point_c_mean": 12.55,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.53,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.22,
     "max": 21.64,
-    "mean": 21.47
+    "mean": 21.45
    },
    "humidity_pct": {
     "min": 55.79,
-    "max": 56.42,
-    "mean": 56.06
+    "max": 56.46,
+    "mean": 56.09
    },
-   "dew_point_c_mean": 12.33,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.32,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.0,
     "max": 21.47,
-    "mean": 21.28
+    "mean": 21.26
    },
    "humidity_pct": {
     "min": 56.19,
-    "max": 56.78,
-    "mean": 56.51
+    "max": 57.02,
+    "mean": 56.57
    },
    "dew_point_c_mean": 12.28,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 20.93,
+    "min": 20.9,
     "max": 21.35,
-    "mean": 21.11
+    "mean": 21.09
    },
    "humidity_pct": {
     "min": 56.72,
-    "max": 57.41,
-    "mean": 57.04
+    "max": 57.5,
+    "mean": 57.09
    },
-   "dew_point_c_mean": 12.27,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.26,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 20.68,
+    "min": 20.61,
     "max": 21.13,
-    "mean": 20.95
+    "mean": 20.92
    },
    "humidity_pct": {
     "min": 57.12,
-    "max": 57.89,
-    "mean": 57.57
+    "max": 58.14,
+    "mean": 57.63
    },
    "dew_point_c_mean": 12.25,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.5,
     "max": 20.99,
-    "mean": 20.74
+    "mean": 20.73
    },
    "humidity_pct": {
     "min": 57.8,
-    "max": 58.49,
-    "mean": 58.15
+    "max": 58.68,
+    "mean": 58.2
    },
    "dew_point_c_mean": 12.22,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 20.5,
+    "min": 20.36,
     "max": 20.8,
-    "mean": 20.65
+    "mean": 20.64
    },
    "humidity_pct": {
     "min": 58.32,
-    "max": 58.99,
-    "mean": 58.72
+    "max": 59.12,
+    "mean": 58.77
    },
    "dew_point_c_mean": 12.28,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.36,
     "max": 20.72,
@@ -9574,203 +9576,203 @@
    },
    "humidity_pct": {
     "min": 58.86,
-    "max": 59.33,
-    "mean": 59.08
+    "max": 59.36,
+    "mean": 59.09
    },
    "dew_point_c_mean": 12.25,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.43,
-    "max": 20.77,
-    "mean": 20.61
+    "max": 20.88,
+    "mean": 20.63
    },
    "humidity_pct": {
-    "min": 58.98,
+    "min": 58.95,
     "max": 59.53,
     "mean": 59.29
    },
-   "dew_point_c_mean": 12.39,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.59,
-    "max": 21.0,
-    "mean": 20.79
+    "max": 21.16,
+    "mean": 20.82
    },
    "humidity_pct": {
     "min": 58.43,
-    "max": 59.43,
-    "mean": 58.93
+    "max": 59.79,
+    "mean": 58.97
    },
-   "dew_point_c_mean": 12.46,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 12.5,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 20.88,
-    "max": 21.51,
-    "mean": 21.19
+    "max": 21.75,
+    "mean": 21.24
    },
    "humidity_pct": {
     "min": 59.16,
-    "max": 60.86,
-    "mean": 60.19
+    "max": 60.89,
+    "mean": 60.31
    },
-   "dew_point_c_mean": 13.16,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-25T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 21.37,
-    "max": 22.16,
-    "mean": 21.79
+    "max": 22.36,
+    "mean": 21.85
    },
    "humidity_pct": {
-    "min": 60.45,
+    "min": 60.18,
     "max": 60.89,
-    "mean": 60.72
+    "mean": 60.67
    },
-   "dew_point_c_mean": 13.86,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 13.91,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.13,
-    "max": 22.89,
-    "mean": 22.47
+    "max": 23.17,
+    "mean": 22.55
    },
    "humidity_pct": {
     "min": 59.69,
     "max": 60.54,
-    "mean": 60.19
+    "mean": 60.18
    },
-   "dew_point_c_mean": 14.37,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.75,
-    "max": 23.58,
-    "mean": 23.25
+    "max": 23.72,
+    "mean": 23.32
    },
    "humidity_pct": {
     "min": 59.69,
     "max": 60.9,
-    "mean": 60.38
+    "mean": 60.37
    },
-   "dew_point_c_mean": 15.15,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.21,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.5,
-    "max": 24.09,
-    "mean": 23.81
+    "max": 24.34,
+    "mean": 23.86
    },
    "humidity_pct": {
-    "min": 58.76,
+    "min": 58.29,
     "max": 60.5,
-    "mean": 59.57
+    "mean": 59.4
    },
    "dew_point_c_mean": 15.46,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.9,
-    "max": 24.66,
-    "mean": 24.35
+    "max": 24.77,
+    "mean": 24.4
    },
    "humidity_pct": {
     "min": 56.35,
     "max": 58.78,
-    "mean": 58.03
+    "mean": 57.85
    },
    "dew_point_c_mean": 15.56,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.53,
-    "max": 25.03,
-    "mean": 24.77
+    "max": 25.09,
+    "mean": 24.8
    },
    "humidity_pct": {
-    "min": 56.34,
+    "min": 56.1,
     "max": 56.91,
-    "mean": 56.64
+    "mean": 56.61
    },
-   "dew_point_c_mean": 15.57,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.59,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.71,
-    "max": 25.21,
-    "mean": 25.01
+    "max": 25.22,
+    "mean": 25.02
    },
    "humidity_pct": {
-    "min": 55.78,
+    "min": 55.41,
     "max": 56.43,
-    "mean": 56.19
+    "mean": 56.13
    },
    "dew_point_c_mean": 15.67,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.97,
     "max": 25.66,
-    "mean": 25.26
+    "mean": 25.29
    },
    "humidity_pct": {
-    "min": 54.84,
+    "min": 54.54,
     "max": 55.84,
-    "mean": 55.29
+    "mean": 55.2
    },
-   "dew_point_c_mean": 15.65,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.66,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.24,
     "max": 25.66,
@@ -9779,202 +9781,202 @@
    "humidity_pct": {
     "min": 54.16,
     "max": 54.84,
-    "mean": 54.41
+    "mean": 54.39
    },
    "dew_point_c_mean": 15.65,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.27,
+    "min": 25.21,
     "max": 25.66,
-    "mean": 25.47
+    "mean": 25.46
    },
    "humidity_pct": {
     "min": 54.27,
-    "max": 55.42,
-    "mean": 54.89
+    "max": 56.39,
+    "mean": 55.04
    },
-   "dew_point_c_mean": 15.73,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.77,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.09,
     "max": 25.53,
-    "mean": 25.3
+    "mean": 25.29
    },
    "humidity_pct": {
     "min": 55.42,
-    "max": 58.2,
-    "mean": 56.92
+    "max": 58.23,
+    "mean": 57.12
    },
-   "dew_point_c_mean": 16.15,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.19,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.9,
+    "min": 24.77,
     "max": 25.38,
-    "mean": 25.09
+    "mean": 25.05
    },
    "humidity_pct": {
     "min": 57.89,
-    "max": 58.73,
-    "mean": 58.34
+    "max": 59.22,
+    "mean": 58.43
    },
-   "dew_point_c_mean": 16.34,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.33,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.6,
+    "min": 24.59,
     "max": 25.03,
-    "mean": 24.79
+    "mean": 24.77
    },
    "humidity_pct": {
     "min": 58.7,
-    "max": 59.61,
-    "mean": 59.22
+    "max": 61.18,
+    "mean": 59.35
    },
-   "dew_point_c_mean": 16.29,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.31,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.39,
+    "min": 24.37,
     "max": 24.78,
-    "mean": 24.59
+    "mean": 24.57
    },
    "humidity_pct": {
     "min": 59.44,
     "max": 62.38,
-    "mean": 61.53
+    "mean": 61.66
    },
-   "dew_point_c_mean": 16.71,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.72,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.14,
+    "min": 24.09,
     "max": 24.62,
-    "mean": 24.36
+    "mean": 24.33
    },
    "humidity_pct": {
     "min": 60.56,
     "max": 62.07,
-    "mean": 61.11
+    "mean": 61.03
    },
-   "dew_point_c_mean": 16.38,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.33,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.9,
+    "min": 23.65,
     "max": 24.24,
-    "mean": 24.05
+    "mean": 24.01
    },
    "humidity_pct": {
-    "min": 60.01,
+    "min": 59.84,
     "max": 61.01,
-    "mean": 60.53
+    "mean": 60.45
    },
-   "dew_point_c_mean": 15.94,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.88,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.53,
+    "min": 23.42,
     "max": 23.92,
-    "mean": 23.74
+    "mean": 23.72
    },
    "humidity_pct": {
-    "min": 59.61,
+    "min": 59.52,
     "max": 60.2,
-    "mean": 59.84
+    "mean": 59.81
    },
-   "dew_point_c_mean": 15.47,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 23.26,
+    "min": 23.13,
     "max": 23.75,
-    "mean": 23.5
+    "mean": 23.47
    },
    "humidity_pct": {
-    "min": 59.51,
+    "min": 59.48,
     "max": 59.77,
     "mean": 59.64
    },
-   "dew_point_c_mean": 15.19,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.16,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.91,
+    "min": 22.89,
     "max": 23.45,
-    "mean": 23.16
+    "mean": 23.13
    },
    "humidity_pct": {
-    "min": 59.48,
+    "min": 59.47,
     "max": 59.75,
     "mean": 59.62
    },
-   "dew_point_c_mean": 14.87,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.84,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 22.64,
+    "min": 22.62,
     "max": 23.13,
-    "mean": 22.88
+    "mean": 22.85
    },
    "humidity_pct": {
     "min": 59.47,
     "max": 59.79,
-    "mean": 59.63
+    "mean": 59.64
    },
-   "dew_point_c_mean": 14.61,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.58,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.38,
     "max": 22.89,
@@ -9982,1359 +9984,1359 @@
    },
    "humidity_pct": {
     "min": 59.58,
-    "max": 60.05,
-    "mean": 59.82
+    "max": 60.17,
+    "mean": 59.86
    },
-   "dew_point_c_mean": 14.39,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.41,
-    "max": 22.7,
-    "mean": 22.61
+    "max": 22.89,
+    "mean": 22.62
    },
    "humidity_pct": {
     "min": 60.0,
-    "max": 60.43,
-    "mean": 60.2
+    "max": 60.54,
+    "mean": 60.23
    },
-   "dew_point_c_mean": 14.5,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.51,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 22.57,
-    "max": 23.11,
-    "mean": 22.85
+    "max": 23.33,
+    "mean": 22.9
    },
    "humidity_pct": {
     "min": 60.18,
-    "max": 61.42,
-    "mean": 60.76
+    "max": 61.86,
+    "mean": 60.88
    },
-   "dew_point_c_mean": 14.87,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 14.94,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.02,
-    "max": 23.75,
-    "mean": 23.38
+    "max": 23.9,
+    "mean": 23.44
    },
    "humidity_pct": {
-    "min": 61.38,
+    "min": 61.22,
     "max": 61.94,
-    "mean": 61.76
+    "mean": 61.73
    },
-   "dew_point_c_mean": 15.62,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.67,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-26T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 23.58,
-    "max": 24.26,
-    "mean": 23.93
+    "max": 24.39,
+    "mean": 23.99
    },
    "humidity_pct": {
     "min": 60.09,
-    "max": 61.67,
-    "mean": 60.87
+    "max": 64.24,
+    "mean": 60.9
    },
-   "dew_point_c_mean": 15.92,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.98,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.13,
-    "max": 24.91,
-    "mean": 24.51
+    "max": 25.15,
+    "mean": 24.58
    },
    "humidity_pct": {
     "min": 60.22,
     "max": 69.22,
-    "mean": 65.62
+    "mean": 66.09
    },
-   "dew_point_c_mean": 17.65,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.82,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.75,
-    "max": 25.53,
-    "mean": 25.2
+    "max": 25.69,
+    "mean": 25.25
    },
    "humidity_pct": {
-    "min": 62.44,
+    "min": 61.11,
     "max": 66.85,
-    "mean": 65.25
+    "mean": 64.77
    },
-   "dew_point_c_mean": 18.21,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.14,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.42,
-    "max": 26.16,
-    "mean": 25.81
+    "max": 26.29,
+    "mean": 25.87
    },
    "humidity_pct": {
-    "min": 59.38,
+    "min": 58.6,
     "max": 62.44,
-    "mean": 60.53
+    "mean": 60.28
    },
-   "dew_point_c_mean": 17.59,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.58,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.04,
-    "max": 26.65,
-    "mean": 26.37
+    "max": 26.92,
+    "mean": 26.42
    },
    "humidity_pct": {
-    "min": 57.19,
+    "min": 56.64,
     "max": 59.38,
-    "mean": 58.22
+    "mean": 58.02
    },
-   "dew_point_c_mean": 17.5,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.49,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.54,
-    "max": 27.11,
-    "mean": 26.82
+    "max": 27.29,
+    "mean": 26.86
    },
    "humidity_pct": {
-    "min": 55.63,
+    "min": 55.2,
     "max": 57.19,
-    "mean": 56.37
+    "mean": 56.23
    },
    "dew_point_c_mean": 17.41,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.92,
-    "max": 27.51,
-    "mean": 27.24
+    "max": 27.64,
+    "mean": 27.27
    },
    "humidity_pct": {
-    "min": 54.47,
+    "min": 54.14,
     "max": 55.7,
-    "mean": 55.0
+    "mean": 54.88
    },
-   "dew_point_c_mean": 17.41,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.34,
-    "max": 27.77,
-    "mean": 27.52
+    "max": 27.79,
+    "mean": 27.54
    },
    "humidity_pct": {
-    "min": 53.4,
+    "min": 53.32,
     "max": 54.54,
-    "mean": 53.93
+    "mean": 53.85
    },
-   "dew_point_c_mean": 17.36,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.35,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.61,
-    "max": 27.95,
-    "mean": 27.77
+    "max": 28.05,
+    "mean": 27.8
    },
    "humidity_pct": {
     "min": 52.64,
     "max": 53.49,
-    "mean": 53.11
+    "mean": 53.05
    },
-   "dew_point_c_mean": 17.35,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.36,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.67,
     "max": 28.18,
-    "mean": 27.89
+    "mean": 27.87
    },
    "humidity_pct": {
-    "min": 52.59,
+    "min": 52.51,
     "max": 52.88,
-    "mean": 52.76
+    "mean": 52.74
    },
-   "dew_point_c_mean": 17.35,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.33,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.48,
+    "min": 27.41,
     "max": 27.93,
-    "mean": 27.73
+    "mean": 27.7
    },
    "humidity_pct": {
     "min": 52.51,
-    "max": 53.16,
-    "mean": 52.78
+    "max": 53.32,
+    "mean": 52.83
    },
-   "dew_point_c_mean": 17.21,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.2,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.29,
+    "min": 27.17,
     "max": 27.67,
-    "mean": 27.5
+    "mean": 27.47
    },
    "humidity_pct": {
     "min": 53.0,
     "max": 53.49,
-    "mean": 53.24
+    "mean": 53.25
    },
-   "dew_point_c_mean": 17.13,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.12,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.94,
+    "min": 26.89,
     "max": 27.45,
-    "mean": 27.23
+    "mean": 27.2
    },
    "humidity_pct": {
     "min": 53.25,
-    "max": 53.71,
-    "mean": 53.42
+    "max": 53.81,
+    "mean": 53.45
    },
-   "dew_point_c_mean": 16.94,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.92,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.78,
+    "min": 26.6,
     "max": 27.15,
-    "mean": 26.94
+    "mean": 26.91
    },
    "humidity_pct": {
     "min": 53.52,
     "max": 53.86,
-    "mean": 53.7
+    "mean": 53.71
    },
-   "dew_point_c_mean": 16.75,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.73,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.41,
+    "min": 26.28,
     "max": 26.92,
-    "mean": 26.63
+    "mean": 26.6
    },
    "humidity_pct": {
     "min": 53.63,
-    "max": 54.39,
-    "mean": 54.01
+    "max": 54.83,
+    "mean": 54.09
    },
    "dew_point_c_mean": 16.56,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.13,
+    "min": 25.97,
     "max": 26.6,
-    "mean": 26.35
+    "mean": 26.31
    },
    "humidity_pct": {
     "min": 54.39,
-    "max": 55.42,
-    "mean": 54.95
+    "max": 55.46,
+    "mean": 55.01
    },
-   "dew_point_c_mean": 16.56,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.55,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.78,
+    "min": 25.71,
     "max": 26.26,
-    "mean": 26.03
+    "mean": 26.01
    },
    "humidity_pct": {
     "min": 55.16,
-    "max": 55.62,
-    "mean": 55.42
+    "max": 55.83,
+    "mean": 55.46
    },
-   "dew_point_c_mean": 16.41,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.53,
+    "min": 25.4,
     "max": 26.04,
-    "mean": 25.75
+    "mean": 25.72
    },
    "humidity_pct": {
     "min": 55.47,
-    "max": 55.95,
-    "mean": 55.74
+    "max": 56.14,
+    "mean": 55.78
    },
-   "dew_point_c_mean": 16.24,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.22,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.16,
+    "min": 25.15,
     "max": 25.66,
-    "mean": 25.43
+    "mean": 25.4
    },
    "humidity_pct": {
     "min": 55.86,
-    "max": 56.48,
-    "mean": 56.21
+    "max": 56.72,
+    "mean": 56.27
    },
-   "dew_point_c_mean": 16.07,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.06,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 24.91,
+    "min": 24.9,
     "max": 25.35,
-    "mean": 25.13
+    "mean": 25.11
    },
    "humidity_pct": {
     "min": 56.41,
-    "max": 56.86,
-    "mean": 56.68
+    "max": 56.92,
+    "mean": 56.7
    },
-   "dew_point_c_mean": 15.92,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.91,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.64,
     "max": 25.15,
-    "mean": 24.9
+    "mean": 24.88
    },
    "humidity_pct": {
     "min": 56.74,
     "max": 57.08,
-    "mean": 56.89
+    "mean": 56.9
    },
-   "dew_point_c_mean": 15.76,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.75,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.62,
-    "max": 25.03,
-    "mean": 24.81
+    "max": 25.15,
+    "mean": 24.82
    },
    "humidity_pct": {
     "min": 56.87,
-    "max": 57.31,
-    "mean": 57.11
+    "max": 57.52,
+    "mean": 57.14
    },
-   "dew_point_c_mean": 15.74,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.76,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 24.77,
-    "max": 25.35,
-    "mean": 25.05
+    "max": 25.53,
+    "mean": 25.1
    },
    "humidity_pct": {
     "min": 57.19,
-    "max": 58.15,
-    "mean": 57.64
+    "max": 58.32,
+    "mean": 57.73
    },
-   "dew_point_c_mean": 16.11,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.18,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.16,
-    "max": 25.91,
-    "mean": 25.58
+    "max": 26.16,
+    "mean": 25.64
    },
    "humidity_pct": {
-    "min": 57.71,
+    "min": 57.29,
     "max": 58.34,
-    "mean": 58.07
+    "mean": 58.0
    },
-   "dew_point_c_mean": 16.72,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.76,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-27T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.91,
-    "max": 26.72,
-    "mean": 26.32
+    "max": 26.94,
+    "mean": 26.39
    },
    "humidity_pct": {
-    "min": 56.4,
+    "min": 56.16,
     "max": 57.76,
-    "mean": 57.02
+    "mean": 56.91
    },
-   "dew_point_c_mean": 17.12,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.16,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.64,
-    "max": 27.43,
-    "mean": 27.05
+    "max": 27.67,
+    "mean": 27.13
    },
    "humidity_pct": {
-    "min": 54.92,
+    "min": 54.3,
     "max": 56.54,
-    "mean": 55.72
+    "mean": 55.55
    },
-   "dew_point_c_mean": 17.44,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.46,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.29,
-    "max": 28.24,
-    "mean": 27.83
+    "max": 28.68,
+    "mean": 27.92
    },
    "humidity_pct": {
-    "min": 42.53,
+    "min": 41.32,
     "max": 54.92,
-    "mean": 50.95
+    "mean": 49.7
    },
-   "dew_point_c_mean": 16.74,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 16.44,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.23,
-    "max": 29.19,
-    "mean": 28.78
+    "max": 29.24,
+    "mean": 28.85
    },
    "humidity_pct": {
     "min": 41.32,
-    "max": 46.33,
-    "mean": 43.65
+    "max": 46.96,
+    "mean": 44.13
    },
-   "dew_point_c_mean": 15.19,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 15.42,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.99,
-    "max": 29.72,
-    "mean": 29.36
+    "max": 29.88,
+    "mean": 29.42
    },
    "humidity_pct": {
     "min": 46.33,
-    "max": 47.95,
-    "mean": 47.24
+    "max": 48.43,
+    "mean": 47.39
    },
-   "dew_point_c_mean": 16.96,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.06,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.56,
-    "max": 30.31,
-    "mean": 29.95
+    "max": 30.38,
+    "mean": 30.0
    },
    "humidity_pct": {
-    "min": 47.67,
+    "min": 47.29,
     "max": 48.43,
-    "mean": 48.13
+    "mean": 48.05
    },
-   "dew_point_c_mean": 17.79,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.8,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 30.13,
-    "max": 30.72,
-    "mean": 30.44
+    "max": 30.79,
+    "mean": 30.48
    },
    "humidity_pct": {
-    "min": 47.03,
+    "min": 46.67,
     "max": 47.83,
-    "mean": 47.31
+    "mean": 47.25
    },
-   "dew_point_c_mean": 17.97,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.98,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 30.5,
-    "max": 31.14,
-    "mean": 30.81
+    "max": 31.2,
+    "mean": 30.85
    },
    "humidity_pct": {
-    "min": 46.11,
+    "min": 45.95,
     "max": 47.25,
-    "mean": 46.55
+    "mean": 46.47
    },
-   "dew_point_c_mean": 18.04,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.05,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 30.93,
     "max": 31.32,
-    "mean": 31.12
+    "mean": 31.13
    },
    "humidity_pct": {
     "min": 45.77,
     "max": 46.33,
-    "mean": 45.96
+    "mean": 45.93
    },
    "dew_point_c_mean": 18.12,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T08:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 30.95,
+    "min": 30.82,
     "max": 31.31,
     "mean": 31.12
    },
    "humidity_pct": {
     "min": 45.79,
-    "max": 46.31,
-    "mean": 46.0
+    "max": 46.7,
+    "mean": 46.07
    },
-   "dew_point_c_mean": 18.14,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.15,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 30.69,
+    "min": 30.58,
     "max": 31.18,
-    "mean": 30.94
+    "mean": 30.91
    },
    "humidity_pct": {
     "min": 46.31,
-    "max": 47.57,
-    "mean": 47.0
+    "max": 47.88,
+    "mean": 47.11
    },
-   "dew_point_c_mean": 18.31,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.32,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 30.41,
+    "min": 30.31,
     "max": 30.95,
-    "mean": 30.63
+    "mean": 30.6
    },
    "humidity_pct": {
     "min": 47.52,
-    "max": 48.32,
-    "mean": 47.98
+    "max": 48.38,
+    "mean": 48.03
    },
-   "dew_point_c_mean": 18.36,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.35,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 30.07,
+    "min": 29.94,
     "max": 30.57,
-    "mean": 30.28
+    "mean": 30.25
    },
    "humidity_pct": {
     "min": 48.22,
-    "max": 49.02,
-    "mean": 48.52
+    "max": 49.94,
+    "mean": 48.65
    },
-   "dew_point_c_mean": 18.22,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.69,
     "max": 30.25,
-    "mean": 29.98
+    "mean": 29.95
    },
    "humidity_pct": {
     "min": 49.01,
     "max": 50.2,
-    "mean": 49.93
+    "mean": 49.96
    },
-   "dew_point_c_mean": 18.4,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.38,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.41,
+    "min": 29.33,
     "max": 29.81,
-    "mean": 29.61
+    "mean": 29.58
    },
    "humidity_pct": {
     "min": 49.49,
-    "max": 50.17,
-    "mean": 49.73
+    "max": 50.23,
+    "mean": 49.74
    },
-   "dew_point_c_mean": 17.99,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.97,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.06,
     "max": 29.49,
-    "mean": 29.32
+    "mean": 29.29
    },
    "humidity_pct": {
     "min": 49.55,
-    "max": 50.49,
-    "mean": 50.2
+    "max": 50.58,
+    "mean": 50.24
    },
-   "dew_point_c_mean": 17.88,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.87,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.8,
+    "min": 28.74,
     "max": 29.2,
-    "mean": 29.05
+    "mean": 29.03
    },
    "humidity_pct": {
     "min": 50.27,
-    "max": 50.7,
-    "mean": 50.5
+    "max": 50.94,
+    "mean": 50.53
    },
-   "dew_point_c_mean": 17.73,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.72,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.62,
+    "min": 28.55,
     "max": 29.06,
-    "mean": 28.82
+    "mean": 28.79
    },
    "humidity_pct": {
     "min": 50.55,
-    "max": 51.28,
-    "mean": 50.93
+    "max": 51.61,
+    "mean": 50.99
    },
-   "dew_point_c_mean": 17.65,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.64,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 28.37,
+    "min": 28.23,
     "max": 28.8,
-    "mean": 28.55
+    "mean": 28.52
    },
    "humidity_pct": {
     "min": 51.19,
-    "max": 51.99,
-    "mean": 51.61
+    "max": 52.13,
+    "mean": 51.66
    },
-   "dew_point_c_mean": 17.61,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.6,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.95,
+    "min": 27.93,
     "max": 28.48,
-    "mean": 28.25
+    "mean": 28.23
    },
    "humidity_pct": {
     "min": 51.79,
-    "max": 52.4,
-    "mean": 52.11
+    "max": 52.49,
+    "mean": 52.15
    },
-   "dew_point_c_mean": 17.49,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.48,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.77,
     "max": 28.18,
-    "mean": 28.01
+    "mean": 27.99
    },
    "humidity_pct": {
     "min": 52.22,
-    "max": 52.83,
-    "mean": 52.54
+    "max": 52.94,
+    "mean": 52.59
    },
-   "dew_point_c_mean": 17.39,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.4,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.79,
     "max": 28.18,
-    "mean": 27.97
+    "mean": 27.98
    },
    "humidity_pct": {
     "min": 52.6,
-    "max": 52.96,
-    "mean": 52.83
+    "max": 53.17,
+    "mean": 52.85
    },
-   "dew_point_c_mean": 17.45,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.46,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.93,
-    "max": 28.3,
-    "mean": 28.12
+    "max": 28.62,
+    "mean": 28.16
    },
    "humidity_pct": {
     "min": 52.82,
-    "max": 53.9,
-    "mean": 53.39
+    "max": 54.41,
+    "mean": 53.51
    },
-   "dew_point_c_mean": 17.75,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 17.83,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.2,
-    "max": 28.96,
-    "mean": 28.64
+    "max": 29.3,
+    "mean": 28.71
    },
    "humidity_pct": {
     "min": 53.83,
     "max": 55.08,
-    "mean": 54.65
+    "mean": 54.68
    },
-   "dew_point_c_mean": 18.61,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-28T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.9,
-    "max": 29.74,
-    "mean": 29.37
+    "max": 30.04,
+    "mean": 29.44
    },
    "humidity_pct": {
-    "min": 53.49,
+    "min": 53.29,
     "max": 54.7,
-    "mean": 54.12
+    "mean": 54.03
    },
-   "dew_point_c_mean": 19.13,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.17,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.63,
-    "max": 30.31,
-    "mean": 30.04
+    "max": 30.59,
+    "mean": 30.1
    },
    "humidity_pct": {
-    "min": 52.61,
+    "min": 52.26,
     "max": 53.73,
-    "mean": 53.14
+    "mean": 53.03
    },
-   "dew_point_c_mean": 19.46,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.48,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 30.25,
-    "max": 31.06,
-    "mean": 30.66
+    "max": 31.22,
+    "mean": 30.72
    },
    "humidity_pct": {
-    "min": 51.24,
+    "min": 50.75,
     "max": 52.64,
-    "mean": 51.93
+    "mean": 51.79
    },
-   "dew_point_c_mean": 19.66,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.67,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T02:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 30.82,
-    "max": 31.7,
-    "mean": 31.29
+    "max": 31.8,
+    "mean": 31.35
    },
    "humidity_pct": {
-    "min": 49.71,
+    "min": 49.17,
     "max": 51.24,
-    "mean": 50.44
+    "mean": 50.29
    },
-   "dew_point_c_mean": 19.76,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.77,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T03:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 31.5,
-    "max": 32.14,
-    "mean": 31.87
+    "max": 32.27,
+    "mean": 31.92
    },
    "humidity_pct": {
-    "min": 48.15,
+    "min": 47.81,
     "max": 49.71,
-    "mean": 48.92
+    "mean": 48.78
    },
    "dew_point_c_mean": 19.8,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T04:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 31.97,
-    "max": 32.64,
-    "mean": 32.33
+    "max": 32.77,
+    "mean": 32.38
    },
    "humidity_pct": {
-    "min": 46.63,
+    "min": 46.22,
     "max": 48.34,
-    "mean": 47.43
+    "mean": 47.27
    },
-   "dew_point_c_mean": 19.72,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.71,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T05:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 32.43,
-    "max": 33.08,
-    "mean": 32.79
+    "max": 33.21,
+    "mean": 32.82
    },
    "humidity_pct": {
-    "min": 45.46,
+    "min": 45.23,
     "max": 46.7,
-    "mean": 45.99
+    "mean": 45.89
    },
    "dew_point_c_mean": 19.64,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T06:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 32.83,
-    "max": 33.33,
-    "mean": 33.12
+    "max": 33.45,
+    "mean": 33.15
    },
    "humidity_pct": {
-    "min": 44.88,
+    "min": 44.71,
     "max": 45.55,
-    "mean": 45.19
+    "mean": 45.14
    },
-   "dew_point_c_mean": 19.66,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.67,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T07:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 33.21,
-    "max": 33.72,
-    "mean": 33.46
-   },
-   "humidity_pct": {
-    "min": 44.2,
-    "max": 44.98,
-    "mean": 44.65
-   },
-   "dew_point_c_mean": 19.78,
-   "recovered_samples": 24,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-29T08:00:00Z",
-   "samples": 24,
-   "temp_c": {
-    "min": 33.27,
     "max": 33.72,
     "mean": 33.48
    },
    "humidity_pct": {
+    "min": 43.92,
+    "max": 44.98,
+    "mean": 44.58
+   },
+   "dew_point_c_mean": 19.77,
+   "recovered_samples": 36,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-29T08:00:00Z",
+   "samples": 36,
+   "temp_c": {
+    "min": 33.22,
+    "max": 33.72,
+    "mean": 33.47
+   },
+   "humidity_pct": {
     "min": 43.91,
     "max": 44.36,
-    "mean": 44.07
+    "mean": 44.09
    },
-   "dew_point_c_mean": 19.59,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.58,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T09:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 33.02,
+    "min": 32.98,
     "max": 33.53,
-    "mean": 33.3
+    "mean": 33.27
    },
    "humidity_pct": {
     "min": 44.11,
-    "max": 44.83,
-    "mean": 44.48
+    "max": 45.12,
+    "mean": 44.55
    },
    "dew_point_c_mean": 19.57,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T10:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 32.76,
+    "min": 32.7,
     "max": 33.21,
-    "mean": 33.01
+    "mean": 32.98
    },
    "humidity_pct": {
     "min": 44.74,
-    "max": 45.36,
-    "mean": 45.15
+    "max": 45.44,
+    "mean": 45.18
    },
-   "dew_point_c_mean": 19.55,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.53,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T11:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 32.41,
     "max": 32.97,
-    "mean": 32.71
+    "mean": 32.68
    },
    "humidity_pct": {
     "min": 45.14,
-    "max": 45.63,
-    "mean": 45.43
+    "max": 47.43,
+    "mean": 45.53
    },
    "dew_point_c_mean": 19.38,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T12:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 29.43,
+    "min": 28.63,
     "max": 32.66,
-    "mean": 31.31
+    "mean": 30.96
    },
    "humidity_pct": {
     "min": 45.51,
-    "max": 55.38,
-    "mean": 50.17
+    "max": 57.49,
+    "mean": 51.16
    },
    "dew_point_c_mean": 19.69,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T13:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.41,
+    "min": 27.19,
     "max": 29.43,
-    "mean": 28.26
+    "mean": 28.11
    },
    "humidity_pct": {
     "min": 55.38,
-    "max": 64.08,
-    "mean": 59.38
+    "max": 66.71,
+    "mean": 60.28
    },
-   "dew_point_c_mean": 19.59,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 19.69,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T14:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 27.04,
+    "min": 26.8,
     "max": 27.61,
-    "mean": 27.24
+    "mean": 27.2
    },
    "humidity_pct": {
     "min": 64.08,
-    "max": 70.29,
-    "mean": 67.95
+    "max": 70.69,
+    "mean": 68.41
    },
-   "dew_point_c_mean": 20.81,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.87,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T15:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 26.22,
+    "min": 26.1,
     "max": 27.11,
-    "mean": 26.7
+    "mean": 26.63
    },
    "humidity_pct": {
     "min": 67.91,
-    "max": 70.7,
+    "max": 72.25,
     "mean": 69.57
    },
-   "dew_point_c_mean": 20.67,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.6,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T16:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
-    "min": 25.71,
+    "min": 25.66,
     "max": 26.4,
-    "mean": 26.07
+    "mean": 26.03
    },
    "humidity_pct": {
     "min": 68.3,
-    "max": 73.48,
-    "mean": 72.09
+    "max": 74.37,
+    "mean": 72.43
    },
-   "dew_point_c_mean": 20.64,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.68,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T17:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.57,
-    "max": 26.04,
-    "mean": 25.79
+    "max": 26.28,
+    "mean": 25.82
    },
    "humidity_pct": {
-    "min": 73.2,
+    "min": 71.51,
     "max": 75.15,
-    "mean": 74.33
+    "mean": 74.15
    },
    "dew_point_c_mean": 20.87,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T18:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 25.91,
-    "max": 26.72,
-    "mean": 26.39
+    "max": 26.92,
+    "mean": 26.45
    },
    "humidity_pct": {
-    "min": 68.57,
+    "min": 67.59,
     "max": 73.2,
-    "mean": 70.44
+    "mean": 70.04
    },
-   "dew_point_c_mean": 20.58,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.54,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T19:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.64,
-    "max": 27.16,
-    "mean": 26.92
+    "max": 27.3,
+    "mean": 26.96
    },
    "humidity_pct": {
-    "min": 65.46,
+    "min": 64.73,
     "max": 68.57,
-    "mean": 66.98
+    "mean": 66.69
    },
-   "dew_point_c_mean": 20.27,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T20:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 26.92,
-    "max": 27.67,
-    "mean": 27.33
+    "max": 27.73,
+    "mean": 27.37
    },
    "humidity_pct": {
-    "min": 63.76,
+    "min": 63.46,
     "max": 65.46,
-    "mean": 64.49
+    "mean": 64.35
    },
    "dew_point_c_mean": 20.04,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T21:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 27.43,
-    "max": 28.18,
-    "mean": 27.84
+    "max": 28.27,
+    "mean": 27.9
    },
    "humidity_pct": {
-    "min": 62.58,
+    "min": 61.83,
     "max": 63.84,
-    "mean": 63.2
+    "mean": 63.06
    },
-   "dew_point_c_mean": 20.2,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.22,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T22:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.18,
-    "max": 28.78,
-    "mean": 28.42
+    "max": 28.93,
+    "mean": 28.48
    },
    "humidity_pct": {
-    "min": 60.49,
+    "min": 59.67,
     "max": 62.61,
-    "mean": 61.43
+    "mean": 61.23
    },
    "dew_point_c_mean": 20.29,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-29T23:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 28.66,
-    "max": 29.37,
-    "mean": 29.03
+    "max": 29.56,
+    "mean": 29.1
    },
    "humidity_pct": {
-    "min": 58.4,
+    "min": 57.59,
     "max": 60.49,
-    "mean": 59.26
+    "mean": 59.06
    },
    "dew_point_c_mean": 20.28,
-   "recovered_samples": 24,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T00:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.19,
-    "max": 29.94,
-    "mean": 29.62
+    "max": 30.95,
+    "mean": 29.72
    },
    "humidity_pct": {
-    "min": 53.35,
+    "min": 50.33,
     "max": 58.45,
-    "mean": 56.81
+    "mean": 56.18
    },
-   "dew_point_c_mean": 20.14,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 20.06,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T01:00:00Z",
-   "samples": 24,
+   "samples": 36,
    "temp_c": {
     "min": 29.81,
     "max": 31.58,
-    "mean": 31.06
+    "mean": 31.14
    },
    "humidity_pct": {
-    "min": 39.64,
+    "min": 35.27,
     "max": 53.54,
-    "mean": 47.64
+    "mean": 46.27
    },
-   "dew_point_c_mean": 18.64,
-   "recovered_samples": 24,
+   "dew_point_c_mean": 18.25,
+   "recovered_samples": 36,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T02:00:00Z",
-   "samples": 24,
+   "samples": 33,
    "temp_c": {
     "min": 31.16,
     "max": 31.58,
-    "mean": 31.36
+    "mean": 31.35
    },
    "humidity_pct": {
-    "min": 32.83,
+    "min": 32.44,
     "max": 39.64,
-    "mean": 35.7
+    "mean": 35.21
    },
-   "dew_point_c_mean": 14.37,
-   "recovered_samples": 17,
+   "dew_point_c_mean": 14.14,
+   "recovered_samples": 26,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T03:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 31.19,
     "max": 31.58,
@@ -11343,99 +11345,100 @@
    "humidity_pct": {
     "min": 31.72,
     "max": 34.34,
-    "mean": 33.13
+    "mean": 33.12
    },
-   "dew_point_c_mean": 13.24,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 13.23,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T04:00:00Z",
-   "samples": 25,
+   "samples": 28,
    "temp_c": {
     "min": 31.43,
     "max": 31.95,
     "mean": 31.67
    },
    "humidity_pct": {
-    "min": 29.33,
+    "min": 29.19,
     "max": 33.52,
-    "mean": 30.78
+    "mean": 30.66
    },
-   "dew_point_c_mean": 12.36,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 12.3,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T05:00:00Z",
-   "samples": 28,
+   "samples": 29,
    "temp_c": {
     "min": 31.19,
     "max": 31.7,
-    "mean": 31.54
+    "mean": 31.53
    },
    "humidity_pct": {
     "min": 28.2,
     "max": 30.21,
-    "mean": 28.96
+    "mean": 28.94
    },
-   "dew_point_c_mean": 11.33,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 11.3,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T06:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
-    "min": 30.92,
+    "min": 30.82,
     "max": 31.39,
-    "mean": 31.2
+    "mean": 31.18
    },
    "humidity_pct": {
     "min": 28.19,
     "max": 29.4,
-    "mean": 28.46
+    "mean": 28.5
    },
    "dew_point_c_mean": 10.77,
-   "recovered_samples": 1,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T07:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 30.75,
     "max": 31.21,
-    "mean": 31.02
+    "mean": 31.01
    },
    "humidity_pct": {
     "min": 28.54,
     "max": 32.06,
-    "mean": 29.53
+    "mean": 29.56
    },
-   "dew_point_c_mean": 11.17,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 11.18,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T08:00:00Z",
-   "samples": 25,
+   "samples": 27,
    "temp_c": {
     "min": 30.97,
     "max": 31.73,
-    "mean": 31.48
+    "mean": 31.5
    },
    "humidity_pct": {
     "min": 29.63,
     "max": 31.42,
-    "mean": 30.89
+    "mean": 30.91
    },
-   "dew_point_c_mean": 12.25,
+   "dew_point_c_mean": 12.27,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T09:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 31.44,
     "max": 31.76,
@@ -11444,47 +11447,49 @@
    "humidity_pct": {
     "min": 28.3,
     "max": 31.58,
-    "mean": 30.77
+    "mean": 30.72
    },
-   "dew_point_c_mean": 12.33,
+   "dew_point_c_mean": 12.31,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T10:00:00Z",
-   "samples": 25,
+   "samples": 27,
    "temp_c": {
     "min": 31.26,
     "max": 31.58,
-    "mean": 31.47
+    "mean": 31.46
    },
    "humidity_pct": {
     "min": 29.62,
-    "max": 30.31,
-    "mean": 29.9
+    "max": 31.12,
+    "mean": 29.95
    },
-   "dew_point_c_mean": 11.74,
+   "dew_point_c_mean": 11.76,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T11:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
-    "min": 30.72,
+    "min": 30.68,
     "max": 31.44,
-    "mean": 31.17
+    "mean": 31.15
    },
    "humidity_pct": {
     "min": 30.42,
     "max": 32.12,
-    "mean": 31.37
+    "mean": 31.4
    },
-   "dew_point_c_mean": 12.22,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 12.21,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T12:00:00Z",
-   "samples": 23,
+   "samples": 24,
    "temp_c": {
     "min": 30.44,
     "max": 31.0,
@@ -11492,33 +11497,33 @@
    },
    "humidity_pct": {
     "min": 31.94,
-    "max": 33.07,
-    "mean": 32.36
+    "max": 33.08,
+    "mean": 32.39
    },
-   "dew_point_c_mean": 12.33,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 12.34,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T13:00:00Z",
-   "samples": 25,
+   "samples": 26,
    "temp_c": {
     "min": 30.25,
     "max": 30.63,
-    "mean": 30.46
+    "mean": 30.45
    },
    "humidity_pct": {
     "min": 32.74,
     "max": 33.83,
     "mean": 33.29
    },
-   "dew_point_c_mean": 12.5,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 12.49,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T14:00:00Z",
-   "samples": 23,
+   "samples": 24,
    "temp_c": {
     "min": 29.81,
     "max": 30.31,
@@ -11526,49 +11531,50 @@
    },
    "humidity_pct": {
     "min": 33.81,
-    "max": 34.39,
-    "mean": 34.14
+    "max": 34.6,
+    "mean": 34.16
    },
-   "dew_point_c_mean": 12.6,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 12.61,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T15:00:00Z",
-   "samples": 27,
+   "samples": 29,
    "temp_c": {
     "min": 29.43,
     "max": 30.07,
-    "mean": 29.79
+    "mean": 29.8
    },
    "humidity_pct": {
     "min": 34.32,
     "max": 35.82,
-    "mean": 35.0
+    "mean": 35.01
    },
    "dew_point_c_mean": 12.69,
-   "recovered_samples": 4,
+   "recovered_samples": 6,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T16:00:00Z",
-   "samples": 22,
+   "samples": 23,
    "temp_c": {
-    "min": 29.3,
+    "min": 29.24,
     "max": 29.74,
-    "mean": 29.51
+    "mean": 29.5
    },
    "humidity_pct": {
     "min": 35.51,
-    "max": 36.36,
-    "mean": 35.99
+    "max": 36.76,
+    "mean": 36.03
    },
-   "dew_point_c_mean": 12.86,
+   "dew_point_c_mean": 12.87,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T17:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 28.87,
     "max": 29.41,
@@ -11576,16 +11582,16 @@
    },
    "humidity_pct": {
     "min": 36.37,
-    "max": 37.1,
-    "mean": 36.82
+    "max": 37.11,
+    "mean": 36.83
    },
-   "dew_point_c_mean": 12.9,
-   "recovered_samples": 3,
+   "dew_point_c_mean": 12.91,
+   "recovered_samples": 5,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T18:00:00Z",
-   "samples": 22,
+   "samples": 23,
    "temp_c": {
     "min": 28.42,
     "max": 29.06,
@@ -11594,15 +11600,15 @@
    "humidity_pct": {
     "min": 36.98,
     "max": 37.56,
-    "mean": 37.16
+    "mean": 37.17
    },
    "dew_point_c_mean": 12.78,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T19:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.41,
     "max": 28.8,
@@ -11611,10 +11617,10 @@
    "humidity_pct": {
     "min": 37.32,
     "max": 38.08,
-    "mean": 37.75
+    "mean": 37.76
    },
    "dew_point_c_mean": 12.75,
-   "recovered_samples": 1,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
@@ -11636,24 +11642,24 @@
   },
   {
    "hour_utc": "2026-12-30T21:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 28.29,
     "max": 28.62,
-    "mean": 28.43
+    "mean": 28.44
    },
    "humidity_pct": {
     "min": 36.36,
     "max": 38.0,
-    "mean": 36.9
+    "mean": 36.91
    },
-   "dew_point_c_mean": 12.29,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 12.3,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-30T22:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 28.39,
     "max": 28.81,
@@ -11662,43 +11668,44 @@
    "humidity_pct": {
     "min": 36.64,
     "max": 40.72,
-    "mean": 37.68
+    "mean": 37.79
    },
-   "dew_point_c_mean": 12.75,
-   "recovered_samples": 1,
-   "source": "imac"
-  },
-  {
-   "hour_utc": "2026-12-30T23:00:00Z",
-   "samples": 27,
-   "temp_c": {
-    "min": 28.66,
-    "max": 28.93,
-    "mean": 28.82
-   },
-   "humidity_pct": {
-    "min": 37.59,
-    "max": 42.8,
-    "mean": 41.07
-   },
-   "dew_point_c_mean": 14.28,
+   "dew_point_c_mean": 12.79,
    "recovered_samples": 2,
    "source": "imac"
   },
   {
-   "hour_utc": "2026-12-31T00:00:00Z",
-   "samples": 26,
+   "hour_utc": "2026-12-30T23:00:00Z",
+   "samples": 29,
    "temp_c": {
-    "min": 28.8,
-    "max": 29.12,
-    "mean": 28.98
+    "min": 28.66,
+    "max": 28.98,
+    "mean": 28.83
    },
    "humidity_pct": {
-    "min": 36.19,
-    "max": 37.98,
-    "mean": 37.25
+    "min": 37.39,
+    "max": 42.8,
+    "mean": 40.91
    },
-   "dew_point_c_mean": 12.92,
+   "dew_point_c_mean": 14.23,
+   "recovered_samples": 4,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2026-12-31T00:00:00Z",
+   "samples": 27,
+   "temp_c": {
+    "min": 28.8,
+    "max": 29.19,
+    "mean": 28.99
+   },
+   "humidity_pct": {
+    "min": 35.96,
+    "max": 37.98,
+    "mean": 37.2
+   },
+   "dew_point_c_mean": 12.91,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
@@ -11720,52 +11727,53 @@
   },
   {
    "hour_utc": "2026-12-31T02:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
-    "min": 26.64,
+    "min": 25.09,
     "max": 28.65,
-    "mean": 27.57
+    "mean": 27.48
    },
    "humidity_pct": {
     "min": 31.57,
-    "max": 45.08,
-    "mean": 41.13
+    "max": 50.03,
+    "mean": 41.46
    },
-   "dew_point_c_mean": 13.18,
-   "recovered_samples": 1,
+   "dew_point_c_mean": 13.22,
+   "recovered_samples": 2,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T03:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 24.04,
     "max": 26.92,
-    "mean": 25.14
+    "mean": 25.13
    },
    "humidity_pct": {
     "min": 45.18,
     "max": 52.22,
-    "mean": 49.7
+    "mean": 49.72
    },
    "dew_point_c_mean": 13.89,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T04:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
-    "min": 24.62,
+    "min": 24.5,
     "max": 25.26,
-    "mean": 25.09
+    "mean": 25.07
    },
    "humidity_pct": {
     "min": 50.13,
-    "max": 51.68,
-    "mean": 50.81
+    "max": 52.78,
+    "mean": 50.88
    },
    "dew_point_c_mean": 14.18,
-   "recovered_samples": 2,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
@@ -11787,226 +11795,228 @@
   },
   {
    "hour_utc": "2026-12-31T06:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
-    "min": 24.58,
+    "min": 24.57,
     "max": 25.15,
-    "mean": 24.83
+    "mean": 24.82
    },
    "humidity_pct": {
     "min": 52.66,
     "max": 56.25,
-    "mean": 54.58
+    "mean": 54.6
    },
    "dew_point_c_mean": 15.05,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T07:00:00Z",
-   "samples": 27,
+   "samples": 28,
    "temp_c": {
     "min": 24.26,
-    "max": 25.27,
-    "mean": 24.74
+    "max": 25.53,
+    "mean": 24.77
    },
    "humidity_pct": {
-    "min": 49.9,
+    "min": 48.91,
     "max": 56.13,
-    "mean": 53.83
+    "mean": 53.65
    },
-   "dew_point_c_mean": 14.75,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 14.73,
+   "recovered_samples": 3,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T08:00:00Z",
-   "samples": 26,
+   "samples": 27,
    "temp_c": {
     "min": 25.03,
-    "max": 25.67,
-    "mean": 25.33
+    "max": 25.68,
+    "mean": 25.35
    },
    "humidity_pct": {
-    "min": 48.02,
+    "min": 47.69,
     "max": 50.26,
-    "mean": 49.02
+    "mean": 48.97
    },
    "dew_point_c_mean": 13.85,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T09:00:00Z",
-   "samples": 20,
+   "samples": 26,
    "temp_c": {
-    "min": 25.39,
+    "min": 25.15,
     "max": 25.72,
-    "mean": 25.62
+    "mean": 25.56
    },
    "humidity_pct": {
     "min": 44.95,
     "max": 47.88,
-    "mean": 46.67
+    "mean": 46.37
    },
-   "dew_point_c_mean": 13.36,
-   "recovered_samples": 5,
+   "dew_point_c_mean": 13.21,
+   "recovered_samples": 11,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T10:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 24.39,
+    "min": 24.15,
     "max": 25.4,
-    "mean": 24.9
+    "mean": 24.78
    },
    "humidity_pct": {
     "min": 45.33,
-    "max": 46.13,
-    "mean": 45.67
+    "max": 46.42,
+    "mean": 45.78
    },
-   "dew_point_c_mean": 12.37,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 12.29,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T11:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 23.89,
+    "min": 23.76,
     "max": 24.45,
-    "mean": 24.16
+    "mean": 24.1
    },
    "humidity_pct": {
-    "min": 45.43,
+    "min": 45.25,
     "max": 46.51,
-    "mean": 45.99
+    "mean": 45.89
    },
-   "dew_point_c_mean": 11.81,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 11.72,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T12:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 23.52,
+    "min": 23.26,
     "max": 24.02,
-    "mean": 23.73
+    "mean": 23.68
    },
    "humidity_pct": {
-    "min": 44.89,
+    "min": 44.81,
     "max": 45.67,
-    "mean": 45.25
+    "mean": 45.18
    },
-   "dew_point_c_mean": 11.17,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 11.1,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T13:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 23.2,
+    "min": 23.11,
     "max": 23.65,
-    "mean": 23.39
+    "mean": 23.36
    },
    "humidity_pct": {
-    "min": 44.45,
+    "min": 44.41,
     "max": 45.11,
-    "mean": 44.82
+    "mean": 44.79
    },
-   "dew_point_c_mean": 10.72,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.68,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T14:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 22.95,
     "max": 23.38,
-    "mean": 23.17
+    "mean": 23.15
    },
    "humidity_pct": {
     "min": 44.41,
-    "max": 44.93,
-    "mean": 44.74
+    "max": 44.97,
+    "mean": 44.76
    },
-   "dew_point_c_mean": 10.49,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.48,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T15:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 22.89,
+    "min": 22.75,
     "max": 23.16,
-    "mean": 23.01
+    "mean": 22.99
    },
    "humidity_pct": {
     "min": 44.81,
-    "max": 45.33,
-    "mean": 45.03
+    "max": 45.41,
+    "mean": 45.08
    },
    "dew_point_c_mean": 10.44,
-   "recovered_samples": 12,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T16:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 22.57,
     "max": 23.02,
-    "mean": 22.79
+    "mean": 22.76
    },
    "humidity_pct": {
     "min": 45.26,
-    "max": 45.51,
-    "mean": 45.37
+    "max": 45.56,
+    "mean": 45.39
    },
-   "dew_point_c_mean": 10.35,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.33,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T17:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 22.38,
+    "min": 22.25,
     "max": 22.75,
-    "mean": 22.56
+    "mean": 22.53
    },
    "humidity_pct": {
-    "min": 45.29,
+    "min": 45.28,
     "max": 45.56,
-    "mean": 45.43
+    "mean": 45.42
    },
-   "dew_point_c_mean": 10.17,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.14,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T18:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 22.13,
+    "min": 21.98,
     "max": 22.51,
-    "mean": 22.28
+    "mean": 22.25
    },
    "humidity_pct": {
-    "min": 45.13,
+    "min": 44.96,
     "max": 45.47,
-    "mean": 45.32
+    "mean": 45.28
    },
-   "dew_point_c_mean": 9.87,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 9.83,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T19:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 21.87,
     "max": 22.26,
@@ -12014,135 +12024,135 @@
    },
    "humidity_pct": {
     "min": 44.96,
-    "max": 45.41,
-    "mean": 45.22
+    "max": 45.5,
+    "mean": 45.27
    },
-   "dew_point_c_mean": 9.67,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 9.68,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T20:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 21.94,
+    "min": 21.88,
     "max": 22.24,
-    "mean": 22.12
+    "mean": 22.1
    },
    "humidity_pct": {
-    "min": 45.18,
+    "min": 42.78,
     "max": 47.24,
-    "mean": 45.67
+    "mean": 45.42
    },
-   "dew_point_c_mean": 9.85,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 9.75,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T21:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 21.75,
     "max": 22.25,
-    "mean": 22.04
+    "mean": 22.07
    },
    "humidity_pct": {
     "min": 42.78,
     "max": 45.61,
-    "mean": 44.18
+    "mean": 44.27
    },
-   "dew_point_c_mean": 9.28,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 9.34,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T22:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 22.13,
-    "max": 22.62,
-    "mean": 22.34
+    "max": 22.67,
+    "mean": 22.38
    },
    "humidity_pct": {
     "min": 43.94,
-    "max": 46.24,
-    "mean": 45.25
+    "max": 46.7,
+    "mean": 45.53
    },
-   "dew_point_c_mean": 9.9,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.04,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2026-12-31T23:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 22.38,
-    "max": 22.89,
-    "mean": 22.64
+    "max": 23.04,
+    "mean": 22.7
    },
    "humidity_pct": {
     "min": 43.21,
     "max": 46.7,
-    "mean": 44.42
+    "mean": 44.06
    },
-   "dew_point_c_mean": 9.9,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 9.84,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T00:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 22.83,
-    "max": 23.39,
-    "mean": 23.14
+    "max": 23.65,
+    "mean": 23.21
    },
    "humidity_pct": {
     "min": 43.4,
-    "max": 45.17,
-    "mean": 44.26
+    "max": 45.29,
+    "mean": 44.44
    },
-   "dew_point_c_mean": 10.3,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.42,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T01:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 23.38,
-    "max": 23.9,
-    "mean": 23.64
+    "max": 24.09,
+    "mean": 23.69
    },
    "humidity_pct": {
     "min": 40.9,
     "max": 45.35,
-    "mean": 43.25
+    "mean": 42.81
    },
-   "dew_point_c_mean": 10.41,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 10.3,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T02:00:00Z",
-   "samples": 17,
+   "samples": 24,
    "temp_c": {
     "min": 23.9,
-    "max": 24.87,
-    "mean": 24.28
+    "max": 25.18,
+    "mean": 24.38
    },
    "humidity_pct": {
     "min": 41.33,
     "max": 43.3,
-    "mean": 42.55
+    "mean": 42.51
    },
-   "dew_point_c_mean": 10.74,
-   "recovered_samples": 8,
+   "dew_point_c_mean": 10.82,
+   "recovered_samples": 15,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T03:00:00Z",
-   "samples": 26,
+   "samples": 28,
    "temp_c": {
     "min": 24.91,
     "max": 26.38,
@@ -12151,10 +12161,10 @@
    "humidity_pct": {
     "min": 39.14,
     "max": 42.14,
-    "mean": 40.18
+    "mean": 40.15
    },
-   "dew_point_c_mean": 11.24,
-   "recovered_samples": 2,
+   "dew_point_c_mean": 11.23,
+   "recovered_samples": 4,
    "source": "imac"
   },
   {
@@ -12176,57 +12186,58 @@
   },
   {
    "hour_utc": "2027-01-01T05:00:00Z",
-   "samples": 24,
+   "samples": 25,
    "temp_c": {
     "min": 26.22,
     "max": 26.64,
-    "mean": 26.42
+    "mean": 26.43
    },
    "humidity_pct": {
     "min": 37.18,
     "max": 40.72,
-    "mean": 38.42
+    "mean": 38.51
    },
-   "dew_point_c_mean": 11.12,
+   "dew_point_c_mean": 11.16,
+   "recovered_samples": 1,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T06:00:00Z",
-   "samples": 18,
+   "samples": 26,
    "temp_c": {
     "min": 24.93,
     "max": 26.65,
-    "mean": 25.94
+    "mean": 25.69
    },
    "humidity_pct": {
     "min": 39.57,
     "max": 53.21,
-    "mean": 45.74
+    "mean": 47.86
    },
-   "dew_point_c_mean": 13.34,
-   "recovered_samples": 9,
+   "dew_point_c_mean": 13.81,
+   "recovered_samples": 17,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T07:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 24.77,
     "max": 25.61,
-    "mean": 25.12
+    "mean": 25.13
    },
    "humidity_pct": {
-    "min": 51.18,
+    "min": 50.58,
     "max": 53.05,
-    "mean": 52.47
+    "mean": 52.2
    },
-   "dew_point_c_mean": 14.71,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 14.64,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T08:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 25.15,
     "max": 25.42,
@@ -12235,77 +12246,296 @@
    "humidity_pct": {
     "min": 47.86,
     "max": 51.15,
-    "mean": 49.28
+    "mean": 49.01
    },
-   "dew_point_c_mean": 13.86,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 13.78,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T09:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
-    "min": 25.15,
+    "min": 25.09,
     "max": 25.41,
-    "mean": 25.26
+    "mean": 25.25
    },
    "humidity_pct": {
-    "min": 45.6,
+    "min": 43.3,
     "max": 51.2,
-    "mean": 48.96
+    "mean": 48.39
    },
-   "dew_point_c_mean": 13.76,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 13.58,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T10:00:00Z",
-   "samples": 12,
+   "samples": 24,
    "temp_c": {
     "min": 24.91,
     "max": 25.35,
-    "mean": 25.09
+    "mean": 25.08
    },
    "humidity_pct": {
     "min": 43.3,
-    "max": 45.62,
-    "mean": 44.84
+    "max": 47.08,
+    "mean": 45.18
    },
-   "dew_point_c_mean": 12.27,
-   "recovered_samples": 12,
+   "dew_point_c_mean": 12.37,
+   "recovered_samples": 24,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T11:00:00Z",
-   "samples": 18,
+   "samples": 23,
    "temp_c": {
     "min": 24.93,
     "max": 25.27,
-    "mean": 25.1
+    "mean": 25.11
    },
    "humidity_pct": {
     "min": 45.65,
-    "max": 47.17,
-    "mean": 46.61
+    "max": 47.26,
+    "mean": 46.71
    },
-   "dew_point_c_mean": 12.87,
-   "recovered_samples": 4,
+   "dew_point_c_mean": 12.91,
+   "recovered_samples": 9,
    "source": "imac"
   },
   {
    "hour_utc": "2027-01-01T12:00:00Z",
-   "samples": 13,
+   "samples": 23,
    "temp_c": {
-    "min": 24.96,
-    "max": 25.15,
-    "mean": 25.1
+    "min": 24.59,
+    "max": 25.18,
+    "mean": 25.05
    },
    "humidity_pct": {
-    "min": 47.25,
+    "min": 46.19,
     "max": 47.66,
-    "mean": 47.46
+    "mean": 47.31
    },
-   "dew_point_c_mean": 13.14,
+   "dew_point_c_mean": 13.04,
+   "recovered_samples": 5,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T13:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 24.2,
+    "max": 24.68,
+    "mean": 24.49
+   },
+   "humidity_pct": {
+    "min": 45.96,
+    "max": 46.32,
+    "mean": 46.15
+   },
+   "dew_point_c_mean": 12.15,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T14:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.9,
+    "max": 24.37,
+    "mean": 24.13
+   },
+   "humidity_pct": {
+    "min": 46.24,
+    "max": 46.98,
+    "mean": 46.63
+   },
+   "dew_point_c_mean": 11.99,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T15:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.7,
+    "max": 24.14,
+    "mean": 23.89
+   },
+   "humidity_pct": {
+    "min": 46.9,
+    "max": 47.42,
+    "mean": 47.18
+   },
+   "dew_point_c_mean": 11.95,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T16:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.61,
+    "max": 23.9,
+    "mean": 23.72
+   },
+   "humidity_pct": {
+    "min": 47.27,
+    "max": 47.89,
+    "mean": 47.57
+   },
+   "dew_point_c_mean": 11.92,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T17:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.39,
+    "max": 23.72,
+    "mean": 23.53
+   },
+   "humidity_pct": {
+    "min": 47.69,
+    "max": 48.21,
+    "mean": 47.98
+   },
+   "dew_point_c_mean": 11.87,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T18:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.2,
+    "max": 23.52,
+    "mean": 23.33
+   },
+   "humidity_pct": {
+    "min": 48.06,
+    "max": 48.53,
+    "mean": 48.31
+   },
+   "dew_point_c_mean": 11.8,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T19:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.11,
+    "max": 23.39,
+    "mean": 23.25
+   },
+   "humidity_pct": {
+    "min": 48.39,
+    "max": 50.43,
+    "mean": 49.13
+   },
+   "dew_point_c_mean": 11.97,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T20:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.02,
+    "max": 23.38,
+    "mean": 23.2
+   },
+   "humidity_pct": {
+    "min": 50.37,
+    "max": 52.75,
+    "mean": 51.98
+   },
+   "dew_point_c_mean": 12.79,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T21:00:00Z",
+   "samples": 12,
+   "temp_c": {
+    "min": 23.13,
+    "max": 23.52,
+    "mean": 23.39
+   },
+   "humidity_pct": {
+    "min": 52.37,
+    "max": 53.55,
+    "mean": 53.09
+   },
+   "dew_point_c_mean": 13.29,
+   "recovered_samples": 12,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T22:00:00Z",
+   "samples": 16,
+   "temp_c": {
+    "min": 23.42,
+    "max": 24.02,
+    "mean": 23.72
+   },
+   "humidity_pct": {
+    "min": 53.27,
+    "max": 53.71,
+    "mean": 53.52
+   },
+   "dew_point_c_mean": 13.72,
+   "recovered_samples": 3,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-01T23:00:00Z",
+   "samples": 23,
+   "temp_c": {
+    "min": 24.01,
+    "max": 24.64,
+    "mean": 24.39
+   },
+   "humidity_pct": {
+    "min": 52.94,
+    "max": 54.06,
+    "mean": 53.59
+   },
+   "dew_point_c_mean": 14.36,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-02T00:00:00Z",
+   "samples": 25,
+   "temp_c": {
+    "min": 24.64,
+    "max": 25.38,
+    "mean": 24.98
+   },
+   "humidity_pct": {
+    "min": 51.51,
+    "max": 62.37,
+    "mean": 53.59
+   },
+   "dew_point_c_mean": 14.91,
+   "source": "imac"
+  },
+  {
+   "hour_utc": "2027-01-02T01:00:00Z",
+   "samples": 7,
+   "temp_c": {
+    "min": 24.53,
+    "max": 24.77,
+    "mean": 24.65
+   },
+   "humidity_pct": {
+    "min": 61.4,
+    "max": 63.25,
+    "mean": 62.44
+   },
+   "dew_point_c_mean": 16.99,
    "source": "imac"
   }
  ]
